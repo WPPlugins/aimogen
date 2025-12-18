@@ -394,11 +394,6 @@
     margin-inline-end: 0px;
     font-weight: bold;
 }
-.tool {
-    cursor: help;
-    position: relative;
-    padding: 5px 0px 5px;
-}
 .paddings_cr
 {
     padding: 5px 10px 5px 5px;
@@ -407,58 +402,36 @@
 {
     display:none;
 }
-.tool::before,
-.tool::after {
-    left: 50%;
-    opacity: 0;
-    position: absolute;
-    z-index: -100;
+/* the trigger can be anything */
+.tool {
+  cursor: help;
 }
-.tool:hover::before,
-.tool:focus::before,
-.tool:hover::after,
-.tool:focus::after {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-    z-index: 100; 
+
+/* the actual popup lives in <body>, not inside metaboxes */
+.wp-admin-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate3d(0,0,0);
+  max-width: 320px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #1d2327;          /* wp admin-ish dark */
+  color: #f0f0f1;
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  z-index: 999999;              /* above wp-admin chrome */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s ease;
+  white-space: normal;
 }
-.tool::before {
-    border-style: solid;
-    border-width: 1em 0.75em 0 0.75em;
-    border-color: #3E474F transparent transparent transparent;
-    bottom: 100%;
-    content: "";
-    margin-left: -0.5em;
-    transition: all .65s cubic-bezier(.84,-0.18,.31,1.26), opacity .65s .5s;
-    transform:  scale(.6) translateY(-90%);
-} 
-.tool:hover::before,
-.tool:focus::before {
-    transition: all .65s cubic-bezier(.84,-0.18,.31,1.26) .2s;
+
+.wp-admin-tooltip.is-visible {
+  opacity: 1;
 }
-.tool::after {
-    background: #3E474F;
-    border-radius: .25em;
-    bottom: 180%;
-    color: #EDEFF0;
-    content: attr(data-tip);
-    margin-left: -8.75em;
-    padding: 1em;
-    transition: all .65s cubic-bezier(.84,-0.18,.31,1.26) .2s;
-    transform:  scale(.6) translateY(50%);  
-    width: 17.5em;
-}
-.tool:hover::after,
-.tool:focus::after  {
-    transition: all .65s cubic-bezier(.84,-0.18,.31,1.26);
-}
-@media (max-width: 760px) {
-  .tool::after { 
-        font-size: .75em;
-        margin-left: -5em;
-        width: 10em; 
-  }
-}
+
 .ai-chat {
     display: block;
     padding: 20px;
@@ -555,8 +528,8 @@
 }
 .cr_textarea_pass
 {
-color: transparent;
-text-shadow: 0 0 8px rgba(0,0,0,0.5);
+    color: transparent !important;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
 }
 .aimogen_gutenberg_select
 {

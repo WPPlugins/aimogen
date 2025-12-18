@@ -9,23 +9,71 @@ function aimogen_admin_settings()
    ?>
 <div class="wp-header-end"></div>
 <div class="ai-display-grid aimogen-client-settings-wrapper">
-<div>
-   <div class="ultimate-header">
-         <img class="client-logo" src="<?php echo esc_url(plugins_url( '/../images/ai.png', __FILE__ )); ?>" alt="WordPress" height="50" width="62" />
-         <h1><?php esc_html_e( 'Aimogen - AI Content Writer, Editor, ChatBot & AI Toolkit', 'aimogen' ); ?><span class="aimogen-brand-dash-developer"><?php esc_html_e( 'Version', 'aimogen' ); ?> <?php echo esc_html(aimogen_get_version());?></span></h1>
-</div></div>
-<div class="wrap">
-<div class="aimogen-page-navigation vertical left clearfix">
-   <div class="aimogen-tabs-navigation-wrapper">
-        <nav class="nav-tab-wrapper">
-            <a href="#tab-1" class="aimogen-nav-tab"><?php echo esc_html__("Welcome", 'aimogen');?></a>
-            <a href="#tab-2" class="aimogen-nav-tab"><?php echo esc_html__("API Keys", 'aimogen');?></a>
-            <a href="#tab-7" class="aimogen-nav-tab"><?php echo esc_html__("General Settings", 'aimogen');?></a>
-            <div class="aimogen-nav-tab">&nbsp;</div>
-            <div class="aimogen-nav-tab">&nbsp;</div>
-        </nav>
+<div class="aimogen-admin-shell">
+   <div class="aimogen-admin-hero">
+      <div class="aimogen-admin-identity">
+         <div class="aimogen-admin-logo">
+            <img class="client-logo" src="<?php echo esc_url(plugins_url( '/../images/ai.png', __FILE__ )); ?>" alt="Aimogen" />
+         </div>
+         <div class="aimogen-admin-title">
+            <div class="aimogen-admin-title-sub">
+               <?php esc_html_e( 'AI Momentum Generator', 'aimogen' ); ?>
+            </div>
+            <div class="aimogen-admin-title-main">
+               <?php esc_html_e( 'Aimogen - AI Writer, Editor, ChatBot & Toolkit', 'aimogen' ); ?>
+               <span class="aimogen-version-pill">
+                  <span class="aimogen-version-pill-dot"></span>
+                  <?php esc_html_e( 'Version', 'aimogen' ); ?> <?php echo esc_html(aimogen_get_version());?>
+               </span>
+            </div>
+         </div>
+      </div>
+      <div class="aimogen-admin-meta">
+         <div class="aimogen-admin-meta-row">
+            <span><?php esc_html_e( 'AI Live inside your dashboard', 'aimogen' ); ?></span>
+         </div>
+         <a class="aimogen-white" href="https://wpbay.com/product/aimogen-pro/" target="_blank">
+            <div class="aimogen-admin-badge">
+               <span class="aimogen-admin-badge-dot"></span><?php esc_html_e( 'Ready when your ideas are', 'aimogen' ); ?>
+            </div>
+         </a>
+      </div>
    </div>
-</div>
+   <div class="aimogen-admin-layout">
+      <aside class="aimogen-admin-sidebar">
+         <div class="aimogen-admin-sidebar-inner">
+            <div class="aimogen-sidebar-heading">
+               <?php esc_html_e( 'Aimogen Control Center', 'aimogen' ); ?>
+            </div>
+            <div class="aimogen-sidebar-nav">
+               <nav class="nav-tab-wrapper">
+                  <a href="#tab-1" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">❖</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("Welcome", 'aimogen');?></span>
+                  </a>
+                  <a href="#tab-2" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">⚿</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("API Keys", 'aimogen');?></span>
+                  </a>
+                  <a href="#tab-7" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">⚙</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("General Settings", 'aimogen');?></span>
+                  </a>
+               </nav>
+            </div>
+            <div class="aimogen-sidebar-footer">
+               <strong><?php esc_html_e( 'Need a quick start?', 'aimogen' ); ?></strong>
+               <span><?php esc_html_e( '1. Connect your favorite AI.', 'aimogen' ); ?></span>
+               <span><?php esc_html_e( '2. Tune general behavior.', 'aimogen' ); ?></span>
+               <span><?php esc_html_e( '3. Start generating content.', 'aimogen' ); ?></span>
+               <span>
+                  <?php esc_html_e( 'Watch tutorials on', 'aimogen' ); ?>
+                  <a href="https://www.youtube.com/channel/UCVLIksvzyk-D_oEdHab2Lgg" target="_blank" rel="noopener noreferrer">CodeRevolutionTV</a>
+               </span>
+            </div>
+         </div>
+      </aside>
+      <section class="aimogen-admin-main">
 <div class="aimogen-tab-content">
       <form id="myForm" method="post" class="form-table" action="<?php if(is_multisite() && is_network_admin()){echo '../options.php';}else{echo 'options.php';}?>">
       <div class="aimogen-inner-wrapper settings-dashboard">
@@ -218,7 +266,15 @@ function aimogen_admin_settings()
 
 <p><?php echo esc_html__('The premium version of Aimogen unlocks powerful tools such as Bulk AI Post Creators, Advanced AI Content Editor, AI embeddings, AI chatbots, AI model training, AI image generation, and detailed API usage statistics.', 'aimogen'); ?></p>
 
-<p class="cr_center"><a href="https://wpbay.com/product/aimogen-pro/" target="_blank" class="button button-secondary"><?php echo esc_html__('Upgrade to Aimogen Pro', 'aimogen'); ?></a></p>
+<p class="cr_center">
+   <a href="https://wpbay.com/product/aimogen-pro/" target="_blank" class="aimogen-upgrade-cta">
+      <span class="aimogen-upgrade-cta-icon">⚡</span>
+      <span class="aimogen-upgrade-cta-label">
+         <span><?php echo esc_html__('Unlock full AI power', 'aimogen'); ?></span>
+         <span><?php echo esc_html__('Upgrade to Aimogen Pro', 'aimogen'); ?></span>
+      </span>
+   </a>
+</p>
 
 <br/>
 <table class="widefat"><tr class="aimogen-title-holder"><td><h2 class="aimogen-inner-title"><?php echo esc_html__('Setting up your API key', 'aimogen'); ?></h2></td></tr></table>
@@ -251,7 +307,7 @@ function aimogen_admin_settings()
                                     echo esc_html__("The 'API Keys' menu allows you to manage and configure unique keys essential for integrating and authenticating external AI services with the Aimogen plugin.", 'aimogen');
 ?></p>
                         <table class="widefat">
-               <tr class="aimogen-title-holder"><td colspan="2"><h2><?php echo esc_html__("Main AI API Settings:", 'aimogen');?></h2></td></tr>
+               <tr class="aimogen-title-holder"><td colspan="2"><h2 class="aimogen-inner-title"><?php echo esc_html__("Main AI API Settings:", 'aimogen');?></h2></td></tr>
                <tr>
                      <th>
                         <div>
@@ -309,7 +365,7 @@ function aimogen_admin_settings()
             </tr>
                   <tr class="azurehide">
             <td colspan="2">
-               <span class="cr_red">&#8252;&nbsp;
+               <span class="cr_darkred">&#8252;&nbsp;
 <?php 
 /* translators: %1$s is the URL to the written tutorial; %2$s is the URL to the video tutorial */
 echo sprintf( wp_kses( __( "Check <a href='%1\$s' target='_blank'>this detailed step-by-step tutorial</a> and also <a href='%2\$s' target='_blank'>this tutorial video</a> for info on setup and usage of Microsoft Azure OpenAI API in Aimogen.", 'aimogen'), array(  'a' => array( 'href' => array(), 'target' => array() ) ) ), 'https://coderevolution.ro/knowledge-base/faq/how-to-setup-microsoft-azure-api-in-aimogen/', 'https://www.youtube.com/watch?v=56ZHp2B4qgY' );?>
@@ -327,7 +383,7 @@ echo sprintf( wp_kses( __( "Check <a href='%1\$s' target='_blank'>this detailed 
                            ?>
                      </div>
                   </div>
-                  <b class="cr_red"><span id="apilinks"><a href='https://platform.openai.com/api-keys' target='_blank'>OpenAI</a>&nbsp;/&nbsp;<a href='https://aiomaticapi.com/api-keys/' target='_blank'>AimogenAPI</a></span>&nbsp;<?php echo esc_html__("API Keys (One Per Line) - *Required:", 'aimogen');?></b>   
+                  <b class="cr_darkred"><span id="apilinks"><a href='https://platform.openai.com/api-keys' target='_blank'>OpenAI</a>&nbsp;/&nbsp;<a href='https://aiomaticapi.com/api-keys/' target='_blank'>AimogenAPI</a></span>&nbsp;<?php echo esc_html__("API Keys (One Per Line) - *Required:", 'aimogen');?></b>   
 <?php
 $token = '';
 $appids = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id']));
@@ -349,7 +405,7 @@ if(count($appids) == 1)
                </div>
             </th>
             <td>
-                  <textarea rows="2" id="app_id" onkeyup="keyUpdated();" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id]" placeholder="<?php echo esc_html__("Please insert your OpenAI/AimogenAPI API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" id="app_id" onkeyup="keyUpdated();" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id]" placeholder="<?php echo esc_html__("Please insert your OpenAI/AimogenAPI API Key", 'aimogen');?>"><?php
                      echo esc_textarea($app_id);
                      ?></textarea>
             </td>
@@ -369,7 +425,7 @@ if(count($appids) == 1)
             </th>
             <td>
                <div>
-                  <textarea rows="2" id="custom_models" class="cr_width_full" name="aimogen_Main_Settings[custom_models]" placeholder="<?php echo esc_html__("Additional Custom AI Models List", 'aimogen');?>"><?php
+                  <textarea rows="1" id="custom_models" class="cr_width_full" name="aimogen_Main_Settings[custom_models]" placeholder="<?php echo esc_html__("Additional Custom AI Models List", 'aimogen');?>"><?php
                      echo esc_textarea($custom_models);
                      ?></textarea>
                </div>
@@ -774,12 +830,12 @@ foreach (AIMOGEN_AZURE_MODELS as $model) {
                            ?>
                      </div>
                   </div>
-                  <b class="cr_red"><span id="apilinksxai"><a href='https://accounts.x.ai/sign-in?redirect=cloud-console' target='_blank'>xAI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
+                  <b class="cr_darkred"><span id="apilinksxai"><a href='https://accounts.x.ai/sign-in?redirect=cloud-console' target='_blank'>xAI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
                </div>
             </th>
             <td>
                <div>
-                  <textarea rows="2" id="app_id_xai" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_xai]" placeholder="<?php echo esc_html__("Please insert your xAI API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" id="app_id_xai" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_xai]" placeholder="<?php echo esc_html__("Please insert your xAI API Key", 'aimogen');?>"><?php
                      echo esc_textarea($app_id_xai);
                      ?></textarea>
                </div>
@@ -796,12 +852,12 @@ foreach (AIMOGEN_AZURE_MODELS as $model) {
                            ?>
                      </div>
                   </div>
-                  <b class="cr_red"><span id="apilinksClaude"><a href='https://console.anthropic.com/account/keys' target='_blank'>Anthropic Claude</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
+                  <b class="cr_darkred"><span id="apilinksClaude"><a href='https://console.anthropic.com/account/keys' target='_blank'>Anthropic Claude</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
                </div>
             </th>
             <td>
                <div>
-                  <textarea rows="2" id="app_id_claude" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_claude]" placeholder="<?php echo esc_html__("Please insert your Anthropic Claude API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" id="app_id_claude" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_claude]" placeholder="<?php echo esc_html__("Please insert your Anthropic Claude API Key", 'aimogen');?>"><?php
                      echo esc_textarea($app_id_claude);
                      ?></textarea>
                </div>
@@ -818,12 +874,12 @@ foreach (AIMOGEN_AZURE_MODELS as $model) {
                            ?>
                      </div>
                   </div>
-                  <b class="cr_red"><span id="apilinksGoogle"><a href='https://aistudio.google.com/app/apikey' target='_blank'>Google AI Studio AI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
+                  <b class="cr_darkred"><span id="apilinksGoogle"><a href='https://aistudio.google.com/app/apikey' target='_blank'>Google AI Studio AI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
                </div>
             </th>
             <td>
                <div>
-                  <textarea rows="2" id="app_id_google" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_google]" placeholder="<?php echo esc_html__("Please insert your Google AI Studio AI API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" id="app_id_google" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_google]" placeholder="<?php echo esc_html__("Please insert your Google AI Studio AI API Key", 'aimogen');?>"><?php
                      echo esc_textarea($app_id_google);
                      ?></textarea>
                </div>
@@ -840,12 +896,12 @@ foreach (AIMOGEN_AZURE_MODELS as $model) {
                            ?>
                      </div>
                   </div>
-                  <b class="cr_red"><span id="apilinksPerplexity"><a href='https://www.perplexity.ai/settings/api' target='_blank'>Perplexity AI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
+                  <b class="cr_darkred"><span id="apilinksPerplexity"><a href='https://www.perplexity.ai/settings/api' target='_blank'>Perplexity AI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
                </div>
             </th>
             <td>
                <div>
-                  <textarea rows="2" id="app_id_perplexity" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_perplexity]" placeholder="<?php echo esc_html__("Please insert your Perplexity AI API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" id="app_id_perplexity" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_perplexity]" placeholder="<?php echo esc_html__("Please insert your Perplexity AI API Key", 'aimogen');?>"><?php
                      echo esc_textarea($app_id_perplexity);
                      ?></textarea>
                </div>
@@ -862,12 +918,12 @@ foreach (AIMOGEN_AZURE_MODELS as $model) {
                            ?>
                      </div>
                   </div>
-                  <b class="cr_red"><span id="apilinksGroq"><a href='https://console.groq.com/keys' target='_blank'>Groq AI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
+                  <b class="cr_darkred"><span id="apilinksGroq"><a href='https://console.groq.com/keys' target='_blank'>Groq AI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
                </div>
             </th>
             <td>
                <div>
-                  <textarea rows="2" id="app_id_groq" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_groq]" placeholder="<?php echo esc_html__("Please insert your Groq AI API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" id="app_id_groq" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_groq]" placeholder="<?php echo esc_html__("Please insert your Groq AI API Key", 'aimogen');?>"><?php
                      echo esc_textarea($app_id_groq);
                      ?></textarea>
                </div>
@@ -884,12 +940,12 @@ foreach (AIMOGEN_AZURE_MODELS as $model) {
                            ?>
                      </div>
                   </div>
-                  <b class="cr_red"><span id="apilinksNvidia"><a href='https://build.nvidia.com/nvidia' target='_blank'>Nvidia AI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
+                  <b class="cr_darkred"><span id="apilinksNvidia"><a href='https://build.nvidia.com/nvidia' target='_blank'>Nvidia AI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
                </div>
             </th>
             <td>
                <div>
-                  <textarea rows="2" id="app_id_nvidia" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_nvidia]" placeholder="<?php echo esc_html__("Please insert your Nvidia AI API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" id="app_id_nvidia" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_nvidia]" placeholder="<?php echo esc_html__("Please insert your Nvidia AI API Key", 'aimogen');?>"><?php
                      echo esc_textarea($app_id_nvidia);
                      ?></textarea>
                </div>
@@ -906,7 +962,7 @@ foreach (AIMOGEN_AZURE_MODELS as $model) {
                            ?>
                      </div>
                   </div>
-                  <b class="cr_red"><span id="apilinksOpenrouter"><a href='https://openrouter.ai/keys' target='_blank'>OpenRouter AI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
+                  <b class="cr_darkred"><span id="apilinksOpenrouter"><a href='https://openrouter.ai/keys' target='_blank'>OpenRouter AI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
 <?php
 if(!empty($app_id_openrouter))
 {
@@ -919,7 +975,7 @@ if(!empty($app_id_openrouter))
             </th>
             <td>
                <div>
-                  <textarea rows="2" id="app_id_openrouter" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_openrouter]" placeholder="<?php echo esc_html__("Please insert your OpenRouter AI API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" id="app_id_openrouter" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_openrouter]" placeholder="<?php echo esc_html__("Please insert your OpenRouter AI API Key", 'aimogen');?>"><?php
                      echo esc_textarea($app_id_openrouter);
                      ?></textarea>
                </div>
@@ -936,12 +992,12 @@ if(!empty($app_id_openrouter))
                            ?>
                      </div>
                   </div>
-                  <b class="cr_red"><span id="apilinksHuggingFace"><a href='https://huggingface.co/settings/tokens' target='_blank'>HuggingFace AI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
+                  <b class="cr_darkred"><span id="apilinksHuggingFace"><a href='https://huggingface.co/settings/tokens' target='_blank'>HuggingFace AI</a>&nbsp;<?php echo esc_html__("API Keys (One Per Line):", 'aimogen');?></span></b>
                </div>
             </th>
             <td>
                <div>
-                  <textarea rows="2" id="app_id_huggingface" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_huggingface]" placeholder="<?php echo esc_html__("Please insert your HuggingFace AI API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" id="app_id_huggingface" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[app_id_huggingface]" placeholder="<?php echo esc_html__("Please insert your HuggingFace AI API Key", 'aimogen');?>"><?php
                      echo esc_textarea($app_id_huggingface);
                      ?></textarea>
                </div>
@@ -958,7 +1014,7 @@ if(!empty($app_id_openrouter))
                            ?>
                      </div>
                   </div>
-                  <b class="cr_red"><span id="apilinksOllama"><a href='https://ollama.com/download' target='_blank'>Ollama</a>&nbsp;<?php echo esc_html__("Server URL (One Per Line):", 'aimogen');?></span></b>          
+                  <b class="cr_darkred"><span id="apilinksOllama"><a href='https://ollama.com/download' target='_blank'>Ollama</a>&nbsp;<?php echo esc_html__("Server URL (One Per Line):", 'aimogen');?></span></b>          
 <?php
 if($ollama_url != '')
 {
@@ -990,7 +1046,7 @@ else
             </th>
             <td>
                <div>
-                  <textarea rows="2" id="ollama_url" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[ollama_url]" placeholder="<?php echo esc_html__("Please insert your Ollama Server URL", 'aimogen');?>"><?php
+                  <textarea rows="1" id="ollama_url" class="cr_textarea_pass cr_width_full" name="aimogen_Main_Settings[ollama_url]" placeholder="<?php echo esc_html__("Please insert your Ollama Server URL", 'aimogen');?>"><?php
                      echo esc_textarea($ollama_url);
                      ?></textarea>
                </div>
@@ -1040,7 +1096,7 @@ else
             </th>
             <td>
                <div>
-                  <textarea rows="2" class="cr_textarea_pass cr_width_full" autocomplete="off" id="stability_app_id" name="aimogen_Main_Settings[stability_app_id]" placeholder="<?php echo esc_html__("Please insert your Stability.AI API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" class="cr_textarea_pass cr_width_full" autocomplete="off" id="stability_app_id" name="aimogen_Main_Settings[stability_app_id]" placeholder="<?php echo esc_html__("Please insert your Stability.AI API Key", 'aimogen');?>"><?php
                      echo esc_textarea($stability_app_id);
                      ?></textarea>
                </div>
@@ -1061,7 +1117,7 @@ else
             </th>
             <td>
                <div>
-                  <textarea rows="2" class="cr_textarea_pass cr_width_full" autocomplete="off" id="midjourney_app_id" name="aimogen_Main_Settings[midjourney_app_id]" placeholder="<?php echo esc_html__("Please insert your GoAPI API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" class="cr_textarea_pass cr_width_full" autocomplete="off" id="midjourney_app_id" name="aimogen_Main_Settings[midjourney_app_id]" placeholder="<?php echo esc_html__("Please insert your GoAPI API Key", 'aimogen');?>"><?php
                      echo esc_textarea($midjourney_app_id);
                      ?></textarea>
                </div>
@@ -1082,7 +1138,7 @@ else
             </th>
             <td>
                <div>
-                  <textarea rows="2" class="cr_textarea_pass cr_width_full" autocomplete="off" id="replicate_app_id" name="aimogen_Main_Settings[replicate_app_id]" placeholder="<?php echo esc_html__("Please insert your Replicate API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" class="cr_textarea_pass cr_width_full" autocomplete="off" id="replicate_app_id" name="aimogen_Main_Settings[replicate_app_id]" placeholder="<?php echo esc_html__("Please insert your Replicate API Key", 'aimogen');?>"><?php
                      echo esc_textarea($replicate_app_id);
                      ?></textarea>
                </div>
@@ -1103,7 +1159,7 @@ else
             </th>
             <td>
                <div>
-                  <textarea rows="2" class="cr_textarea_pass cr_width_full" autocomplete="off" id="ideogram_app_id" name="aimogen_Main_Settings[ideogram_app_id]" placeholder="<?php echo esc_html__("Please insert your Ideogram API Key", 'aimogen');?>"><?php
+                  <textarea rows="1" class="cr_textarea_pass cr_width_full" autocomplete="off" id="ideogram_app_id" name="aimogen_Main_Settings[ideogram_app_id]" placeholder="<?php echo esc_html__("Please insert your Ideogram API Key", 'aimogen');?>"><?php
                      echo esc_textarea($ideogram_app_id);
                      ?></textarea>
                </div>
@@ -1219,9 +1275,11 @@ else
    <input name="aimogen_nonce" type="hidden" value="<?php echo esc_html(wp_create_nonce('openai-secret-nonce'));?>">
       </div>
    </form>
-   </div>
-</div>
-</div>
+</div><!-- .aimogen-tab-content -->
+      </section><!-- .aimogen-admin-main -->
+   </div><!-- .aimogen-admin-layout -->
+</div><!-- .aimogen-admin-shell -->
+</div><!-- .aimogen-client-settings-wrapper -->
 <?php
 }
 ?>

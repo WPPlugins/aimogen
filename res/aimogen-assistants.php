@@ -97,14 +97,73 @@ return;
     }
 ?>
 <div class="wp-header-end"></div>
-<div class="wrap gs_popuptype_holder seo_pops">
-<h2 class="cr_center"><?php echo esc_html__("AI Assistants", 'aimogen');?></h2>
-<div class="wrap">
-        <nav class="nav-tab-wrapper">
-            <a href="#tab-1" class="nav-tab"><?php echo esc_html__("Tutorial", 'aimogen');?></a>
-            <a href="#tab-6" class="nav-tab"><?php echo esc_html__("Manage Assistants", 'aimogen');?></a>
-            <a href="#tab-2" class="nav-tab"><?php echo esc_html__("Manage Assistant Files", 'aimogen');?></a>
-        </nav>
+<div class="aimogen-admin-shell">
+<div class="aimogen-admin-hero">
+      <div class="aimogen-admin-identity">
+         <div class="aimogen-admin-logo">
+            <img class="client-logo" src="<?php echo esc_url(plugins_url( '/../images/ai.png', __FILE__ )); ?>" alt="Aimogen" />
+         </div>
+         <div class="aimogen-admin-title">
+            <div class="aimogen-admin-title-sub">
+               <?php esc_html_e( 'AI Momentum Generator', 'aimogen' ); ?>
+            </div>
+            <div class="aimogen-admin-title-main">
+               <?php esc_html_e( 'Aimogen - AI Writer, Editor, ChatBot & Toolkit', 'aimogen' ); ?>
+               <span class="aimogen-version-pill">
+                  <span class="aimogen-version-pill-dot"></span>
+                  <?php esc_html_e( 'Version', 'aimogen' ); ?> <?php echo esc_html(aimogen_get_version());?>
+               </span>
+            </div>
+         </div>
+      </div>
+      <div class="aimogen-admin-meta">
+         <div class="aimogen-admin-meta-row">
+            <span><?php esc_html_e( 'AI Live inside your dashboard', 'aimogen' ); ?></span>
+         </div>
+         <a class="aimogen-white" href="https://wpbay.com/product/aimogen-pro/" target="_blank">
+            <div class="aimogen-admin-badge">
+               <span class="aimogen-admin-badge-dot"></span><?php esc_html_e( 'Ready when your ideas are', 'aimogen' ); ?>
+            </div>
+         </a>
+      </div>
+   </div>
+<div class="aimogen-admin-layout">
+      <aside class="aimogen-admin-sidebar">
+         <div class="aimogen-admin-sidebar-inner">
+            <div class="aimogen-sidebar-heading">
+               <?php esc_html_e( 'AI Assistants', 'aimogen' ); ?>
+            </div>
+            <div class="aimogen-sidebar-nav">
+               <nav class="nav-tab-wrapper">
+                  <a href="#tab-1" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">ⓘ</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("Tutorial", 'aimogen');?></span>
+                  </a>
+                  <a href="#tab-6" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">◉</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("Manage Assistants", 'aimogen');?></span>
+                  </a>
+                  <a href="#tab-2" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">⧉</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("Manage Assistant Files", 'aimogen');?></span>
+                  </a>
+               </nav>
+            </div>
+            <div class="aimogen-sidebar-footer">
+               <strong><?php esc_html_e( 'Need a quick start?', 'aimogen' ); ?></strong>
+               <span><?php esc_html_e( '1. Create an AI Assistant focused on a specific task.', 'aimogen' ); ?></span>
+               <span><?php esc_html_e( '2. Add also detailed knowledge to it.', 'aimogen' ); ?></span>
+               <span><?php esc_html_e( '3. Use it for niche AI jobs, instead of general AI models.', 'aimogen' ); ?></span>
+               <span>
+                  <?php esc_html_e( 'Watch tutorials on', 'aimogen' ); ?>
+                  <a href="https://www.youtube.com/channel/UCVLIksvzyk-D_oEdHab2Lgg" target="_blank" rel="noopener noreferrer">CodeRevolutionTV</a>
+               </span>
+            </div>
+         </div>
+      </aside>
+      <div class="gs_popuptype_holder seo_pops aimogen-admin-main">
+<div class="gs_popuptype_holder seo_pops">
+<div>
         <div id="tab-1" class="tab-content">
         <br/>
 <h3><?php echo esc_html__("What are AI Assistants?", 'aimogen');?></h3>
@@ -117,13 +176,6 @@ return;
 <h4><?php echo esc_html__("Step 2: Select The Assistants To Be Used In Plugin Settings", 'aimogen');?></h3>
 <p><?php echo esc_html__("The bulk of the work is done, now you can go to the part of the plugin where you want to use assistants and select the assistant instead of the AI model (usually, you will find an 'AI Assistant Name' settings field, where you will be able to select the imported assistants.", 'aimogen');?></p>
 <p><?php echo esc_html__("That's it! You've successfully set up an AI-powered Assistant on your WordPress website using the Aimogen plugin. This Assistant can be a valuable tool for engaging with your website visitors, answering frequently asked questions, and providing personalized assistance, or even create content for your site which is highly focused on your specific needs.", 'aimogen');?></p>
-<h3><?php echo esc_html__("AI Assistants Tutorial Video", 'aimogen');?></h3>
-<?php if(!isset($aimogen_Main_Settings['hide_videos']) || trim($aimogen_Main_Settings['hide_videos']) != 'on'){
-?>
-<p class="cr_center"><div class="embedtool"><iframe src="https://www.youtube.com/embed/x2mkjdOZI9Y" frameborder="0" allowfullscreen></iframe></div></p>   
-<?php
-}
-?>
 </div>
 <div id="tab-2" class="tab-content">
 <br/>
@@ -167,8 +219,8 @@ $aimogenMaxFileSize = wp_max_upload_size();
 <hr/>
 <h3 class="margin5"><?php echo esc_html__("Manage Uploaded Assistant Files", 'aimogen');?></h3>
 <br/><br/>
-<button href="javascript:void(0)" id="aimogen_sync_assistant_files" class="page-title-action aimogen_sync_assistant_files"><?php echo esc_html__("Sync Files", 'aimogen');?></button>&nbsp;
-<a href="https://platform.openai.com/storage" target="_blank" id="aimogen_view_storage" class="page-title-action aimogen_view_storage"><?php echo esc_html__("View Files On OpenAI", 'aimogen');?></a>
+<button href="javascript:void(0)" id="aimogen_sync_assistant_files" class="page-title-action aimogen_sync_assistant_files button-primary"><?php echo esc_html__("Sync Files", 'aimogen');?></button>&nbsp;
+<a href="https://platform.openai.com/storage" target="_blank" id="aimogen_view_storage" class="page-title-action aimogen_view_storage button-primary"><?php echo esc_html__("View Files On OpenAI", 'aimogen');?></a>
 <table class="wp-list-table widefat fixed striped table-view-list comments" id="aimogen-assistants-files">
     <thead>
     <tr>
@@ -188,19 +240,19 @@ $aimogenMaxFileSize = wp_max_upload_size();
         <div id="tab-6" class="tab-content">
         <h2><?php echo esc_html__("Manage Assistants:", 'aimogen');?></h2>
 <br/>
-        <button href="#" id="aimogen_sync_assistants" class="page-title-action"><?php
+        <button href="#" id="aimogen_sync_assistants" class="page-title-action button-primary"><?php
         echo esc_html__("Import Assistants From OpenAI", 'aimogen');
         ?></button>
-        <button id="aimogen_manage_assistants" class="page-title-action"><?php
+        <button id="aimogen_manage_assistants" class="page-title-action button-primary"><?php
         echo esc_html__("Add New Assistant", 'aimogen');
         ?></button>
-        <button id="aimogen_backup_assistants" class="page-title-action"><?php
+        <button id="aimogen_backup_assistants" class="page-title-action button-primary"><?php
         echo esc_html__("Backup/Restore Assistants", 'aimogen');
         ?></button>
-        <a href="https://platform.openai.com/assistants" target="_blank" class="page-title-action"><?php
+        <a href="https://platform.openai.com/assistants" target="_blank" class="page-title-action button-primary"><?php
         echo esc_html__("Check On OpenAI", 'aimogen');
         ?></a>
-        <button href="#" id="aimogen_delete_selected_assistants" class="page-title-action"><?php
+        <button href="#" id="aimogen_delete_selected_assistants" class="page-title-action button-primary"><?php
         echo esc_html__("Delete Selected Assistants", 'aimogen');
         ?></button>
 <?php
@@ -902,6 +954,8 @@ foreach($assist_mods as $modelx)
             </div>
         </div>  
     </div>
+</div>
+</div>
 </div>
 </div>
 <?php

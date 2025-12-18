@@ -43,7 +43,7 @@ if($max_execution != 0 && $max_execution < 1000)
 {
     ?>
     <div class="notice notice-error">
-        <p class="cr_red">
+        <p class="cr_darkred">
             <?php 
             /* translators: %1$s is the current max_execution_time value; %2$s is the link to the server-settings help page */
             echo sprintf( wp_kses( __( "Warning! Your PHP INI max_execution_time is less than 1000 seconds (%1\$s). This means that the plugin's execution will be forcefully stopped by your server after this amount of seconds. Please increase it to ensure that the plugin functions properly. Please check details on server settings, <a href='%2\$s' target='_blank'>here</a>.", 'aimogen'), array(  'a' => array( 'href' => array(), 'target' => array() ) ) ), esc_html($max_execution), esc_url( get_admin_url() . 'admin.php?page=aimogen_logs#tab-2' ) );?>
@@ -52,13 +52,71 @@ if($max_execution != 0 && $max_execution < 1000)
     <?php
 }
 ?>
-<div class="wrap gs_popuptype_holder seo_pops">
-    <h2 class="cr_center"><?php echo esc_html__("AI Content Editor", 'aimogen');?></h2>
-    <nav class="nav-tab-wrapper">
-        <a href="#tab-1" class="nav-tab"><?php echo esc_html__("Editing Template Manager", 'aimogen');?></a>
-        <a href="#tab-3" class="nav-tab"><?php echo esc_html__("Automatic Content Editing", 'aimogen');?></a>
-        <a href="#tab-4" class="nav-tab"><?php echo esc_html__("Existing Content Editing", 'aimogen');?></a>
-    </nav>
+<div class="aimogen-admin-shell">
+<div class="aimogen-admin-hero">
+      <div class="aimogen-admin-identity">
+         <div class="aimogen-admin-logo">
+            <img class="client-logo" src="<?php echo esc_url(plugins_url( '/../images/ai.png', __FILE__ )); ?>" alt="Aimogen" />
+         </div>
+         <div class="aimogen-admin-title">
+            <div class="aimogen-admin-title-sub">
+               <?php esc_html_e( 'AI Momentum Generator', 'aimogen' ); ?>
+            </div>
+            <div class="aimogen-admin-title-main">
+               <?php esc_html_e( 'Aimogen - AI Writer, Editor, ChatBot & Toolkit', 'aimogen' ); ?>
+               <span class="aimogen-version-pill">
+                  <span class="aimogen-version-pill-dot"></span>
+                  <?php esc_html_e( 'Version', 'aimogen' ); ?> <?php echo esc_html(aimogen_get_version());?>
+               </span>
+            </div>
+         </div>
+      </div>
+      <div class="aimogen-admin-meta">
+         <div class="aimogen-admin-meta-row">
+            <span><?php esc_html_e( 'AI Live inside your dashboard', 'aimogen' ); ?></span>
+         </div>
+         <a class="aimogen-white" href="https://wpbay.com/product/aimogen-pro/" target="_blank">
+            <div class="aimogen-admin-badge">
+               <span class="aimogen-admin-badge-dot"></span><?php esc_html_e( 'Ready when your ideas are', 'aimogen' ); ?>
+            </div>
+         </a>
+      </div>
+   </div>
+<div class="aimogen-admin-layout">
+      <aside class="aimogen-admin-sidebar">
+         <div class="aimogen-admin-sidebar-inner">
+            <div class="aimogen-sidebar-heading">
+               <?php esc_html_e( 'AI Content Editor', 'aimogen' ); ?>
+            </div>
+            <div class="aimogen-sidebar-nav">
+               <nav class="nav-tab-wrapper">
+                  <a href="#tab-1" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">◈</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("Editing Template Manager", 'aimogen');?></span>
+                  </a>
+                  <a href="#tab-3" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">⌘</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("Automatic Content Editing", 'aimogen');?></span>
+                  </a>
+                  <a href="#tab-4" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">⎘</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("Existing Content Editing", 'aimogen');?></span>
+                  </a>
+               </nav>
+            </div>
+            <div class="aimogen-sidebar-footer">
+               <strong><?php esc_html_e( 'Need a quick start?', 'aimogen' ); ?></strong>
+               <span><?php esc_html_e( '1. Set up an AI editing template.', 'aimogen' ); ?></span>
+               <span><?php esc_html_e( '2. Auto edit published posts.', 'aimogen' ); ?></span>
+               <span><?php esc_html_e( '3. Edit existing posts, in bulk.', 'aimogen' ); ?></span>
+               <span>
+                  <?php esc_html_e( 'Watch tutorials on', 'aimogen' ); ?>
+                  <a href="https://www.youtube.com/channel/UCVLIksvzyk-D_oEdHab2Lgg" target="_blank" rel="noopener noreferrer">CodeRevolutionTV</a>
+               </span>
+            </div>
+         </div>
+      </aside>
+      <div class="gs_popuptype_holder seo_pops aimogen-admin-main">
         <form id="myForm" method="post" action="<?php if(is_multisite() && is_network_admin()){echo '../options.php';}else{echo 'options.php';}?>">
         <div class="cr_autocomplete">
  <input type="password" id="PreventChromeAutocomplete" 
@@ -388,8 +446,14 @@ elseif($get != 0)
 <div id="tab-1" class="tab-content">
                     <table class="widefat">
                     
-        <tr><td colspan="2">
-                    <h2><?php echo esc_html__("AI Content Editing Options:", 'aimogen');?></h2>
+        <tr><td colspan="2"><h2><span class="gs-sub-heading"><b><?php echo esc_html__("Editing Template Settings:", 'aimogen');?></b>&nbsp;</span>
+        <div class="bws_help_box bws_help_box_right dashicons dashicons-editor-help cr_align_middle">
+                        <div class="bws_hidden_help_text cr_min_260px">
+<?php
+    echo esc_html__("Configure the settings which will be applied for posts which are edited by the AI.", 'aimogen');
+?>
+                        </div>
+                    </div></h2>
         </td></tr><tr><td>
         <div>
         <div class="bws_help_box bws_help_box_right dashicons dashicons-editor-help cr_align_middle">
@@ -399,7 +463,7 @@ elseif($get != 0)
 ?>
                         </div>
                     </div>
-                    <b class="wpaimogen-delete"><?php echo esc_html__("Enable AI Content Rewriting:", 'aimogen');?></b>
+                    <b class="cr_darkred"><?php echo esc_html__("Enable AI Content Rewriting:", 'aimogen');?></b>
                     </div>
                     </td><td>
                     <div>
@@ -629,20 +693,34 @@ foreach($all_edit_models as $modelx)
     <table class="widefat">
     <tr>
     <td>
-        <h1><span class="gs-sub-heading"><b><?php echo esc_html__("Automatic Post Editing:", 'aimogen');?></b>&nbsp;</span>
+        <h2><span class="gs-sub-heading"><b><?php echo esc_html__("Automatic Post Editing:", 'aimogen');?></b>&nbsp;</span>
         <div class="bws_help_box bws_help_box_right dashicons dashicons-editor-help cr_align_middle">
                         <div class="bws_hidden_help_text cr_min_260px">
 <?php
     echo esc_html__("Enable or disable automatic post modifications every time you publish a new post (manually or automatically).", 'aimogen');
 ?>
                         </div>
-                    </div></h1>
+                    </div></h2>
+<br/>
+<?php
+    if($ai_rewriter == 'disabled')
+    {
+        echo '<span class="cr_darkred">' . esc_html__("Warning, to use this functionality, you need to enable post editing in the 'Editing Template Manager' tab!", 'aimogen') . '</span>';
+    }
+?>
                     </td>
-                    <td>
+                    <td class="cr_center">
                         <label class="aimogen-switch"><input type="checkbox" id="aimogen_spinning" onchange="toggleMain();" name="aimogen_Spinner_Settings[aimogen_spinning]"<?php
                      if ($aimogen_spinning == 'on')
                          echo ' checked ';
-                     ?>><span class="aimogen-slider round"></span></label>
+                     if($ai_rewriter == 'disabled')
+                     { 
+                         echo ' disabled title="' . esc_html__("Warning, to use this functionality, you need to enable post editing in the 'Editing Template Manager' tab!", 'aimogen') . '" ';
+                     }  
+                     ?>><span class="aimogen-slider round"<?php if($ai_rewriter == 'disabled')
+                     { 
+                         echo ' disabled title="' . esc_html__("Warning, to use this functionality, you need to enable post editing in the 'Editing Template Manager' tab!", 'aimogen') . '" ';
+                     }  ?>></span></label>
 
                     </td>
                     </tr>
@@ -651,7 +729,7 @@ foreach($all_edit_models as $modelx)
             <table class="hideAuto widefat">
             <tr><td colspan="2">
 <?php
-    echo esc_html__("INFO: You can change the way the posts are edited by changing settings in the 'Editing Template Manager' tab from above!", 'aimogen');
+    echo esc_html__("INFO: You can change the way the posts are edited by changing settings in the 'Editing Template Manager' tab!", 'aimogen');
 ?>
 </td></tr>
                     <tr><td colspan="2">
@@ -1021,15 +1099,31 @@ foreach($all_edit_models as $modelx)
         <div id="tab-4" class="tab-content">            
         <table class="widefat">
                   <tr>
-                     <td colspan="2">
+                     <td colspan="3">
                         <h2>
-                        <?php echo esc_html__("Existing Content Editing:", 'aimogen');?></h3>
-                        <div class="crf_bord cr_color_red cr_width_full"><?php echo esc_html__('Bulk post editing might consume a large number of AI model tokens to complete! Be sure you check', 'aimogen') . '&nbsp;<a href="https://openai.com/pricing" target="_blank">' .  esc_html__('token pricing', 'aimogen') . '</a>&nbsp;' .  esc_html__('before you continue. You can filter which posts you need edited. Doing a general site backup is also recommended before doing bulk content editing.', 'aimogen');?></div>
+                        <?php echo esc_html__("Existing Content Editing:", 'aimogen');?>
+        <div class="bws_help_box bws_help_box_right dashicons dashicons-editor-help cr_align_middle">
+                        <div class="bws_hidden_help_text cr_min_260px">
+<?php
+    echo esc_html__("Set up how the content which is published on your site will be automatically edited by AI.", 'aimogen');
+?>
+                        </div>
+                    </div></h2>             
+                        <div><?php 
+    if($ai_rewriter == 'disabled')
+    {
+        echo '<span class="cr_darkred">' . esc_html__("Warning, to use this functionality, you need to enable post editing in the 'Editing Template Manager' tab!", 'aimogen') . '</span>';
+    }
+    else
+    {
+        echo esc_html__('Bulk post editing might consume a large number of AI model tokens to complete! Be sure you check', 'aimogen') . '&nbsp;<a href="https://openai.com/pricing" target="_blank">' .  esc_html__('token pricing', 'aimogen') . '</a>&nbsp;' .  esc_html__('before you continue. You can filter which posts you need edited. Doing a general site backup is also recommended before doing bulk content editing.', 'aimogen');
+    }
+?></div>
                      </td>
                   </tr>
-                  <tr><td colspan="2">
+                  <tr><td colspan="3">
 <?php
-    echo esc_html__("INFO: You can change the way the posts are edited by changing settings in the 'Editing Template Manager' tab from above! Also, be sure to save settings before running bulk post editing!", 'aimogen');
+    echo esc_html__("INFO: You can change the way the posts are edited by changing settings in the 'Editing Template Manager' tab! Also, be sure to save settings before running bulk post editing!", 'aimogen');
 ?>
 </td></tr>
                   <tr>
@@ -1047,9 +1141,13 @@ foreach($all_edit_models as $modelx)
                      <td class="cr_min_100 cr_center">
                      <img id="run_img" src="<?php echo esc_url(plugin_dir_url(dirname(__FILE__)) . 'images/running.gif');?>" alt="Running" class="cr_hidden cr_align_middle" title="status">
                      </td>
-                     <td>
-                     <div class="codemainfzr">
-                     <select id="actions" class="actions" name="aimogen_bulk_actions" onchange="actionsChangedManual(this.value);" onfocus="this.selectedIndex = 0;">
+                     <td class="aimogen_right">
+                     <div class="codemainfzr aimogen_max_200">
+                     <select id="actions" class="actions" name="aimogen_bulk_actions" onchange="actionsChangedManual(this.value);" onfocus="this.selectedIndex = 0;" <?php 
+                     if($ai_rewriter == 'disabled')
+                     { 
+                         echo ' disabled title="' . esc_html__("Warning, to use this functionality, you need to enable post editing in the 'Editing Template Manager' tab!", 'aimogen') . '" ';
+                     }  ?> >
                      <option value="select" disabled selected><?php echo esc_html__("Select an Action", 'aimogen');?></option>
                      <option value="run"><?php echo esc_html__("Run Post Editing", 'aimogen');?></option>
                      <option value="test"><?php echo esc_html__("Simulate Post Editing", 'aimogen');?></option>
@@ -1058,7 +1156,7 @@ foreach($all_edit_models as $modelx)
                      </td>
                   </tr>
                   <tr>
-                     <td colspan="2">
+                     <td colspan="3">
                         <div id="results_shower">
                         </div>
                      </td>
@@ -1075,8 +1173,13 @@ foreach($all_edit_models as $modelx)
                            </div>
                            <b><?php echo esc_html__("Automatic Editing Of Existing Posts:", 'aimogen');?></b>
                      </td>
+                     <td></td>
                      <td colspan="2">
-                     <select id="auto_edit" class="cr_width_full skip-from-processing" onchange="aimogen_edit_changed();" name="aimogen_Spinner_Settings[auto_edit]" >
+                     <select id="auto_edit" class="cr_width_full skip-from-processing" onchange="aimogen_edit_changed();" name="aimogen_Spinner_Settings[auto_edit]" <?php 
+                     if($ai_rewriter == 'disabled')
+                     { 
+                         echo ' disabled title="' . esc_html__("Warning, to use this functionality, you need to enable post editing in the 'Editing Template Manager' tab!", 'aimogen') . '" ';
+                     }  ?> >
                      <option value="disabled"<?php
                         if ($auto_edit == "disabled") {
                             echo " selected";
@@ -1108,6 +1211,7 @@ foreach($all_edit_models as $modelx)
                            <b><?php echo esc_html__("Plugin Autorun Interval:", 'aimogen');?></b>
                         </div>
                      </td>
+                     <td></td>
                      <td colspan="2">
                         <div >
                            <select class="cr_width_full skip-from-processing" id="auto_run_interval" name="aimogen_Spinner_Settings[auto_run_interval]" >
@@ -1172,6 +1276,7 @@ foreach($all_edit_models as $modelx)
                             </div>
                             <b><?php echo esc_html__("Secret Word Used For Cron Running (Optional):", 'aimogen');?></b>
                         </td>
+                     <td></td>
                         <td colspan="2">
                         <input type="text" id="secret_word" name="aimogen_Spinner_Settings[secret_word]" class="skip-from-processing" value="<?php echo esc_html($secret_word);?>" placeholder="<?php echo esc_html__("Input a secret word", 'aimogen');?>">
                         </td>
@@ -1179,7 +1284,7 @@ foreach($all_edit_models as $modelx)
                     <tr class="hideexternal">
                         <td colspan="3">
                         <div>
-                            <br/><b><?php echo esc_html__("If you want to schedule the cron event manually in your server, to allow recurring editing of existing posts on your site, you should schedule this address:", 'aimogen');?> <span class="cr_red"><?php if($secret_word != '') { echo esc_url(get_site_url() . '/?run_aimogen_edit=' . urlencode($secret_word));} else { echo esc_html__('You must enter a secret word above, to use this feature.', 'aimogen'); }?></span><br/><?php if($secret_word != '') { echo esc_html__("Example:", 'aimogen') . '&nbsp;<span class="cr_red">15,45****wget -q -O /dev/null ' . esc_url(get_site_url() . '/?run_aimogen_edit=' . urlencode($secret_word)) . '</span>';}?></b>
+                            <br/><b><?php echo esc_html__("If you want to schedule the cron event manually in your server, to allow recurring editing of existing posts on your site, you should schedule this address:", 'aimogen');?> <span class="cr_darkred"><?php if($secret_word != '') { echo esc_url(get_site_url() . '/?run_aimogen_edit=' . urlencode($secret_word));} else { echo esc_html__('You must enter a secret word above, to use this feature.', 'aimogen'); }?></span><br/><?php if($secret_word != '') { echo esc_html__("Example:", 'aimogen') . '&nbsp;<span class="cr_darkred">15,45****wget -q -O /dev/null ' . esc_url(get_site_url() . '/?run_aimogen_edit=' . urlencode($secret_word)) . '</span>';}?></b>
                         </div>
                         <br/><br/>
                         </td>
@@ -1765,11 +1870,11 @@ $post_statuses = get_post_statuses();
                   </tr>
                </table>
 </div>
-    <div><p class="crsubmit"><input type="submit" name="btnSubmit" id="btnSubmit" class="button button-primary" onclick="unsaved = false;" value="<?php echo esc_html__("Save Settings", 'aimogen');?>"/></p></div><div>
-    <?php echo esc_html__("New! You can use the [aicontent]Your Prompt[/aicontent] shortcode in this or other", 'aimogen') . " <a href='https://wpbay.com/store/coderevolution/' target='_blank'>" . esc_html__("'omatic plugins created by CodeRevolution", 'aimogen') . "</a>" .  esc_html__(", click for details:", 'aimogen');?>&nbsp;<a href="https://coderevolution.ro/knowledge-base/faq/how-to-create-ai-generated-content-from-any-plugin-built-by-coderevolution/" target="_blank"><img src="https://i.ibb.co/WGQ1rtF/ai.webp" alt="artificial-intelligence-badge" title="AI content generator support, when used together with the Aimogen plugin"></a><br/><br/><a href="https://www.youtube.com/watch?v=5rbnu_uis7Y" target="_blank"><?php echo esc_html__("Nested Shortcodes also supported!", 'aimogen');?></a><br/>
-</div>
+    <div><p class="crsubmit"><input type="submit" name="btnSubmit" id="btnSubmit" class="button button-primary" onclick="unsaved = false;" value="<?php echo esc_html__("Save Settings", 'aimogen');?>"/></p></div>
     </form>
+    </div>
     <div id="running_status_ai"></div>
+    </div>
     </div>
 <?php
 }

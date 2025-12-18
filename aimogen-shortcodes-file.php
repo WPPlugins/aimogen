@@ -5518,7 +5518,7 @@ if(!empty($avatar_url_user))
         }
         if($css_added === true)
         {
-            wp_add_inline_style( $name . 'css-ai-front', esc_html($reg_css_code) );
+            wp_add_inline_style( $name . 'css-ai-front', wp_strip_all_tags($reg_css_code) );
         }
         $all_models = aimogen_get_all_models();
         $models = $all_models; 

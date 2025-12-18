@@ -424,16 +424,83 @@ return;
     }
 ?>
 <div class="wp-header-end"></div>
-<div class="wrap gs_popuptype_holder seo_pops">
-    <h2 class="cr_center"><?php echo esc_html__("AI Chatbot", 'aimogen');?></h2>
-    <nav class="nav-tab-wrapper">
-        <a href="#tab-0" class="nav-tab"><?php echo esc_html__("Bot Configuration", 'aimogen');?></a>
-        <a href="#tab-10" class="nav-tab"><?php echo esc_html__("Bot Persona Manager", 'aimogen');?></a>
-        <a href="#tab-5" class="nav-tab"><?php echo esc_html__("Global Chatbots", 'aimogen');?></a>
-        <a href="#tab-12" class="nav-tab"><?php echo esc_html__("User Interface", 'aimogen');?></a>
-        <a href="#tab-1" class="nav-tab"><?php echo esc_html__("Styling", 'aimogen');?></a>
-        <a href="#tab-3" class="nav-tab"><?php echo esc_html__("More Settings", 'aimogen');?></a>
-    </nav>
+<div class="aimogen-admin-shell">
+<div class="aimogen-admin-hero">
+      <div class="aimogen-admin-identity">
+         <div class="aimogen-admin-logo">
+            <img class="client-logo" src="<?php echo esc_url(plugins_url( '/../images/ai.png', __FILE__ )); ?>" alt="Aimogen" />
+         </div>
+         <div class="aimogen-admin-title">
+            <div class="aimogen-admin-title-sub">
+               <?php esc_html_e( 'AI Momentum Generator', 'aimogen' ); ?>
+            </div>
+            <div class="aimogen-admin-title-main">
+               <?php esc_html_e( 'Aimogen - AI Writer, Editor, ChatBot & Toolkit', 'aimogen' ); ?>
+               <span class="aimogen-version-pill">
+                  <span class="aimogen-version-pill-dot"></span>
+                  <?php esc_html_e( 'Version', 'aimogen' ); ?> <?php echo esc_html(aimogen_get_version());?>
+               </span>
+            </div>
+         </div>
+      </div>
+      <div class="aimogen-admin-meta">
+         <div class="aimogen-admin-meta-row">
+            <span><?php esc_html_e( 'AI Live inside your dashboard', 'aimogen' ); ?></span>
+         </div>
+         <a class="aimogen-white" href="https://wpbay.com/product/aimogen-pro/" target="_blank">
+            <div class="aimogen-admin-badge">
+               <span class="aimogen-admin-badge-dot"></span><?php esc_html_e( 'Ready when your ideas are', 'aimogen' ); ?>
+            </div>
+         </a>
+      </div>
+   </div>
+<div class="aimogen-admin-layout">
+    <aside class="aimogen-admin-sidebar">
+         <div class="aimogen-admin-sidebar-inner">
+            <div class="aimogen-sidebar-heading">
+               <?php esc_html_e( 'AI Chatbot', 'aimogen' ); ?>
+            </div>
+            <div class="aimogen-sidebar-nav">
+               <nav class="nav-tab-wrapper">
+                  <a href="#tab-0" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">⚙︎</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("Bot Configuration", 'aimogen');?></span>
+                  </a>
+                  <a href="#tab-10" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">◉</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("Bot Persona Manager", 'aimogen');?></span>
+                  </a>
+                  <a href="#tab-5" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">◍</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("Global Chatbots", 'aimogen');?></span>
+                  </a>
+                  <a href="#tab-12" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">⧉</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("User Interface", 'aimogen');?></span>
+                  </a>
+                  <a href="#tab-1" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">◐</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("Styling", 'aimogen');?></span>
+                  </a>
+                  <a href="#tab-3" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">⧖</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("More Settings", 'aimogen');?></span>
+                  </a>
+               </nav>
+            </div>
+            <div class="aimogen-sidebar-footer">
+               <strong><?php esc_html_e( 'Need a quick start?', 'aimogen' ); ?></strong>
+               <span><?php esc_html_e( '1. Set your chatbot from the settings.', 'aimogen' ); ?></span>
+               <span><?php esc_html_e( '2. Enable "Global Chatbots" to show it on your entire site.', 'aimogen' ); ?></span>
+               <span><?php esc_html_e( '3. Use the [aimogen-chat-form] shortcode to add it to specific pages.', 'aimogen' ); ?></span>
+               <span>
+                  <?php esc_html_e( 'Watch tutorials on', 'aimogen' ); ?>
+                  <a href="https://www.youtube.com/channel/UCVLIksvzyk-D_oEdHab2Lgg" target="_blank" rel="noopener noreferrer">CodeRevolutionTV</a>
+               </span>
+            </div>
+         </div>
+      </aside>
+      <div class="gs_popuptype_holder seo_pops aimogen-admin-main">
         <form autocomplete="off" id="myForm" method="post" action="<?php if(is_multisite() && is_network_admin()){echo '../options.php';}else{echo 'options.php';}?>">
         <div class="cr_autocomplete">
  <input type="password" id="PreventChromeAutocomplete" 
@@ -924,16 +991,6 @@ echo '<option' . ($window_location == 'top-left' ? ' selected': '') . ' value="t
 ?>><?php echo esc_html__("Your Own HTML Or Image URL:", 'aimogen');?><input type="text" value="<?php echo esc_attr($chatbot_icon_html);?>" placeholder="Your HTML content" name="aimogen_Chatbot_Settings[chatbot_icon_html]" />
         </div>
         </td></tr>
-<?php if(!isset($aimogen_Main_Settings['hide_videos']) || trim($aimogen_Main_Settings['hide_videos']) != 'on'){
-?>
-        <tr><td colspan="2">
-    <h2><?php echo esc_html__("Tutorial Videos:", 'aimogen');?></h2>
-<p class="cr_center"><div class="embedtool"><iframe src="https://www.youtube.com/embed/iE9LUaHDFNE" frameborder="0" allowfullscreen></iframe></div></p>
-<p class="cr_center"><div class="embedtool"><iframe src="https://www.youtube.com/embed/qoRX4SIGXjA" frameborder="0" allowfullscreen></iframe></div></p>
-        </td></tr>
-<?php
-}
-?>
 </table>
 </div>
 <div id="tab-12" class="tab-content">
@@ -1128,19 +1185,19 @@ if(is_numeric($user_avatar))
 <div id="tab-10" class="tab-content">
 <h2><?php echo esc_html__("Manage Chatbot Personas:", 'aimogen');?></h2>
 <br/>
-        <button href="#" id="aimogen_sync_personas" class="page-title-action"><?php
+        <button href="#" id="aimogen_sync_personas" class="page-title-action button-primary"><?php
         echo esc_html__("Sync Personas", 'aimogen');
         ?></button>
-        <button id="aimogen_manage_personas" class="page-title-action"><?php
+        <button id="aimogen_manage_personas" class="page-title-action button-primary"><?php
         echo esc_html__("Add New Persona", 'aimogen');
         ?></button>
-        <button id="aimogen_backup_personas" class="page-title-action"><?php
+        <button id="aimogen_backup_personas" class="page-title-action button-primary"><?php
         echo esc_html__("Backup/Restore Personas", 'aimogen');
         ?></button>
-        <button href="#" id="aimogen_delete_selected_personas" class="page-title-action"><?php
+        <button href="#" id="aimogen_delete_selected_personas" class="page-title-action button-primary"><?php
         echo esc_html__("Delete Selected Personas", 'aimogen');
         ?></button>
-        <button href="#" id="aimogen_deleteall_personas" class="page-title-action"><?php
+        <button href="#" id="aimogen_deleteall_personas" class="page-title-action button-primary"><?php
         echo esc_html__("Delete All Personas", 'aimogen');
         ?></button>
         <?php
@@ -1226,16 +1283,6 @@ if($aimogen_personas->have_posts() && $aimogen_personas->max_num_pages > 1)
 }
 ?>
 <br/></hr/><br/>
-<?php if(!isset($aimogen_Main_Settings['hide_videos']) || trim($aimogen_Main_Settings['hide_videos']) != 'on'){
-?>
-<table class="widefat">
-        <tr><td colspan="2">
-    <h2><?php echo esc_html__("Tutorial Video:", 'aimogen');?></h2>
-<p class="cr_center"><div class="embedtool"><iframe src="https://www.youtube.com/embed/V0aiz-b1mdQ" frameborder="0" allowfullscreen></iframe></div></p>
-        </td></tr></table>
-<?php
-}
-?>
 </div>
 <div id="tab-1" class="tab-content">
     <table class="widefat">
@@ -2026,7 +2073,7 @@ if($aimogen_themes->have_posts())
                     </div>
                     <b><?php echo esc_html__("Save New Theme From Current Colors:", 'aimogen');?></b></td>
         <td>
-                    <button href="#" id="aimogen_save_theme" class="page-title-action"><?php
+                    <button href="#" id="aimogen_save_theme" class="page-title-action button-primary"><?php
         echo esc_html__("Save New Theme", 'aimogen');
         ?></button>
         </td></tr>
@@ -2058,19 +2105,10 @@ else
     echo '</select>';
 }
 ?>
-    <button href="#"<?php if(!$aimogen_themes->have_posts()){ echo ' disabled';}?> id="aimogen_delete_theme" class="cr_float_right page-title-action"><?php
+    <button href="#"<?php if(!$aimogen_themes->have_posts()){ echo ' disabled';}?> id="aimogen_delete_theme button-primary" class="cr_float_right page-title-action"><?php
         echo esc_html__("Delete Selected Theme", 'aimogen');
         ?></button>
         </td></tr>
-<?php if(!isset($aimogen_Main_Settings['hide_videos']) || trim($aimogen_Main_Settings['hide_videos']) != 'on'){
-?>
-        <tr><td colspan="2">
-    <h2><?php echo esc_html__("Chatbot Themes Tutorial Video:", 'aimogen');?></h2>
-<p class="cr_center"><div class="embedtool"><iframe src="https://www.youtube.com/embed/M1uwngrumrg" frameborder="0" allowfullscreen></iframe></div></p>
-        </td></tr>
-<?php
-}
-?>
     </table>
 </div>
 <div id="tab-3" class="tab-content">
@@ -2209,20 +2247,13 @@ echo '<option' . ($instant_response == 'off' ? ' selected': '') . ' value="off">
                     <input type="text" id="gdpr_button" name="aimogen_Chatbot_Settings[gdpr_button]" class="cr_width_full" value="<?php echo esc_html($gdpr_button);?>" placeholder="Privacy policy button text">
         </div>
         </td></tr>
-<?php if(!isset($aimogen_Main_Settings['hide_videos']) || trim($aimogen_Main_Settings['hide_videos']) != 'on'){
-?>
-        <tr><td colspan="2">
-<h2><?php echo esc_html__("Privacy Policy Notice Tutorial Video:", 'aimogen');?></h2>
-<p class="cr_center"><div class="embedtool"><iframe src="https://www.youtube.com/embed/6y6XCrAG72U" frameborder="0" allowfullscreen></iframe></div></p>
-        </td></tr>
-<?php
-}
-?>
 </table>
 </div>
 </div>
     <div><p class="crsubmit"><input type="submit" name="btnSubmit" id="btnSubmit" class="button button-primary" onclick="if(hasRedBorder()){event.preventDefault();alert('Bot Workflow Configuration String contains errors, please fix it in the \'Bot Workflows\' tab!');}else{unsaved = false;}" value="<?php echo esc_html__("Save Settings", 'aimogen');?>"/></p></div>
     </form>
+</div>
+</div>
 </div>
 <div id="mymodalfzr" class="codemodalfzr">
     <div class="codemodalfzr-content">

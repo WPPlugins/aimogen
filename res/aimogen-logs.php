@@ -29,14 +29,66 @@
        }
    ?>
 <div class="wp-header-end"></div>
-<div class="wrap gs_popuptype_holder seo_pops">
-<div>
-<div class="wrap gs_popuptype_holder seo_pops">
-   <h2 class="cr_center"><?php echo esc_html__("Logs & Translations", 'aimogen');?></h2>
-<nav class="nav-tab-wrapper">
-        <a href="#tab-0" class="nav-tab"><?php echo esc_html__("Activity Logs", 'aimogen');?></a>
-        <a href="#tab-2" class="nav-tab"><?php echo esc_html__("System Info", 'aimogen');?></a>
-    </nav>
+<div class="aimogen-admin-shell">
+<div class="aimogen-admin-hero">
+      <div class="aimogen-admin-identity">
+         <div class="aimogen-admin-logo">
+            <img class="client-logo" src="<?php echo esc_url(plugins_url( '/../images/ai.png', __FILE__ )); ?>" alt="Aimogen" />
+         </div>
+         <div class="aimogen-admin-title">
+            <div class="aimogen-admin-title-sub">
+               <?php esc_html_e( 'AI Momentum Generator', 'aimogen' ); ?>
+            </div>
+            <div class="aimogen-admin-title-main">
+               <?php esc_html_e( 'Aimogen - AI Writer, Editor, ChatBot & Toolkit', 'aimogen' ); ?>
+               <span class="aimogen-version-pill">
+                  <span class="aimogen-version-pill-dot"></span>
+                  <?php esc_html_e( 'Version', 'aimogen' ); ?> <?php echo esc_html(aimogen_get_version());?>
+               </span>
+            </div>
+         </div>
+      </div>
+      <div class="aimogen-admin-meta">
+         <div class="aimogen-admin-meta-row">
+            <span><?php esc_html_e( 'AI Live inside your dashboard', 'aimogen' ); ?></span>
+         </div>
+         <a class="aimogen-white" href="https://wpbay.com/product/aimogen-pro/" target="_blank">
+            <div class="aimogen-admin-badge">
+               <span class="aimogen-admin-badge-dot"></span><?php esc_html_e( 'Ready when your ideas are', 'aimogen' ); ?>
+            </div>
+         </a>
+      </div>
+   </div>
+<div class="aimogen-admin-layout">
+      <aside class="aimogen-admin-sidebar">
+         <div class="aimogen-admin-sidebar-inner">
+            <div class="aimogen-sidebar-heading">
+               <?php esc_html_e( 'Logs & Info', 'aimogen' ); ?>
+            </div>
+            <div class="aimogen-sidebar-nav">
+               <nav class="nav-tab-wrapper">
+                  <a href="#tab-0" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">⌚︎</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("Activity Logs", 'aimogen');?></span>
+                  </a>
+                  <a href="#tab-2" class="aimogen-nav-tab">
+                     <span class="aimogen-sidebar-icon">ⓘ</span>
+                     <span class="aimogen-sidebar-label"><?php echo esc_html__("System Info", 'aimogen');?></span>
+                  </a>
+               </nav>
+            </div>
+            <div class="aimogen-sidebar-footer">
+               <strong><?php esc_html_e( 'Need a quick start?', 'aimogen' ); ?></strong>
+               <span><?php esc_html_e( '1. Check logs and follow the plugin\'s activity.', 'aimogen' ); ?></span>
+               <span><?php esc_html_e( '2. Check system info to be sure your server is capable to optimally run the plugin.', 'aimogen' ); ?></span>
+               <span>
+                  <?php esc_html_e( 'Watch tutorials on', 'aimogen' ); ?>
+                  <a href="https://www.youtube.com/channel/UCVLIksvzyk-D_oEdHab2Lgg" target="_blank" rel="noopener noreferrer">CodeRevolutionTV</a>
+               </span>
+            </div>
+         </div>
+      </aside>
+<div class="gs_popuptype_holder seo_pops">
 <div id="tab-2" class="tab-content">
       <h3>
          <?php echo esc_html__("General System Info:", 'aimogen');?> 
@@ -523,7 +575,7 @@ $information['required_extensions'] = array(
          </h3>
       <hr/>
       <form method="post" onsubmit="return confirm('<?php echo esc_html__('Are you sure you want to delete all logs?', 'aimogen');?>');">
-         <input name="aimogen_delete" type="submit" value="<?php echo esc_html__('Delete Logs', 'aimogen');?>">
+         <input name="aimogen_delete" class="button-primary" type="submit" value="<?php echo esc_html__('Delete Logs', 'aimogen');?>">
          <input name="aimogen_nonce" type="hidden" value="<?php echo esc_html(wp_create_nonce('openai-secret-nonce'));?>">
       </form>
       <hr/>

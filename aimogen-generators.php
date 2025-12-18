@@ -2168,26 +2168,6 @@ function aimogen_generate_text_assistant($token, $assistant_id, $local_assistant
                     $last_message = reset($messages['data']);
                     $last_message = apply_filters( 'aimogen_ai_reply_raw', $last_message, $content );
                     apply_filters( 'aimogen_ai_reply', $last_message, $query );
-                    if($count_vision)
-                    {
-                        $stats = [
-                            "env" => $query->env,
-                            "session" => $query->session,
-                            "mode" => 'image',
-                            "model" => $query->model,
-                            "apiRef" => $query->apiKey,
-                            "units" => 1,
-                            "type" => 'images',
-                        ];
-                        if (empty($stats["price"])) {
-                            if (aimogen_is_aimogen_key($query->apiKey)) {
-                                $stats["price"] = 0;
-                            } else {
-                                $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                            }
-                        }
-                        $GLOBALS['aimogen_stats']->add($stats);
-                    }
                     return $last_message;
                 } 
                 else 
@@ -2767,26 +2747,6 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
             }
             $ai_json = apply_filters( 'aimogen_ai_reply_raw', $ai_json, $aicontent );
             apply_filters( 'aimogen_ai_reply', $ai_json->result, $query );
-            if($count_vision)
-            {
-                $stats = [
-                    "env" => $query->env,
-                    "session" => $query->session,
-                    "mode" => 'image',
-                    "model" => $query->model,
-                    "apiRef" => $query->apiKey,
-                    "units" => 1,
-                    "type" => 'images',
-                ];
-                if (empty($stats["price"])) {
-                    if (aimogen_is_aimogen_key($query->apiKey)) {
-                        $stats["price"] = 0;
-                    } else {
-                        $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                    }
-                }
-                $GLOBALS['aimogen_stats']->add($stats);
-            }
             return $ai_json->result->content;
         }
         else
@@ -3569,26 +3529,6 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
                             }
                             else
                             {
-                                if($count_vision)
-                                {
-                                    $stats = [
-                                        "env" => $query->env,
-                                        "session" => $query->session,
-                                        "mode" => 'image',
-                                        "model" => $query->model,
-                                        "apiRef" => $query->apiKey,
-                                        "units" => 1,
-                                        "type" => 'images',
-                                    ];
-                                    if (empty($stats["price"])) {
-                                        if (aimogen_is_aimogen_key($query->apiKey)) {
-                                            $stats["price"] = 0;
-                                        } else {
-                                            $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                                        }
-                                    }
-                                    $GLOBALS['aimogen_stats']->add($stats);
-                                }
                                 if($dump_result === true)
                                 {
                                     return $result;
@@ -3606,26 +3546,6 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
                         }
                         else
                         {
-                            if($count_vision)
-                            {
-                                $stats = [
-                                    "env" => $query->env,
-                                    "session" => $query->session,
-                                    "mode" => 'image',
-                                    "model" => $query->model,
-                                    "apiRef" => $query->apiKey,
-                                    "units" => 1,
-                                    "type" => 'images',
-                                ];
-                                if (empty($stats["price"])) {
-                                    if (aimogen_is_aimogen_key($query->apiKey)) {
-                                        $stats["price"] = 0;
-                                    } else {
-                                        $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                                    }
-                                }
-                                $GLOBALS['aimogen_stats']->add($stats);
-                            }
                             return $result->choices[0]->message->content;
                         }
                     }
@@ -3752,26 +3672,6 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
                                 }
                                 else
                                 {
-                                    if($count_vision)
-                                    {
-                                        $stats = [
-                                            "env" => $query->env,
-                                            "session" => $query->session,
-                                            "mode" => 'image',
-                                            "model" => $query->model,
-                                            "apiRef" => $query->apiKey,
-                                            "units" => 1,
-                                            "type" => 'images',
-                                        ];
-                                        if (empty($stats["price"])) {
-                                            if (aimogen_is_aimogen_key($query->apiKey)) {
-                                                $stats["price"] = 0;
-                                            } else {
-                                                $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                                            }
-                                        }
-                                        $GLOBALS['aimogen_stats']->add($stats);
-                                    }
                                     if(isset($result->aimogen_tool_direct_message) && empty($function_result))
                                     {
                                         $my_message = '';
@@ -3805,26 +3705,6 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
                             }
                             else
                             {
-                                if($count_vision)
-                                {
-                                    $stats = [
-                                        "env" => $query->env,
-                                        "session" => $query->session,
-                                        "mode" => 'image',
-                                        "model" => $query->model,
-                                        "apiRef" => $query->apiKey,
-                                        "units" => 1,
-                                        "type" => 'images',
-                                    ];
-                                    if (empty($stats["price"])) {
-                                        if (aimogen_is_aimogen_key($query->apiKey)) {
-                                            $stats["price"] = 0;
-                                        } else {
-                                            $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                                        }
-                                    }
-                                    $GLOBALS['aimogen_stats']->add($stats);
-                                }
                                 return $result->output[$current_cont]->content[0]->text;
                             }
                         }
@@ -4121,26 +4001,6 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
                             }
                             else
                             {
-                                if($count_vision)
-                                {
-                                    $stats = [
-                                        "env" => $query->env,
-                                        "session" => $query->session,
-                                        "mode" => 'image',
-                                        "model" => $query->model,
-                                        "apiRef" => $query->apiKey,
-                                        "units" => 1,
-                                        "type" => 'images',
-                                    ];
-                                    if (empty($stats["price"])) {
-                                        if (aimogen_is_aimogen_key($query->apiKey)) {
-                                            $stats["price"] = 0;
-                                        } else {
-                                            $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                                        }
-                                    }
-                                    $GLOBALS['aimogen_stats']->add($stats);
-                                }
                                 if(isset($result->aimogen_tool_direct_message) && empty($function_result))
                                 {
                                     $my_message = '';
@@ -4173,26 +4033,6 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
                         }
                         else
                         {
-                            if($count_vision)
-                            {
-                                $stats = [
-                                    "env" => $query->env,
-                                    "session" => $query->session,
-                                    "mode" => 'image',
-                                    "model" => $query->model,
-                                    "apiRef" => $query->apiKey,
-                                    "units" => 1,
-                                    "type" => 'images',
-                                ];
-                                if (empty($stats["price"])) {
-                                    if (aimogen_is_aimogen_key($query->apiKey)) {
-                                        $stats["price"] = 0;
-                                    } else {
-                                        $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                                    }
-                                }
-                                $GLOBALS['aimogen_stats']->add($stats);
-                            }
                             return $result->choices[0]->message->content;
                         }
                     }
@@ -6085,19 +5925,6 @@ function aimogen_create_openai_video( $prompt, $model = 'sora-2', $size = '1280x
         if ( isset( $response_body['error'] ) ) {
             throw new Exception( $response_body['error']['message'] ?? 'A generic error occurred' );
         }
-        $stats = [
-            "env" => $env,
-            "session" => wp_rand(),
-            "mode" => 'video',
-            "model" => $model,
-            "apiRef" => $token,
-            "units" => 1,
-            "type" => 'videos',
-        ];
-        if (empty($stats["price"])) {
-            $stats["price"] = $GLOBALS['aimogen_stats']->getVideoPrice($model, $size, $seconds);
-        }
-        $GLOBALS['aimogen_stats']->add($stats);
         if ( isset( $response_body['id'] ) ) {
             set_transient( 'aimogen_openai_video_' . $response_body['id'], 
                 [
@@ -6723,22 +6550,6 @@ function aimogen_generate_text_perplexity($token, $model, $aicontent, $temperatu
                         }
                         else
                         {
-                            if($count_vision)
-                            {
-                                $stats = [
-                                    "env" => $query->env,
-                                    "session" => $query->session,
-                                    "mode" => 'image',
-                                    "model" => $query->model,
-                                    "apiRef" => $query->apiKey,
-                                    "units" => 1,
-                                    "type" => 'images',
-                                ];
-                                if (empty($stats["price"])) {
-                                    $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                                }
-                                $GLOBALS['aimogen_stats']->add($stats);
-                            }
                             return $result->choices[0]->message->content;
                         }
                     }
@@ -6763,22 +6574,6 @@ function aimogen_generate_text_perplexity($token, $model, $aicontent, $temperatu
                         }
                         else
                         {
-                            if($count_vision)
-                            {
-                                $stats = [
-                                    "env" => $query->env,
-                                    "session" => $query->session,
-                                    "mode" => 'image',
-                                    "model" => $query->model,
-                                    "apiRef" => $query->apiKey,
-                                    "units" => 1,
-                                    "type" => 'images',
-                                ];
-                                if (empty($stats["price"])) {
-                                    $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                                }
-                                $GLOBALS['aimogen_stats']->add($stats);
-                            }
                             return $result->choices[0]->message->content;
                         }
                     }
@@ -7059,22 +6854,6 @@ function aimogen_generate_text_groq($token, $model, $aicontent, $temperature, $t
                         }
                         else
                         {
-                            if($count_vision)
-                            {
-                                $stats = [
-                                    "env" => $query->env,
-                                    "session" => $query->session,
-                                    "mode" => 'image',
-                                    "model" => $query->model,
-                                    "apiRef" => $query->apiKey,
-                                    "units" => 1,
-                                    "type" => 'images',
-                                ];
-                                if (empty($stats["price"])) {
-                                    $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                                }
-                                $GLOBALS['aimogen_stats']->add($stats);
-                            }
                             return $result->choices[0]->message->content;
                         }
                     }
@@ -7088,22 +6867,6 @@ function aimogen_generate_text_groq($token, $model, $aicontent, $temperature, $t
                     }
                     else
                     {
-                        if($count_vision)
-                        {
-                            $stats = [
-                                "env" => $query->env,
-                                "session" => $query->session,
-                                "mode" => 'image',
-                                "model" => $query->model,
-                                "apiRef" => $query->apiKey,
-                                "units" => 1,
-                                "type" => 'images',
-                            ];
-                            if (empty($stats["price"])) {
-                                $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                            }
-                            $GLOBALS['aimogen_stats']->add($stats);
-                        }
                         return $result->choices[0]->message->content;
                     }
                 }
@@ -7390,22 +7153,6 @@ function aimogen_generate_text_nvidia($token, $model, $aicontent, $temperature, 
                         }
                         else
                         {
-                            if($count_vision)
-                            {
-                                $stats = [
-                                    "env" => $query->env,
-                                    "session" => $query->session,
-                                    "mode" => 'image',
-                                    "model" => $query->model,
-                                    "apiRef" => $query->apiKey,
-                                    "units" => 1,
-                                    "type" => 'images',
-                                ];
-                                if (empty($stats["price"])) {
-                                    $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                                }
-                                $GLOBALS['aimogen_stats']->add($stats);
-                            }
                             return $result->choices[0]->message->content;
                         }
                     }
@@ -7419,22 +7166,6 @@ function aimogen_generate_text_nvidia($token, $model, $aicontent, $temperature, 
                     }
                     else
                     {
-                        if($count_vision)
-                        {
-                            $stats = [
-                                "env" => $query->env,
-                                "session" => $query->session,
-                                "mode" => 'image',
-                                "model" => $query->model,
-                                "apiRef" => $query->apiKey,
-                                "units" => 1,
-                                "type" => 'images',
-                            ];
-                            if (empty($stats["price"])) {
-                                $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                            }
-                            $GLOBALS['aimogen_stats']->add($stats);
-                        }
                         return $result->choices[0]->message->content;
                     }
                 }
@@ -7715,22 +7446,6 @@ function aimogen_generate_text_xai($token, $model, $aicontent, $temperature, $to
                         }
                         else
                         {
-                            if($count_vision)
-                            {
-                                $stats = [
-                                    "env" => $query->env,
-                                    "session" => $query->session,
-                                    "mode" => 'image',
-                                    "model" => $query->model,
-                                    "apiRef" => $query->apiKey,
-                                    "units" => 1,
-                                    "type" => 'images',
-                                ];
-                                if (empty($stats["price"])) {
-                                    $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                                }
-                                $GLOBALS['aimogen_stats']->add($stats);
-                            }
                             return $result->choices[0]->message->content;
                         }
                     }
@@ -7744,22 +7459,6 @@ function aimogen_generate_text_xai($token, $model, $aicontent, $temperature, $to
                     }
                     else
                     {
-                        if($count_vision)
-                        {
-                            $stats = [
-                                "env" => $query->env,
-                                "session" => $query->session,
-                                "mode" => 'image',
-                                "model" => $query->model,
-                                "apiRef" => $query->apiKey,
-                                "units" => 1,
-                                "type" => 'images',
-                            ];
-                            if (empty($stats["price"])) {
-                                $stats["price"] = $GLOBALS['aimogen_stats']->getVisionPrice($query->model);
-                            }
-                            $GLOBALS['aimogen_stats']->add($stats);
-                        }
                         return $result->choices[0]->message->content;
                     }
                 }

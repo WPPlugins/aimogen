@@ -1293,6 +1293,110 @@ function aimogenExtractMetaFields()
     return metaFields;
 }
 jQuery(document).ready(function($) {
+    
+    (() => {
+        const OFFSET_X = 12;
+        const OFFSET_Y = 14;
+
+        let tipEl = null;
+        let activeEl = null;
+        let lastText = "";
+
+        function ensureTip() {
+            if (tipEl) return tipEl;
+            tipEl = document.createElement("div");
+            tipEl.className = "wp-admin-tooltip";
+            tipEl.setAttribute("role", "tooltip");
+            document.body.appendChild(tipEl);
+            return tipEl;
+        }
+
+        function getText(el) {
+            if (!el) return "";
+            return (el.getAttribute("data-tip") || el.getAttribute("aria-label") || "").trim();
+        }
+
+        function clamp(n, min, max) {
+            return Math.max(min, Math.min(max, n));
+        }
+
+        function positionAt(x, y) {
+            const t = ensureTip();
+            if (!t.classList.contains("is-visible")) t.classList.add("is-visible");
+
+            const rect = t.getBoundingClientRect();
+            const vw = document.documentElement.clientWidth;
+            const vh = document.documentElement.clientHeight;
+
+            let left = x + OFFSET_X;
+            let top  = y + OFFSET_Y;
+
+            left = clamp(left, 8, vw - rect.width - 8);
+            top  = clamp(top, 8, vh - rect.height - 8);
+
+            t.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+        }
+
+        function showFor(el, x, y) {
+            const text = getText(el);
+            if (!text) return;
+
+            activeEl = el;
+
+            const t = ensureTip();
+            if (text !== lastText) {
+            t.textContent = text;
+            lastText = text;
+            }
+
+            if (typeof x === "number" && typeof y === "number") {
+            positionAt(x, y);
+            } else {
+            const r = el.getBoundingClientRect();
+            positionAt(r.left + r.width / 2, r.top);
+            }
+        }
+
+        function hide() {
+            if (!tipEl) return;
+            tipEl.classList.remove("is-visible");
+            activeEl = null;
+        }
+
+        document.addEventListener("mousemove", (e) => {
+            if (!activeEl) return;
+            positionAt(e.clientX, e.clientY);
+        }, true);
+
+        document.addEventListener("mouseover", (e) => {
+            const el = e.target.closest(".tool,[data-tip]");
+            if (!el) return;
+            showFor(el, e.clientX, e.clientY);
+        }, true);
+
+        document.addEventListener("mouseout", (e) => {
+            if (!activeEl) return;
+            if (e.target === activeEl || e.target.closest(".tool,[data-tip]") === activeEl) {
+            const to = e.relatedTarget;
+            if (!to || !activeEl.contains(to)) hide();
+            }
+        }, true);
+
+        document.addEventListener("focusin", (e) => {
+            const el = e.target.closest(".tool,[data-tip]");
+            if (!el) return;
+            showFor(el);
+        }, true);
+
+        document.addEventListener("focusout", () => hide(), true);
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") hide();
+        }, true);
+
+        window.addEventListener("scroll", () => { if (activeEl) showFor(activeEl); }, true);
+        window.addEventListener("resize", () => { if (activeEl) showFor(activeEl); }, true);
+    })();
     singleAssistantChanged();
     $(document).on("click",".dellmetanow", function(e){
         if (this.getAttribute("data-id") !== null) {

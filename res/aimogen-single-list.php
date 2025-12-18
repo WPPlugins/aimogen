@@ -154,11 +154,512 @@ return;
   <p class="aimogen-middle"><button id="aimogen-close-button" onclick="window.location='#';"><?php echo esc_html__("Continue Creating Posts With AI", 'aimogen');?></button></p>
 </div>
 
+<div class="aimogen-admin-shell">
+   <div class="aimogen-admin-hero">
+      <div class="aimogen-admin-identity">
+         <div class="aimogen-admin-logo">
+            <img class="client-logo" src="<?php echo esc_url(plugins_url( '/../images/ai.png', __FILE__ )); ?>" alt="Aimogen" />
+         </div>
+         <div class="aimogen-admin-title">
+            <div class="aimogen-admin-title-sub">
+               <?php esc_html_e( 'AI Momentum Generator', 'aimogen' ); ?>
+            </div>
+            <div class="aimogen-admin-title-main">
+               <?php esc_html_e( 'Aimogen - AI Writer, Editor, ChatBot & Toolkit', 'aimogen' ); ?>
+               <span class="aimogen-version-pill">
+                  <span class="aimogen-version-pill-dot"></span>
+                  <?php esc_html_e( 'Version', 'aimogen' ); ?> <?php echo esc_html(aimogen_get_version());?>
+               </span>
+            </div>
+         </div>
+      </div>
+      <div class="aimogen-admin-meta">
+         <div class="aimogen-admin-meta-row">
+            <span><?php esc_html_e( 'AI Live inside your dashboard', 'aimogen' ); ?></span>
+         </div>
+         <a class="aimogen-white" href="https://wpbay.com/product/aimogen-pro/" target="_blank">
+            <div class="aimogen-admin-badge">
+               <span class="aimogen-admin-badge-dot"></span><?php esc_html_e( 'Ready when your ideas are', 'aimogen' ); ?>
+            </div>
+         </a>
+      </div>
+   </div>
+   <div class="aimogen-admin-layout">
+      <aside class="aimogen-admin-sidebar">
+         <div class="aimogen-admin-sidebar-inner">
+            <div class="aimogen-sidebar-heading">
+               <?php esc_html_e( 'Single AI Post Creator', 'aimogen' ); ?>
+            </div>
+            <div class="aimogen-sidebar-nav">
+               
+<div id="postbox-container-1" class="postbox-container">
+<div id="side-sortables" class="meta-box-sortables ui-sortable">
 
-<div class="wrap gs_popuptype_holder seo_pops">
-<h2 class="cr_center"><?php echo esc_html__("Single AI Post Creator", 'aimogen');?></h2>
-<h1 class="wp-heading-inline">
-<?php echo esc_html__("Express Mode", 'aimogen'); ?></h1>
+<div class="aimogen-sidebar-footer">
+<div class="postbox-header"><h2 class="hndle ui-sortable-handle"><div class="tool" data-tip="Set the general topic based on which the content will be generated."><?php echo esc_html__("Topic", 'aimogen');?></div></h2>
+</div><div class="inside">
+<div class="submitbox" id="submitpost">
+
+<div id="minor-publishing">
+
+
+<p class="aimogen-middle"><?php echo esc_html__("To get started, you can enter a topic here and start generating the title & content!", 'aimogen');?></p>
+	<div class="aimogen-minor-publishing-actions">
+<textarea rows="5" id="aimogen_topics" onkeyup="aimogen_all_empty();" class="aimogen_gutenberg_input" placeholder="The main topic of the content"></textarea>
+					<div class="clear"></div>
+					<p><input type="button" name="generate_title" id="generate_title" class="aimogen_gutenberg_input button button-primary button-large" value="Generate Title"></p>
+					<p><input type="button" name="generate_all" id="generate_all" class="aimogen_gutenberg_input button button-primary button-large" value="Generate All"></p>
+					<div class="clear"></div>
+	</div>
+
+	<div class="clear"></div>
+</div>
+</div>
+	</div>
+</div>
+
+<div class="aimogen-sidebar-footer">
+<div class="postbox-header"><h2 class="hndle ui-sortable-handle"><div class="tool" data-tip="Set the general parameters for your generated content."><?php echo esc_html__("Post Options", 'aimogen');?>
+                              </div></h2>
+</div><div class="inside">
+<div class="submitbox" id="otherpost">
+
+<div id="other-publishing">
+
+
+	<div class="aimogen-minor-publishing-actions">
+	<div class="cr-align-left">
+	<div class="tool" data-tip="Set the post type."><?php echo esc_html__("Post Type", 'aimogen');?>:
+                              </div>
+							</div>
+							<select id="submit_type" name="submit_type" class="aimogen_gutenberg_input">
+<?php
+foreach ( get_post_types( '', 'names' ) as $post_type ) {
+   if(strstr($post_type, 'aimogen_'))
+   {
+      continue;
+   }
+   echo '<option value="' . esc_attr($post_type) . '"';
+   echo '>' . esc_html($post_type) . '</option>';
+}
+?>
+							</select> 
+					<div class="clear"></div>
+	<div class="cr-align-left">
+	<div class="tool" data-tip="Set the post status."><?php echo esc_html__("Status", 'aimogen');?>:
+                              </div>
+							</div>
+							<select id="submit_status" name="submit_status" class="aimogen_gutenberg_input">
+							<option value="draft" selected><?php echo esc_html__("Draft", 'aimogen');?></option>
+							<option value="pending"><?php echo esc_html__("Pending", 'aimogen');?></option>
+							<option value="publish"><?php echo esc_html__("Published", 'aimogen');?></option>
+							<option value="private"><?php echo esc_html__("Private", 'aimogen');?></option>
+							<option value="trash"><?php echo esc_html__("Trash", 'aimogen');?></option>
+							</select> 
+					<div class="clear"></div>
+					<div class="cr-align-left">
+	<div class="tool" data-tip="Stick this post to the front page."><?php echo esc_html__("Sticky", 'aimogen');?>:
+                              </div>
+							</div>
+							<select id="post_sticky" name="post_sticky" class="aimogen_gutenberg_input">
+							<option value="no"><?php echo esc_html__("No", 'aimogen');?></option>
+							<option value="yes"><?php echo esc_html__("Yes", 'aimogen');?></option>
+							</select> 
+					<div class="clear"></div>
+					<div class="cr-align-left">
+	<div class="tool" data-tip="Set the post author."><?php echo esc_html__("Author", 'aimogen');?>:
+                              </div>
+							</div>
+<?php
+	$curruser = get_current_user_id();
+    wp_dropdown_users(['class' => 'aimogen_gutenberg_input', 'id' => 'post_author', 'name' => 'post_author', 'selected' => $curruser, 'role__in' => array('administrator', 'editor', 'author', 'contributor')]);
+?>
+					<div class="clear"></div>
+					<div class="cr-align-left">
+	<div class="tool" data-tip="Set the post publish date."><?php echo esc_html__("Publish Date", 'aimogen');?>:
+                              </div>
+							</div>
+<?php
+$date1x = new DateTime('now', aimogen_get_blog_timezone());
+?>
+							<input type="datetime-local" id="post_date" name="post_date" value="<?php echo esc_attr( $date1x->format('Y-m-d\TH:i:s') ); ?>" class="aimogen_gutenberg_input" />
+					<div class="clear"></div>
+					<div class="cr-align-left">
+	<div class="tool" data-tip="Set the post categories."><?php echo esc_html__("Post Categories", 'aimogen');?>:
+                              </div>
+							</div>
+							<?php
+$default_category = get_option('default_category');
+$args = array(
+	'orderby'          => 'name',
+	'hide_empty'       => 0,
+	'echo'             => 0,
+	'class'            => 'aimogen_gutenberg_input',
+	'id'               => 'post_category',
+	'name'             => 'post_category',
+	'selected'         => $default_category
+);
+$select_cats = wp_dropdown_categories($args);
+$select_cats = str_replace( "name='post_category'", "name='post_category[]' multiple='multiple'", $select_cats );
+$select_cats = str_replace( 'name="post_category"', 'name="post_category[]" multiple="multiple"', $select_cats );
+// ignore, as it is a safe output
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo $select_cats;
+?>
+					<div class="clear"></div><div class="cr-align-left">
+	<div class="tool" data-tip="Set the post tags."><?php echo esc_html__("Post Tags", 'aimogen');?>:
+                              </div>
+							</div>
+							<input id="post_tags" name="post_tags" type="text" list="post_tags_list" class="aimogen_gutenberg_input" value="" placeholder="Tag list"/>
+							<datalist id="post_tags_list">
+<?php
+$xtags = get_tags(array(
+  'hide_empty' => false
+));
+if(!is_wp_error($xtags))
+{
+	foreach ($xtags as $tag) {
+		echo '<option>' . esc_html($tag->name) . '</option>';
+	}
+}
+?>
+							</datalist>
+<small class="cr-align-left aimogen_gutenberg_input"><?php echo esc_html__("Separate tags with commas", 'aimogen');?></small>
+					<div class="clear"></div>
+	</div>
+
+	<div class="clear"></div>
+</div>
+</div>
+	</div>
+</div>
+
+<div class="aimogen-sidebar-footer">
+<div class="postbox-header"><h2 class="hndle ui-sortable-handle"><div class="tool" data-tip="Set the featured image of the created post."><?php echo esc_html__("Featured Image", 'aimogen');?></div></h2>
+</div><div class="inside">
+<div class="submitbox" id="submitpost">
+
+<div id="minor-publishing">
+	<div class="aimogen-minor-publishing-actions">
+<?php
+echo '<div class="aimogen_gutenberg_input"><img id="aimogen-preview-image"/></div>';?>
+ <input type="hidden" name="aimogen_image_id" id="aimogen_image_id" value="" class="regular-text" />
+ <input type='button' class="button-primary" value="<?php esc_attr_e( 'Select an image', 'aimogen' ); ?>" id="aimogen_media_manager"/>
+
+
+	<div class="clear"></div>
+	</div>
+
+	<div class="clear"></div>
+</div>
+</div>
+	</div>
+</div>
+
+<div class="aimogen-sidebar-footer">
+<div class="postbox-header"><h2 class="hndle ui-sortable-handle"><div class="tool" data-tip="Set the general parameters for your generated content."><?php echo esc_html__("Content Parameters", 'aimogen');?>
+                              </div></h2>
+</div><div class="inside">
+<div class="submitbox" id="otherpost">
+
+<div id="other-publishing">
+
+
+	<div class="aimogen-minor-publishing-actions">
+	<div class="cr-align-left">
+	<div class="tool" data-tip="Set the language of the created content."><?php echo esc_html__("Language", 'aimogen');?>:
+                              </div>
+							</div>
+							<input id="language" name="language" type="text" list="languages" class="aimogen_gutenberg_input" value="English" placeholder="Language"/>
+							<datalist id="languages">
+<?php
+foreach($language_names as $ln)
+{
+	echo '<option>' . esc_html($ln) . '</option>';
+}
+?>
+							</datalist>
+					<div class="clear"></div>
+					<div class="cr-align-left">
+	<div class="tool" data-tip="Set the writing style for the created content."><?php echo esc_html__("Writing Style", 'aimogen');?>:
+                              </div>
+							</div>
+							<input id="writing_style" name="writing_style" type="text" list="writing_styles" class="aimogen_gutenberg_input" value="Creative" placeholder="Style"/>
+							<datalist id="writing_styles">
+							<option>Informative</option>
+							<option>Academic</option>
+							<option>Descriptive</option>
+							<option>Detailed</option>
+							<option>Dramative</option>
+							<option>Fiction</option>
+							<option>Expository</option>
+							<option>Historical</option>
+							<option>Dialogue</option>
+							<option>Creative</option>
+							<option>Critical</option>
+							<option>Narrative</option>
+							<option>Persuasive</option>
+							<option>Reflective</option>
+							<option>Argumentative</option>
+							<option>Analytical</option>
+							<option>Blog</option>
+							<option>News</option>
+							<option>Casual</option>
+							<option>Pastoral</option>
+							<option>Personal</option>
+							<option>Poetic</option>
+							<option>Satirical</option>
+							<option>Sensory</option>
+							<option>Articulate</option>
+							<option>Monologue</option>
+							<option>Colloquial</option>
+							<option>Comparative</option>
+							<option>Concise</option>
+							<option>Biographical</option>
+							<option>Anecdotal</option>
+							<option>Evaluative</option>
+							<option>Letter</option>
+							<option>Lyrical</option>
+							<option>Simple</option>
+							<option>Vivid</option>
+							<option>Journalistic</option>
+							<option>Technical</option>
+							<option>Direct</option>
+							<option>Emotional</option>
+							<option>Metaphorical</option>
+							<option>Objective</option>
+							<option>Rhetorical</option>
+							<option>Theoretical</option>
+							<option>Business</option>
+							<option>Report</option>
+							<option>Research</option>
+							</datalist>
+					<div class="clear"></div>
+					<div class="cr-align-left">
+	<div class="tool" data-tip="Set the writing tone for the created content."><?php echo esc_html__("Writing Tone", 'aimogen');?>:
+                              </div>
+							</div>
+							<input id="writing_tone" name="writing_tone" type="text" list="writing_tones" class="aimogen_gutenberg_input" value="Neutral" placeholder="Tone"/>
+							<datalist id="writing_tones">
+							<option>Neutral</option>
+							<option>Formal</option>
+							<option>Assertive</option>
+							<option>Cheerful</option>
+							<option>Humorous</option>
+							<option>Informal</option>
+							<option>Inspirational</option>
+							<option>Professional</option>
+							<option>Emotional</option>
+							<option>Persuasive</option>
+							<option>Supportive</option>
+							<option>Sarcastic</option>
+							<option>Condescending</option>
+							<option>Skeptical</option>
+							<option>Narrative</option>
+							<option>Journalistic</option>
+							<option>Conversational</option>
+							<option>Factual</option>
+							<option>Friendly</option>
+							<option>Polite</option>
+							<option>Scientific</option>
+							<option>Sensitive</option>
+							<option>Sincere</option>
+							<option>Curious</option>
+							<option>Dissapointed</option>
+							<option>Encouraging</option>
+							<option>Optimistic</option>
+							<option>Surprised</option>
+							<option>Worried</option>
+							<option>Confident</option>
+							<option>Authoritative</option>
+							<option>Nostalgic</option>
+							<option>Sympathetic</option>
+							<option>Suspenseful</option>
+							<option>Romantic</option>
+							<option>Serious</option>
+							</datalist>
+					<div class="clear"></div>
+	</div>
+
+	<div class="clear"></div>
+</div>
+</div>
+	</div>
+</div>
+
+<div class="aimogen-sidebar-footer">
+<div class="postbox-header"><h2 class="hndle ui-sortable-handle"><div class="tool" data-tip="General settings which will change the text generator behaviour."><?php echo esc_html__("Model Settings", 'aimogen');?>
+
+</div></h2><div class="paddings_cr"><input type="button" name="aimogen_toggle_model" id="aimogen_toggle_model" onclick="aimogen_call_func()" class="button button-primary button-large" value="Show"></div>
+</div><div id="model_holder" class="inside cr_display_none">
+<div class="submitbox" id="otherpost">
+
+<div id="other-publishing">
+
+
+	<div class="aimogen-minor-publishing-actions">
+	<div class="cr-align-left">
+	<div class="tool" data-tip="Higher values means the model will take more risks. Between 0 and 1."><?php echo esc_html__("Temperature", 'aimogen');?>:
+                              </div>
+							</div>
+	<input type="number" min="0" max="2" step="0.01" name="temperature" id="temperature" class="aimogen_gutenberg_input" value="1" placeholder="Temperature">
+					<div class="clear"></div>
+					<div class="cr-align-left">
+	<div class="tool" data-tip="Higher values means the model will generate more content. Accepted ranges vary based on selected AI model max token count."><?php echo esc_html__("Max Tokens", 'aimogen');?>:
+                              </div>
+							</div>
+	<input type="number" min="1" step="1" name="max_tokens" id="max_tokens" class="aimogen_gutenberg_input" value="4000" placeholder="Max Tokens">
+   <div class="clear"></div>
+					<div class="cr-align-left">
+	<div class="tool" data-tip="Select the AI Assistant you wish to use for the content creator."><?php echo esc_html__("Model", 'aimogen');?>:
+                              </div>
+							</div>
+							<select id="assistant_id_single" name="assistant_id_single" onchange="singleAssistantChanged();" class="aimogen_gutenberg_input">
+    <?php
+if($all_assistants === false)
+{
+    echo '<option val="" selected disabled>' . esc_html__("Only OpenAI API is supported for Assistants API", 'aimogen') . '</option>';
+}
+else
+{
+    if(count($all_assistants) == 0)
+    {
+        echo '<option val="" selected disabled>' . esc_html__("No Assistans added, go to the plugin's 'AI Assistans' menu to add new assistants!", 'aimogen') . '</option>';
+    }
+    else
+    {
+        echo '<option value="" selected';
+        echo '>' . esc_html__("Don't use assistants, use AI models instead", 'aimogen') . '</option>';
+        foreach($all_assistants as $myassistant)
+        {
+            echo '<option value="' . esc_html($myassistant->ID) .'"';
+            echo '>' . esc_html($myassistant->post_title);
+            echo '</option>';
+        }
+    }
+}
+?>
+    </select>
+                  <div class="clear"></div>
+					<div class="cr-align-left">
+	<div class="tool" data-tip="Select the AI model you wish to use for the content creator."><?php echo esc_html__("Model", 'aimogen');?>:
+                              </div>
+							</div>
+							<select id="model" name="model" class="disableAssistantsDynamic aimogen_gutenberg_input">
+<?php
+foreach($all_models as $modelx)
+{
+   echo '<option value="' . esc_html($modelx) .'"';
+   echo '>' . esc_html($modelx) . esc_html(aimogen_get_model_provider($modelx)) . '</option>';
+}
+?>
+						</select>
+					<div class="clear"></div>
+	</div>
+
+	<div class="clear"></div>
+</div>
+</div>
+	</div>
+</div>
+
+<div class="aimogen-sidebar-footer">
+<div class="postbox-header"><h2 class="hndle ui-sortable-handle"><div class="tool" data-tip="Enter your prompts, based on which each part of the content will be edited."><?php echo esc_html__("Prompts", 'aimogen');?>
+                              </div></h2><div class="paddings_cr"><input type="button" name="aimogen_toggle_prompt" id="aimogen_toggle_prompt" onclick="aimogen_prompt_func()" class="button button-primary button-large" value="Show"></div>
+</div><div id="prompt_holder" class="inside cr_display_none">
+<div class="submitbox" id="submitpost">
+
+<div id="prompt-publishing">
+
+
+	<div class="aimogen-minor-publishing-actions">
+	<div class="cr-align-left">
+	<div class="tool" data-tip="Prompt to be used for the Post Title. You can use the following shortcodes: %%topic%%, %%language%%, %%writing_style%%, %%writing_tone%%"><b><?php echo esc_html__("Title", 'aimogen');?></b> <?php echo esc_html__("Prompt", 'aimogen');?>:
+                              </div>
+							</div>
+<textarea rows="6" id="prompt_title" placeholder="The prompt to be used for the title generator" class="aimogen_gutenberg_input">Write a title for an article about "%%topic%%" in %%language%%. Style: %%writing_style%%. Tone: %%writing_tone%%. Must be between 40 and 60 characters.</textarea>
+					<div class="clear"></div>
+	</div>
+
+	<div class="aimogen-minor-publishing-actions">
+	<div class="cr-align-left">
+	<div class="tool" data-tip="Prompt to be used for the Post Sections. You can use the following shortcodes: %%title%%, %%language%%, %%writing_style%%, %%writing_tone%%, %%sections_count%%"><b><?php echo esc_html__("Sections", 'aimogen');?></b> <?php echo esc_html__("Prompt", 'aimogen');?>:
+                              </div>
+							</div>
+<textarea rows="6" id="prompt_sections" placeholder="The prompt to be used for the sections generator" class="aimogen_gutenberg_input">Write %%sections_count%% consecutive headings for an article about "%%title%%", in %%language%%. Style: %%writing_style%%. Tone: %%writing_tone%%.</textarea>
+					<div class="clear"></div>
+	</div>
+
+	<div class="aimogen-minor-publishing-actions">
+	<div class="cr-align-left">
+	<div class="tool" data-tip="Prompt to be used for the Post Content. You can use the following shortcodes: %%title%%, %%language%%, %%writing_style%%, %%writing_tone%%, %%sections%%, %%paragraphs_per_section%%"><b><?php echo esc_html__("Content", 'aimogen');?></b> <?php echo esc_html__("Prompt", 'aimogen');?>:
+                              </div>
+							</div>
+<textarea rows="6" id="prompt_content" placeholder="The prompt to be used for the content generator" class="aimogen_gutenberg_input">Write an article about "%%title%%" in %%language%%. The article is organized by the following headings:
+
+%%sections%%
+
+Write %%paragraphs_per_section%% paragraphs per heading.
+
+Use HTML for formatting, include h2 tags, h3 tags, lists and bold. When applicable, add also HTML tables with WordPress styling (you can use WordPress table classes). Table data must be relevant, creative, short and simple.
+
+Add an introduction and a conclusion.
+
+Style: %%writing_style%%. Tone: %%writing_tone%%.</textarea>
+					<div class="clear"></div>
+	</div>
+
+	<div class="aimogen-minor-publishing-actions">
+	<div class="cr-align-left">
+	<div class="tool" data-tip="Select if you want to run the above prompt for each section separately or only once for the entire content. Note that changing this settings will automatically change the value of the 'Content Prompt' settings field from above."><?php echo esc_html__("Run The Content Prompt Separately For Each Section", 'aimogen');?>:
+                              </div>
+							</div>
+			<select id="content_gen_type" name="content_gen_type" onchange="content_gen_changed();" class="aimogen_gutenberg_input">
+			<option value="no"><?php echo esc_html__("No", 'aimogen');?></option>
+			<option value="yes"><?php echo esc_html__("Yes", 'aimogen');?></option>
+			</select> 
+					<div class="clear"></div>
+	</div>
+
+	<div class="aimogen-minor-publishing-actions">
+	<div class="cr-align-left">
+	<div class="tool" data-tip="Prompt to be used for the Post Excerpt. You can use the following shortcodes: %%title%%, %%language%%, %%writing_style%%, %%writing_tone%%, %%sections%%"><b><?php echo esc_html__("Excerpt", 'aimogen');?></b> <?php echo esc_html__("Prompt", 'aimogen');?>:
+                              </div>
+							</div>
+<textarea rows="6" id="prompt_excerpt" placeholder="The prompt to be used for the excerpt generator" class="aimogen_gutenberg_input">Write an excerpt for an article about "%%title%%" in %%language%%. Style: %%writing_style%%. Tone: %%writing_tone%%. Must be between 150 and 250 characters.</textarea>
+					<div class="clear"></div>
+	</div>
+
+<div class="aimogen-minor-publishing-actions">
+<div class="cr-align-left">
+<div class="tool" data-tip="Prompt to be used for the Post Custom Fields. You can use the following shortcodes: %%meta_title%%, %%title%%, %%language%%, %%writing_style%%, %%writing_tone%%, %%sections%%"><b><?php echo esc_html__("Custom Fields", 'aimogen');?></b> <?php echo esc_html__("Prompt", 'aimogen');?>:
+                           </div>
+                  </div>
+<textarea rows="6" id="prompt_custom" placeholder="The prompt to be used for the custom field generator" class="aimogen_gutenberg_input">Write the content of a WordPress custom field with title: "%%meta_title%%" in %%language%%. Style: %%writing_style%%. Tone: %%writing_tone%%. Must be between 150 and 250 characters.</textarea>
+            <div class="clear"></div>
+</div>
+
+	<div class="clear"></div>
+</div>
+</div>
+	</div>
+</div>
+
+</div></div>
+            </div>
+            <div class="aimogen-sidebar-footer">
+               <strong><?php esc_html_e( 'Need a quick start?', 'aimogen' ); ?></strong>
+               <span><?php esc_html_e( '1. Add a topic.', 'aimogen' ); ?></span>
+               <span><?php esc_html_e( '2. Click \'Generate All\'.', 'aimogen' ); ?></span>
+               <span><?php esc_html_e( '3. Edit and publish created post.', 'aimogen' ); ?></span>
+               <span>
+                  <?php esc_html_e( 'Watch tutorials on', 'aimogen' ); ?>
+                  <a href="https://www.youtube.com/channel/UCVLIksvzyk-D_oEdHab2Lgg" target="_blank" rel="noopener noreferrer">CodeRevolutionTV</a>
+               </span>
+            </div>
+         </div>
+      </aside>
+<div class="gs_popuptype_holder seo_pops aimogen-admin-main">
 <hr class="wp-header-end">
 <?php
 $max_execution = ini_get('max_execution_time');
@@ -182,8 +683,8 @@ $action = ( aimogen_isSecure() ? 'https://' : 'http://' ) . $host . $uri;
 
 echo esc_url( $action );?>" method="post" id="aimogen-single-post">
 <div id="poststuff">
-<div id="post-body" class="metabox-holder columns-2">
-<div id="post-body-content">
+<div class="metabox-holder columns-2">
+<div>
 
 <div id="titlediv">
 <div id="titlewrap">
@@ -221,6 +722,7 @@ echo esc_url( $action );?>" method="post" id="aimogen-single-post">
 	<option value="19">19</option>
 	<option value="20">20</option>
 </select>&nbsp;
+<br/>
 <input type="button" name="generate_sections" id="generate_sections" class="button button-primary button-large" value="Generate Sections">
 </div>
 	<textarea rows="5" name="post_sections" size="30" value="" id="post_sections" spellcheck="true" autocomplete="off" placeholder="Post Sections" class="aimogen_gutenberg_input"></textarea>
@@ -265,6 +767,7 @@ echo esc_url( $action );?>" method="post" id="aimogen-single-post">
 	<option value="29">29</option>
 	<option value="30">30</option>
 </select>&nbsp;
+<br/>
 <input type="button" name="generate_paragraphs" id="generate_paragraphs" class="button button-primary button-large" value="Generate Content">
 </div>
 	<?php
@@ -292,7 +795,7 @@ echo esc_url( $action );?>" method="post" id="aimogen-single-post">
 				</div>
 			</div></div><!-- /excdiv -->
 
-<div id="postcustom" class="postbox">
+<div id="postcustom" class="postbox-aimogen">
 <div class="postbox-header"><h2 class="top_heading"><?php echo esc_html__("Custom Fields", 'aimogen');?></h2>
 </div><div class="inside">
 <div id="postcustomstuff">
@@ -363,7 +866,7 @@ echo esc_url( $action );?>" method="post" id="aimogen-single-post">
 			<div id="templdiv">
 <div id="templwrap">
 <hr/>
-<h2 class="top_heading"><div class="tool" data-tip="Save or load your templates for content creation. These templates will be stored and accessible only from your user account."><?php echo esc_html__("Express Content Templates", 'aimogen'); ?>&nbsp;&#9072;</div></h2>
+<h2 class="top_heading"><div class="tool" data-tip="Save or load your templates for content creation. These templates will be stored and accessible only from your user account."><?php echo esc_html__("Express Content Templates", 'aimogen'); ?></div></h2>
 <div class="aimogen-minor-publishing-actions">
 <input type="button" name="save_template" id="save_template" onclick="aimogen_save_template()" class="button button-primary button-large" value="Save New Template">&nbsp;
 <input type="button" name="load_template" id="load_template" onclick="aimogen_load_template()" class="button button-primary button-large" value="Load Selected Template">&nbsp;
@@ -398,479 +901,14 @@ else
 </div>
 </div><!-- /templdiv -->			
 
-<div id="tutordiv">
-<div id="tutorwrap">
-<hr/>
-<?php if(!isset($aimogen_Main_Settings['hide_videos']) || trim($aimogen_Main_Settings['hide_videos']) != 'on'){
-?>
-<h2 class="top_heading"><div><?php echo esc_html__("Tutorial Video:", 'aimogen'); ?></div></h2>
-<p class="cr_center"><div class="embedtool"><iframe src="https://www.youtube.com/embed/3W-UGm7pbsU" frameborder="0" allowfullscreen></iframe></div></p>
-<?php
-}
-?>
-</div>
-</div><!-- /tutordiv -->	
-
 	</div><!-- /post-body-content -->
 
-<div id="postbox-container-1" class="postbox-container">
-<div id="side-sortables" class="meta-box-sortables ui-sortable">
-
-<div class="postbox">
-<div class="postbox-header"><h2 class="hndle ui-sortable-handle"><?php echo esc_html__("Topic", 'aimogen');?></h2>
-</div><div class="inside">
-<div class="submitbox" id="submitpost">
-
-<div id="minor-publishing">
-
-
-<p class="aimogen-middle"><?php echo esc_html__("To get started, you can enter a topic here and start generating the title & content!", 'aimogen');?></p>
-	<div class="aimogen-minor-publishing-actions">
-<textarea rows="5" id="aimogen_topics" onkeyup="aimogen_all_empty();" class="aimogen_gutenberg_input" placeholder="The main topic of the content"></textarea>
-					<div class="clear"></div>
-					<p><input type="button" name="generate_title" id="generate_title" class="aimogen_gutenberg_input button button-primary button-large" value="Generate Title"></p>
-					<p><input type="button" name="generate_all" id="generate_all" class="aimogen_gutenberg_input button button-primary button-large" value="Generate All"></p>
-					<div class="clear"></div>
-	</div>
-
-	<div class="clear"></div>
-</div>
-</div>
-	</div>
-</div>
-
-<div class="postbox">
-<div class="postbox-header"><h2 class="hndle ui-sortable-handle"><div class="tool" data-tip="Set the general parameters for your generated content."><?php echo esc_html__("Post Options", 'aimogen');?>&nbsp;&#9072;
-                              </div></h2>
-</div><div class="inside">
-<div class="submitbox" id="otherpost">
-
-<div id="other-publishing">
-
-
-	<div class="aimogen-minor-publishing-actions">
-	<div class="cr-align-left">
-	<div class="tool" data-tip="Set the post type."><?php echo esc_html__("Post Type", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-							<select id="submit_type" name="submit_type" class="aimogen_gutenberg_input">
-<?php
-foreach ( get_post_types( '', 'names' ) as $post_type ) {
-   if(strstr($post_type, 'aimogen_'))
-   {
-      continue;
-   }
-   echo '<option value="' . esc_attr($post_type) . '"';
-   echo '>' . esc_html($post_type) . '</option>';
-}
-?>
-							</select> 
-					<div class="clear"></div>
-	<div class="cr-align-left">
-	<div class="tool" data-tip="Set the post status."><?php echo esc_html__("Status", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-							<select id="submit_status" name="submit_status" class="aimogen_gutenberg_input">
-							<option value="draft" selected><?php echo esc_html__("Draft", 'aimogen');?></option>
-							<option value="pending"><?php echo esc_html__("Pending", 'aimogen');?></option>
-							<option value="publish"><?php echo esc_html__("Published", 'aimogen');?></option>
-							<option value="private"><?php echo esc_html__("Private", 'aimogen');?></option>
-							<option value="trash"><?php echo esc_html__("Trash", 'aimogen');?></option>
-							</select> 
-					<div class="clear"></div>
-					<div class="cr-align-left">
-	<div class="tool" data-tip="Stick this post to the front page."><?php echo esc_html__("Sticky", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-							<select id="post_sticky" name="post_sticky" class="aimogen_gutenberg_input">
-							<option value="no"><?php echo esc_html__("No", 'aimogen');?></option>
-							<option value="yes"><?php echo esc_html__("Yes", 'aimogen');?></option>
-							</select> 
-					<div class="clear"></div>
-					<div class="cr-align-left">
-	<div class="tool" data-tip="Set the post author."><?php echo esc_html__("Author", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-<?php
-	$curruser = get_current_user_id();
-    wp_dropdown_users(['class' => 'aimogen_gutenberg_input', 'id' => 'post_author', 'name' => 'post_author', 'selected' => $curruser, 'role__in' => array('administrator', 'editor', 'author', 'contributor')]);
-?>
-					<div class="clear"></div>
-					<div class="cr-align-left">
-	<div class="tool" data-tip="Set the post publish date."><?php echo esc_html__("Publish Date", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-<?php
-$date1x = new DateTime('now', aimogen_get_blog_timezone());
-?>
-							<input type="datetime-local" id="post_date" name="post_date" value="<?php echo esc_attr( $date1x->format('Y-m-d\TH:i:s') ); ?>" class="aimogen_gutenberg_input" />
-					<div class="clear"></div>
-					<div class="cr-align-left">
-	<div class="tool" data-tip="Set the post categories."><?php echo esc_html__("Post Categories", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-							<?php
-$default_category = get_option('default_category');
-$args = array(
-	'orderby'          => 'name',
-	'hide_empty'       => 0,
-	'echo'             => 0,
-	'class'            => 'aimogen_gutenberg_input',
-	'id'               => 'post_category',
-	'name'             => 'post_category',
-	'selected'         => $default_category
-);
-$select_cats = wp_dropdown_categories($args);
-$select_cats = str_replace( "name='post_category'", "name='post_category[]' multiple='multiple'", $select_cats );
-$select_cats = str_replace( 'name="post_category"', 'name="post_category[]" multiple="multiple"', $select_cats );
-// ignore, as it is a safe output
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-echo $select_cats;
-?>
-					<div class="clear"></div><div class="cr-align-left">
-	<div class="tool" data-tip="Set the post tags."><?php echo esc_html__("Post Tags", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-							<input id="post_tags" name="post_tags" type="text" list="post_tags_list" class="aimogen_gutenberg_input" value="" placeholder="Tag list"/>
-							<datalist id="post_tags_list">
-<?php
-$xtags = get_tags(array(
-  'hide_empty' => false
-));
-if(!is_wp_error($xtags))
-{
-	foreach ($xtags as $tag) {
-		echo '<option>' . esc_html($tag->name) . '</option>';
-	}
-}
-?>
-							</datalist>
-<small class="cr-align-left aimogen_gutenberg_input"><?php echo esc_html__("Separate tags with commas", 'aimogen');?></small>
-					<div class="clear"></div>
-	</div>
-
-	<div class="clear"></div>
-</div>
-</div>
-	</div>
-</div>
-
-<div class="postbox">
-<div class="postbox-header"><h2 class="hndle ui-sortable-handle"><?php echo esc_html__("Featured Image", 'aimogen');?></h2>
-</div><div class="inside">
-<div class="submitbox" id="submitpost">
-
-<div id="minor-publishing">
-	<div class="aimogen-minor-publishing-actions">
-<?php
-echo '<div class="aimogen_gutenberg_input"><img id="aimogen-preview-image"/></div>';?>
- <input type="hidden" name="aimogen_image_id" id="aimogen_image_id" value="" class="regular-text" />
- <input type='button' class="button-primary" value="<?php esc_attr_e( 'Select an image', 'aimogen' ); ?>" id="aimogen_media_manager"/>
-
-
-	<div class="clear"></div>
-	</div>
-
-	<div class="clear"></div>
-</div>
-</div>
-	</div>
-</div>
-
-<div class="postbox">
-<div class="postbox-header"><h2 class="hndle ui-sortable-handle"><div class="tool" data-tip="Set the general parameters for your generated content."><?php echo esc_html__("Content Parameters", 'aimogen');?>&nbsp;&#9072;
-                              </div></h2>
-</div><div class="inside">
-<div class="submitbox" id="otherpost">
-
-<div id="other-publishing">
-
-
-	<div class="aimogen-minor-publishing-actions">
-	<div class="cr-align-left">
-	<div class="tool" data-tip="Set the language of the created content."><?php echo esc_html__("Language", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-							<input id="language" name="language" type="text" list="languages" class="aimogen_gutenberg_input" value="English" placeholder="Language"/>
-							<datalist id="languages">
-<?php
-foreach($language_names as $ln)
-{
-	echo '<option>' . esc_html($ln) . '</option>';
-}
-?>
-							</datalist>
-					<div class="clear"></div>
-					<div class="cr-align-left">
-	<div class="tool" data-tip="Set the writing style for the created content."><?php echo esc_html__("Writing Style", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-							<input id="writing_style" name="writing_style" type="text" list="writing_styles" class="aimogen_gutenberg_input" value="Creative" placeholder="Style"/>
-							<datalist id="writing_styles">
-							<option>Informative</option>
-							<option>Academic</option>
-							<option>Descriptive</option>
-							<option>Detailed</option>
-							<option>Dramative</option>
-							<option>Fiction</option>
-							<option>Expository</option>
-							<option>Historical</option>
-							<option>Dialogue</option>
-							<option>Creative</option>
-							<option>Critical</option>
-							<option>Narrative</option>
-							<option>Persuasive</option>
-							<option>Reflective</option>
-							<option>Argumentative</option>
-							<option>Analytical</option>
-							<option>Blog</option>
-							<option>News</option>
-							<option>Casual</option>
-							<option>Pastoral</option>
-							<option>Personal</option>
-							<option>Poetic</option>
-							<option>Satirical</option>
-							<option>Sensory</option>
-							<option>Articulate</option>
-							<option>Monologue</option>
-							<option>Colloquial</option>
-							<option>Comparative</option>
-							<option>Concise</option>
-							<option>Biographical</option>
-							<option>Anecdotal</option>
-							<option>Evaluative</option>
-							<option>Letter</option>
-							<option>Lyrical</option>
-							<option>Simple</option>
-							<option>Vivid</option>
-							<option>Journalistic</option>
-							<option>Technical</option>
-							<option>Direct</option>
-							<option>Emotional</option>
-							<option>Metaphorical</option>
-							<option>Objective</option>
-							<option>Rhetorical</option>
-							<option>Theoretical</option>
-							<option>Business</option>
-							<option>Report</option>
-							<option>Research</option>
-							</datalist>
-					<div class="clear"></div>
-					<div class="cr-align-left">
-	<div class="tool" data-tip="Set the writing tone for the created content."><?php echo esc_html__("Writing Tone", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-							<input id="writing_tone" name="writing_tone" type="text" list="writing_tones" class="aimogen_gutenberg_input" value="Neutral" placeholder="Tone"/>
-							<datalist id="writing_tones">
-							<option>Neutral</option>
-							<option>Formal</option>
-							<option>Assertive</option>
-							<option>Cheerful</option>
-							<option>Humorous</option>
-							<option>Informal</option>
-							<option>Inspirational</option>
-							<option>Professional</option>
-							<option>Emotional</option>
-							<option>Persuasive</option>
-							<option>Supportive</option>
-							<option>Sarcastic</option>
-							<option>Condescending</option>
-							<option>Skeptical</option>
-							<option>Narrative</option>
-							<option>Journalistic</option>
-							<option>Conversational</option>
-							<option>Factual</option>
-							<option>Friendly</option>
-							<option>Polite</option>
-							<option>Scientific</option>
-							<option>Sensitive</option>
-							<option>Sincere</option>
-							<option>Curious</option>
-							<option>Dissapointed</option>
-							<option>Encouraging</option>
-							<option>Optimistic</option>
-							<option>Surprised</option>
-							<option>Worried</option>
-							<option>Confident</option>
-							<option>Authoritative</option>
-							<option>Nostalgic</option>
-							<option>Sympathetic</option>
-							<option>Suspenseful</option>
-							<option>Romantic</option>
-							<option>Serious</option>
-							</datalist>
-					<div class="clear"></div>
-	</div>
-
-	<div class="clear"></div>
-</div>
-</div>
-	</div>
-</div>
-
-<div class="postbox">
-<div class="postbox-header"><h2 class="hndle ui-sortable-handle"><div class="tool" data-tip="General settings which will change the text generator behaviour."><?php echo esc_html__("Model Settings", 'aimogen');?>&nbsp;&#9072;
-
-</div></h2><div class="paddings_cr"><input type="button" name="aimogen_toggle_model" id="aimogen_toggle_model" onclick="aimogen_call_func()" class="button button-primary button-large" value="Show"></div>
-</div><div id="model_holder" class="inside cr_display_none">
-<div class="submitbox" id="otherpost">
-
-<div id="other-publishing">
-
-
-	<div class="aimogen-minor-publishing-actions">
-	<div class="cr-align-left">
-	<div class="tool" data-tip="Higher values means the model will take more risks. Between 0 and 1."><?php echo esc_html__("Temperature", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-	<input type="number" min="0" max="2" step="0.01" name="temperature" id="temperature" class="aimogen_gutenberg_input" value="1" placeholder="Temperature">
-					<div class="clear"></div>
-					<div class="cr-align-left">
-	<div class="tool" data-tip="Higher values means the model will generate more content. Accepted ranges vary based on selected AI model max token count."><?php echo esc_html__("Max Tokens", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-	<input type="number" min="1" step="1" name="max_tokens" id="max_tokens" class="aimogen_gutenberg_input" value="4000" placeholder="Max Tokens">
-   <div class="clear"></div>
-					<div class="cr-align-left">
-	<div class="tool" data-tip="Select the AI Assistant you wish to use for the content creator."><?php echo esc_html__("Model", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-							<select id="assistant_id_single" name="assistant_id_single" onchange="singleAssistantChanged();" class="aimogen_gutenberg_input">
-    <?php
-if($all_assistants === false)
-{
-    echo '<option val="" selected disabled>' . esc_html__("Only OpenAI API is supported for Assistants API", 'aimogen') . '</option>';
-}
-else
-{
-    if(count($all_assistants) == 0)
-    {
-        echo '<option val="" selected disabled>' . esc_html__("No Assistans added, go to the plugin's 'AI Assistans' menu to add new assistants!", 'aimogen') . '</option>';
-    }
-    else
-    {
-        echo '<option value="" selected';
-        echo '>' . esc_html__("Don't use assistants, use AI models instead", 'aimogen') . '</option>';
-        foreach($all_assistants as $myassistant)
-        {
-            echo '<option value="' . esc_html($myassistant->ID) .'"';
-            echo '>' . esc_html($myassistant->post_title);
-            echo '</option>';
-        }
-    }
-}
-?>
-    </select>
-                  <div class="clear"></div>
-					<div class="cr-align-left">
-	<div class="tool" data-tip="Select the AI model you wish to use for the content creator."><?php echo esc_html__("Model", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-							<select id="model" name="model" class="disableAssistantsDynamic aimogen_gutenberg_input">
-<?php
-foreach($all_models as $modelx)
-{
-   echo '<option value="' . esc_html($modelx) .'"';
-   echo '>' . esc_html($modelx) . esc_html(aimogen_get_model_provider($modelx)) . '</option>';
-}
-?>
-						</select>
-					<div class="clear"></div>
-	</div>
-
-	<div class="clear"></div>
-</div>
-</div>
-	</div>
-</div>
-
-<div class="postbox">
-<div class="postbox-header"><h2 class="hndle ui-sortable-handle"><div class="tool" data-tip="Enter your prompts, based on which each part of the content will be edited."><?php echo esc_html__("Prompts", 'aimogen');?>&nbsp;&#9072;
-                              </div></h2><div class="paddings_cr"><input type="button" name="aimogen_toggle_prompt" id="aimogen_toggle_prompt" onclick="aimogen_prompt_func()" class="button button-primary button-large" value="Show"></div>
-</div><div id="prompt_holder" class="inside cr_display_none">
-<div class="submitbox" id="submitpost">
-
-<div id="prompt-publishing">
-
-
-	<div class="aimogen-minor-publishing-actions">
-	<div class="cr-align-left">
-	<div class="tool" data-tip="Prompt to be used for the Post Title. You can use the following shortcodes: %%topic%%, %%language%%, %%writing_style%%, %%writing_tone%%"><b><?php echo esc_html__("Title", 'aimogen');?></b> <?php echo esc_html__("Prompt", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-<textarea rows="6" id="prompt_title" placeholder="The prompt to be used for the title generator" class="aimogen_gutenberg_input">Write a title for an article about "%%topic%%" in %%language%%. Style: %%writing_style%%. Tone: %%writing_tone%%. Must be between 40 and 60 characters.</textarea>
-					<div class="clear"></div>
-	</div>
-
-	<div class="aimogen-minor-publishing-actions">
-	<div class="cr-align-left">
-	<div class="tool" data-tip="Prompt to be used for the Post Sections. You can use the following shortcodes: %%title%%, %%language%%, %%writing_style%%, %%writing_tone%%, %%sections_count%%"><b><?php echo esc_html__("Sections", 'aimogen');?></b> <?php echo esc_html__("Prompt", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-<textarea rows="6" id="prompt_sections" placeholder="The prompt to be used for the sections generator" class="aimogen_gutenberg_input">Write %%sections_count%% consecutive headings for an article about "%%title%%", in %%language%%. Style: %%writing_style%%. Tone: %%writing_tone%%.</textarea>
-					<div class="clear"></div>
-	</div>
-
-	<div class="aimogen-minor-publishing-actions">
-	<div class="cr-align-left">
-	<div class="tool" data-tip="Prompt to be used for the Post Content. You can use the following shortcodes: %%title%%, %%language%%, %%writing_style%%, %%writing_tone%%, %%sections%%, %%paragraphs_per_section%%"><b><?php echo esc_html__("Content", 'aimogen');?></b> <?php echo esc_html__("Prompt", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-<textarea rows="6" id="prompt_content" placeholder="The prompt to be used for the content generator" class="aimogen_gutenberg_input">Write an article about "%%title%%" in %%language%%. The article is organized by the following headings:
-
-%%sections%%
-
-Write %%paragraphs_per_section%% paragraphs per heading.
-
-Use HTML for formatting, include h2 tags, h3 tags, lists and bold. When applicable, add also HTML tables with WordPress styling (you can use WordPress table classes). Table data must be relevant, creative, short and simple.
-
-Add an introduction and a conclusion.
-
-Style: %%writing_style%%. Tone: %%writing_tone%%.</textarea>
-					<div class="clear"></div>
-	</div>
-
-	<div class="aimogen-minor-publishing-actions">
-	<div class="cr-align-left">
-	<div class="tool" data-tip="Select if you want to run the above prompt for each section separately or only once for the entire content. Note that changing this settings will automatically change the value of the 'Content Prompt' settings field from above."><?php echo esc_html__("Run The Content Prompt Separately For Each Section", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-			<select id="content_gen_type" name="content_gen_type" onchange="content_gen_changed();" class="aimogen_gutenberg_input">
-			<option value="no"><?php echo esc_html__("No", 'aimogen');?></option>
-			<option value="yes"><?php echo esc_html__("Yes", 'aimogen');?></option>
-			</select> 
-					<div class="clear"></div>
-	</div>
-
-	<div class="aimogen-minor-publishing-actions">
-	<div class="cr-align-left">
-	<div class="tool" data-tip="Prompt to be used for the Post Excerpt. You can use the following shortcodes: %%title%%, %%language%%, %%writing_style%%, %%writing_tone%%, %%sections%%"><b><?php echo esc_html__("Excerpt", 'aimogen');?></b> <?php echo esc_html__("Prompt", 'aimogen');?>:&nbsp;&#9072;
-                              </div>
-							</div>
-<textarea rows="6" id="prompt_excerpt" placeholder="The prompt to be used for the excerpt generator" class="aimogen_gutenberg_input">Write an excerpt for an article about "%%title%%" in %%language%%. Style: %%writing_style%%. Tone: %%writing_tone%%. Must be between 150 and 250 characters.</textarea>
-					<div class="clear"></div>
-	</div>
-
-<div class="aimogen-minor-publishing-actions">
-<div class="cr-align-left">
-<div class="tool" data-tip="Prompt to be used for the Post Custom Fields. You can use the following shortcodes: %%meta_title%%, %%title%%, %%language%%, %%writing_style%%, %%writing_tone%%, %%sections%%"><b><?php echo esc_html__("Custom Fields", 'aimogen');?></b> <?php echo esc_html__("Prompt", 'aimogen');?>:&nbsp;&#9072;
-                           </div>
-                  </div>
-<textarea rows="6" id="prompt_custom" placeholder="The prompt to be used for the custom field generator" class="aimogen_gutenberg_input">Write the content of a WordPress custom field with title: "%%meta_title%%" in %%language%%. Style: %%writing_style%%. Tone: %%writing_tone%%. Must be between 150 and 250 characters.</textarea>
-            <div class="clear"></div>
-</div>
-
-	<div class="clear"></div>
-</div>
-</div>
-	</div>
-</div>
-
-</div></div>
 </div><!-- /post-body -->
 <br class="clear">
 </div></form><!-- /poststuff -->
 
+</div>
+</div>
 </div>
 <?php
 }
