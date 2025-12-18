@@ -1,0 +1,1164 @@
+.aimogen-rounded-circle
+{
+    border-radius: 50%!important;
+}
+.aimogen-client-settings-wrapper {
+    border: 1px solid #d3d9e6;
+    background-color: #fff;
+    padding: 0px;
+    margin-top: 25px;
+}
+.aimogen-inner-wrapper .form-table td {
+    padding: 13px 10px!important;
+}
+.aimogen-inner-wrapper .form-table tr {
+    padding-left: 35px!important;
+    padding-right: 35px!important;
+}
+.aimogen-client-settings-wrapper .ultimate-header {
+    border-top: 4px solid #292c4b;
+    background-color: #292c4b;
+    padding: 23px;
+    padding-top: 10px;
+    padding-bottom: 14px;
+    color: #fff;
+}
+.aimogen-client-settings-wrapper .notice {
+    background-color: #303457 !important;
+    background: #303457 !important;
+    border: 1px solid #292c4b !important;
+    border-left: 4px solid #46b450 !important;
+    padding: 3px 14px 6px 14px !important;
+    margin-bottom: 3px !important;
+    margin-top: 10px !important;
+}
+.aimogen-client-settings-wrapper .ultimate-header img {
+    position: relative;
+    top: 2px;
+}
+.aimogen-client-settings-wrapper .ultimate-header .client-logo {
+    display: inline!important;
+}
+.aimogen-client-settings-wrapper .ultimate-header h1 {
+    display: inline;
+    color: #fff;
+    position: relative;
+    bottom: 15px;
+    left: 14px;
+}
+.aimogen-client-settings-wrapper h3 {
+    margin: 0px;
+    margin-top: 0px;
+    background-color: #f5f5f5!important;
+    border: 1px solid #efeded;
+    border-left: 3.7px solid #5cb85c;
+    padding: 23px 32px 23px 32px;
+    margin-bottom: 8px;
+    color: #2d304b;
+}
+.aimogen-client-settings-wrapper th {
+    padding-left: 1px!important;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    position: relative;
+    top: 11px;
+}
+.aimogen-client-settings-wrapper input[type=radio], .aimogen-client-settings-wrapper input[type=checkbox] {
+    margin-right: 8px;
+    position: relative;
+    bottom: 2px;
+}
+.aimogen-save-section {
+    padding-bottom: 40px!important;
+    padding-top: 5px!important;
+}
+.aimogen-save-section p {
+    padding-bottom: 0px!important;
+    padding-top: 0px!important;
+}
+.aimogen-brand-dash-developer {
+    font-size: 12px;
+    padding-left: 10px;
+    line-height: 15px;
+}
+.aimogen-client-settings-wrapper th p {
+    font-size: 13px;
+    color: #6d6d6d;
+    font-weight: 400!important;
+}
+.aimogen-client-settings-wrapper .aimogen-inner-wrapper .form-table p,
+.aimogen-client-settings-wrapper .aimogen-inner-wrapper .form-table th {
+    font-size: 13px;
+}
+.aimogen-inner-title {
+    font-size: 17px;
+    line-height: 25px;
+    margin-bottom: 5px;
+    margin-top: 2px;
+    padding-bottom: 4px;
+    padding-left: 0px;
+    width: fit-content;
+    color: #2d304b !important;
+    position: relative;
+    margin-left: -5px!important;
+}
+.aimogen-radio-spacing {
+    margin-left: 12px!important;
+}
+.aimogen-radio-row {
+    position: relative;
+    top: 5px;
+}
+.aimogen-client-settings-wrapper .updated {
+    margin-top: 8px!important;
+    margin-bottom: 4px!important;
+    background-color: #35395c !important;
+}
+.aimogen-client-settings-wrapper .updated p {
+     position: relative;
+     padding-top: 4px!important;
+     padding-bottom: 0px!important;
+     bottom: 2px;
+}
+.aimogen-client-settings-wrapper .updated a {
+     color: #5cb85c!important;
+}
+.aimogen-client-access {
+    vertical-align: text-top!important;
+}
+@media (min-width: 1600px) {
+.aimogen-client-access.two {
+    position: relative;
+    right: 20%;
+    bottom: 0px;
+}
+}
+@media (min-width: 1400px) and (max-width: 1600px) {
+.aimogen-client-access.two {
+    position: relative;
+    right: 10%;
+    bottom: 0px;
+}
+}
+@media (min-width: 1200px) and (max-width: 1400px) {
+.aimogen-client-access.two {
+    position: relative;
+    right: 10%;
+    bottom: 0px;
+}
+}
+@media (min-width: 1000px) and (max-width: 1200px) {
+.aimogen-client-access.two {
+    position: relative;
+    right: 10%;
+    bottom: 0px;
+}
+}
+.ultimiate-client-footer a {
+    color: #fff!important;
+    text-decoration: none!important;
+}
+.ultimiate-client-footer a:hover {
+    color: #5cb85c!important;
+    text-decoration: none!important;
+}
+.aimogen-client-settings-wrapper div.error {
+    margin-top: 8px!important;
+    margin-bottom: 4px!important;
+    background-color: #303457 !important;
+    border-left-color: #46b450;
+    padding-bottom: 6px!important;
+    padding-top: 3px!important;
+}
+.aimogen-inner-wrapper #upload-btn {
+    position: relative!important;
+    top: 1.75px!important;
+}
+.aimogen-client-settings-wrapper tr {
+    display: block;
+    border-bottom: 1px solid #efeded;
+    padding-top: 11px;
+    padding-bottom: 8px;
+}
+@media (min-width: 1000px) {
+.aimogen-client-settings-wrapper  td {
+    width: 80%!important;
+}
+}
+.aimogen-client-settings-wrapper th {
+    min-width: 270px!important;
+}
+.aimogen_block_input
+{
+    width: 100%!important;
+}
+@media (min-width: 780px) {
+.aimogen-client-access.two, .aimogen-client-access.one {
+    width: 36%!important;
+}
+}
+.aimogen-save-section dashboard .wp-core-ui .button-primary {
+    background: #5cb85c !important;
+    border-color: #5cb85c !important;
+    box-shadow: 0 1px 0 #5cb85c !important;
+    text-shadow: none!important;
+}
+.aimogen-title-holder {
+    background-color: #f5f5f5;
+    position: relative;
+    border-left: 4px solid #42476c !important;
+    margin-left: 1px!important;
+}
+.aimogen-settings-desc {
+    margin-bottom: 22px;
+}
+.toplevel_page_ultimate-client-dash .vc_license-activation-notice, .toplevel_page_ultimate-client-dash #setting-error-tgmpa {
+    display:none!important;
+}
+
+.aimogen-client-welcome {
+    padding: 0px!important;
+}
+.aimogen-client-welcome .title-background {
+    font-size: 14px;
+    padding: 8px 12px;
+    margin: 0;
+    line-height: 1.4;
+    color: #23282d;
+    font-weight: 500;
+    border-bottom: 1px solid #eee;
+}
+.aimogen-welcome-content {
+    padding: 13px;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-top: 5px;
+    padding-bottom: 20px;
+}
+.aimogen-welcome-content img {
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+.aimogen-welcome-content h3, .aimogen-welcome-content h2 {
+    margin-bottom: 7px;
+}
+.aimogen-welcome-content h5 {
+    margin-bottom: 4px!important;
+}
+.aimogen-client-settings-wrapper input[type=checkbox] {
+    border: 1px solid #5cb85c !important;
+    border-radius: 0px!important;
+    height: 20px!important;
+    margin: 0px 9px 0 0!important;
+    padding: 1px!important;
+    width: 20px!important;
+    min-width: 20px!important;
+    box-shadow: none!important;
+}
+
+#brand_dash_widget {
+    display: none;
+}
+.aimogen-client-welcome {
+    display: none;
+}
+@media (min-width: 1000px) {
+.aimogen-client-settings-wrapper th {
+    width: 270px!important;
+}
+}
+.aimogen-disable-option-wrapper {
+    padding-bottom: 12px;
+    display: block;
+}
+.aimogen-disable-option-wrapper input[type=checkbox] {
+    position: relative;
+    top: 0px!important;
+}
+
+.aimogen-client-settings-wrapper .nav-tab-active, .aimogen-client-settings-wrapper .nav-tab-active:focus, .aimogen-client-settings-wrapper .nav-tab-active:focus:active, .aimogen-client-settings-wrapper .nav-tab-active:hover {
+    border-bottom: 1px solid #5cb85c;
+    background: #fff !important;
+    color: #292c4b !important;
+}
+.aimogen-client-settings-wrapper .nav-tab {
+    float: left;
+    border: none!important;
+    border-bottom: none;
+    margin-left: 0px!important;
+    margin-right: 0px!important;
+    border-right: 1px solid #84de95 !important;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 24px;
+    background: #5cb85c;
+    border-top-left-radius:0px!important;
+    border-top-right-radius: 0px!important;
+    color: #fff;
+}
+.aimogen-client-settings-wrapper .nav-tab-wrapper, .wrap h2.nav-tab-wrapper, h1.nav-tab-wrapper {
+    border-bottom: 2px solid #f5f5f5 !important;
+}
+.aimogen-client-settings-wrapper .nav-tab:hover {
+    border-bottom: 1px solid #5cb85c;
+    background: #fff !important;
+    color: #292c4b;
+    margin-bottom: -1px;
+}
+.aimogen-client-settings-wrapper input, .aimogen-client-settings-wrapper select, .aimogen-client-settings-wrapper select[multiple], .aimogen-client-settings-wrapper textarea {
+    padding: 6px!important;
+    background-color: #f1f1f1;
+    padding-left: 10px!important;
+    padding-right: 10px!important;
+    line-height: 19px!important;
+    border-radius: 1px!important;
+    border: 1px solid #ddd !important;
+}
+.aimogen-client-settings-wrapper input[type=text]:not(.input-short, .wp-color-picker) {
+    max-width: 400px;
+    width: 100%;
+}
+.aimogen-client-settings-wrapper .color-field.wp-color-picker {
+    width: 70px!important;
+    margin-right: 9px!important;
+    position: relative;
+    bottom: 1.75px!important;
+}
+.aimogen-client-settings-wrapper .wp-picker-clear {
+    position: relative;
+    top: 2px!important;
+}
+.aimogen-client-settings-wrapper textarea {
+    width: 100%;
+}
+.aimogen-inner-wrapper {
+    padding: 0px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+.ultimiate-client-footer {
+    background-color: #292c4b;
+    padding: 33px 20px 33px 20px;
+    color: #bbbbbb;
+    margin-left: 2px;
+    margin-right: 20px;
+    text-align: right;
+    margin-bottom: 29px!important;
+}
+@media (max-width: 780px) and (min-width:600px) {
+.aimogen-client-settings-wrapper .nav-tab {
+    width: 94%;
+}
+}
+@media (max-width: 600px) {
+.aimogen-client-settings-wrapper .nav-tab {
+    width: 92%;
+    margin-bottom: 0px!important;
+    margin-top: 0px!important;
+}
+}
+.aimogen-widget-count-body {
+    border-bottom: 1px solid #e3dfdf;
+}
+.aimogen-widget-count-body #wp-aimogen_widget_body-editor-container {
+    margin-bottom: 20px;
+}
+.aimogen-widget-count-body th {
+    padding-bottom: 0px!important;
+    margin-bottom: 0px!important;
+    display: block!important;
+}
+.aimogen-widget-count-enable {
+    padding-top: 0px!important;
+    padding-bottom: 15px!important;
+}
+.metabox-holder .postbox-container .empty-container {
+    border: 0px dashed #b4b9be!important;
+}
+
+.aimogen-preview-button {
+    margin-top: 5px;
+    margin-bottom: 30px;
+    display: inline!important;
+    color: #292c4b !important;
+}
+.aimogen-preview-button:hover {
+    margin-top: 5px;
+    margin-bottom: 30px;
+    display: block;
+    color: #5cb85c !important;
+}
+.aimogen-preview-button {
+   position: relative;
+   left: 30px;
+}
+@media (min-width: 700px) {
+.aimogen-preview-button:after {
+    content: "Save changes before previewing";
+    position: absolute;
+    width: fit-content;
+    min-width: 200px;
+    top: -8px;
+    padding: 10px 17px;
+    border-left: 3px solid #5cb85c;
+    margin-left: 25px!important;
+    font-weight: 400!important;
+    color: #6d6d6d;
+    font-weight: 400!important;
+    font-size: 12.25px!important;
+    pointer-events:none!important;
+    background-color: #f5f5f5;
+}
+}
+
+.aimogen-welcome-wrapper .aimogen-leftside, .aimogen-welcome-wrapper .aimogen-rightside {
+    margin: 0px;
+    padding: 30px;
+    -webkit-box-sizing: border-box; 
+    -moz-box-sizing: border-box;    
+    box-sizing: border-box;         
+    vertical-align: top;
+}
+@media (min-width: 782px) {
+.aimogen-welcome-wrapper .aimogen-leftside, .aimogen-welcome-wrapper .aimogen-rightside {
+    width: 49.5%!important;
+    display: inline-block;
+}
+}
+
+.metabox-holder .postbox-container .empty-container {
+    border: 0px dashed #b4b9be!important;
+}
+
+.aimogen-switch {
+    position: relative;
+    display: inline-block;
+    width: 59px;
+    height: 32px!important;
+    margin-right: 14px;
+    bottom: 1.5px;
+}
+.aimogen-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.aimogen-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+.aimogen-slider:before {
+    position: absolute;
+    content: "";
+    height: 24px;
+    width: 24px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+input:checked + .aimogen-slider {
+    background-color: #5cb85c;
+}
+input:focus + .aimogen-slider {
+    box-shadow: 0 0 1px #5cb85c;
+}
+input:checked + .aimogen-slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+}
+
+.aimogen-slider.round {
+    border-radius: 34px;
+}
+.aimogen-slider.round:before {
+    border-radius: 50%;
+}
+
+.aimogen-widget-shortcode-one input, .aimogen-widget-shortcode-one select,.aimogen-widget-shortcode-one textarea {
+    width: 100%!important;
+}
+.aimogen-widget-shortcode-two input, .aimogen-widget-shortcode-two select,.aimogen-widget-shortcode-two textarea {
+    width: 100%!important;
+}
+.aimogen-widget-shortcode-three input, .aimogen-widget-shortcode-three select,.aimogen-widget-shortcode-three textarea {
+    width: 100%!important;
+}
+.aimogen-widget-shortcode-four input, .aimogen-widget-shortcode-four select,.aimogen-widget-shortcode-four textarea {
+    width: 100%!important;
+}
+.aimogen-widget-shortcode-one .gform_wrapper ul.gform_fields li.gfield,.aimogen-widget-shortcode-two .gform_wrapper ul.gform_fields li.gfield,.aimogen-widget-shortcode-three .gform_wrapper ul.gform_fields li.gfield,.aimogen-widget-shortcode-four .gform_wrapper ul.gform_fields li.gfield {
+    padding-right: 0px!important;
+}
+.aimogen-client-settings-wrapper .nav-tab-wrapper, .aimogen-client-settings-wrapper .wrap h2.nav-tab-wrapper {
+    padding-top: 0px!important;
+}
+.aimogen-float-option {
+    right: 0px!important;
+    bottom: 0px!important;
+    position: fixed!important;
+    display: block!important;
+    width: 100%!important;
+    float: right;
+    background-color: #fff!important;
+    border-top: 1px solid #efeded!important;
+    padding-top: 0px!important;
+    padding-bottom: 0px!important;
+    z-index: 2!important;
+}
+@media (min-width: 960px) {
+.aimogen-float-option .aimogen-save-section {
+    margin-left: 240px!important;
+    position: relative;
+    display: block!important;
+    padding-top: 10px!important;
+    padding-bottom: 31px!important;
+    min-width: 600px!important;
+}
+.aimogen-float-option .aimogen-save-section p.submit {
+    margin-top: 10px!important;
+    padding-top: 10px;
+}
+}
+@media (max-width: 960px) {
+.aimogen-float-option .aimogen-save-section {
+    margin-left: 117px!important;
+    position: relative;
+    display: block!important;
+    padding-bottom: 27px!important;
+    min-width: 600px!important;
+}
+.aimogen-float-option .aimogen-save-section p.submit {
+    margin-top: 10px!important;
+    padding-top: 10px;
+}
+}
+@media (max-width: 780px) {
+.aimogen-float-option .aimogen-save-section {
+    margin-left: 71px!important;
+    position: relative;
+    display: block!important;
+    padding-bottom: 27px!important;
+}
+.aimogen-float-option .aimogen-save-section p.submit {
+    margin-top: 11px!important;
+    padding-top: 10px;
+}
+}
+.aimogen-float-option .aimogen-save-section p.submit {
+    display: inline!important;
+}
+.aimogen-inline-option {
+    display: inline-block;
+    margin-right: 25px;
+}
+@media (max-width: 1300px) {
+.aimogen-inline-option {
+    margin-bottom: 20px;
+}
+}
+@media (min-width: 900px) {
+.aimogen-page-navigation.vertical.left.clearfix {
+    float: left;
+}
+}
+.aimogen-page-navigation.vertical.left .aimogen-tabs-navigation-wrapper {
+    float: left;
+}
+.aimogen-page-navigation.vertical .aimogen-tabs-navigation-wrapper {
+    width: 200px;
+    max-width: 200px!important;
+    overflow: hidden!important;
+}
+.aimogen-tab-content {
+    margin-left: 200px;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    background-color: #fff;
+    padding: 0px 25px;
+    padding-bottom: 18px;
+    min-height: 549px;
+}
+.nav-tab-wrapper
+{
+    border-right: 1px solid #ebebed;
+}
+.wrap
+{
+    margin: 0px 20px 0 2px;
+}
+.aimogen-tabs-navigation-wrapper a {
+    display: block;
+    padding: 16px 23px 13px 23px;
+    max-width: 200px!important;
+    border-bottom: 1px solid #ebebed;
+    text-decoration: none;
+    color: #3a5057;
+    font-family: 'Roboto', sans-serif!important;
+    font-size: 14px!important;
+    line-height: 20px;
+    font-style: normal;
+    font-weight: 400!important;
+    text-transform: none;
+}
+.aimogen-nav-tab-active, .aimogen-tabs-navigation-wrapper a:hover {
+    background-color: #5cb85c !important;
+    color: #fff!important;
+}
+.aimogen-tab-content .form-table {
+    position: relative!important;
+    display: inline-block!important;
+}
+.aimogen-tab-content .form-table tbody {
+    position: relative!important;
+    display: inline-block!important;
+    width: 100%;
+}
+.aimogen-tab-content tr {
+    display: block;
+    border: 1px solid #efeded;
+    border-top: 0px solid #efeded;
+    padding-top: 6px;
+    padding-bottom: 3px;
+    padding-left: 22px;
+    padding-right: 22px;
+}
+.aimogen-tab-content #setting-error-aimogen-settings-updated {
+    display: none!important;
+}
+@media (max-width: 900px) {
+.aimogen-page-navigation.vertical .aimogen-tabs-navigation-wrapper {
+    width: 100%;
+    max-width: 100%!important;
+    overflow: hidden!important;
+    display: block;
+}
+.aimogen-tab-content {
+    margin-left: 0px!important;
+    display: block!important;
+}
+.aimogen-float-option {
+    display: block!important;
+    width: 100%!important;
+    float: unset!important;
+}
+.aimogen-page-navigation.vertical.left .aimogen-tabs-navigation-wrapper {
+    float: unset!important;
+}
+.aimogen-tabs-navigation-wrapper a {
+
+    max-width: 100%!important;
+}
+.ultimiate-client-footer {
+    margin-right: 12px!important;
+}
+}
+.aimogen-shortcode-tr,.aimogen-shortcode-tr.aimogen-pro-version {
+    padding-bottom: 11px!important;
+}
+
+.aimogen-upgrade-body {
+    background-color: #292c4b;
+    padding: 65px 30px 90px 30px;
+}
+.aimogen-upgrade-body h1 {
+    color: #fff;
+    text-align: center;
+    text-transform: capitalize;
+    font-family: 'Merriweather', sans-serif;
+    font-size: 2.5em;
+    line-height: 2.1em;
+}
+.aimogen-upgrade-body .upgrade-section p {
+    text-align: center;
+    color: #fff;
+    margin-top: -4px;
+    font-size: 1.2em;
+    opacity: 0.7;
+}
+.aimogen-upgrade-body .upgrade-section a {
+    text-align: center;
+    color: #fff !important;
+    font-size: 1.2em;
+    margin: auto;
+    display: block!important;
+    font-size: 12px;
+    line-height: 53px;
+    height: 53px;
+    font-style: normal;
+    font-weight: 400;
+    background-color: #5cb85c;
+    border: 1px solid #5cb85c !important;
+    border-radius: 0px;
+    -moz-border-radius: 0px;
+    -webkit-border-radius: 0px;
+    letter-spacing: 0px;
+    text-transform: uppercase;
+    border-width: 0px;
+    padding-left: 45px;
+    padding-right: 45px;
+    width: 120px;
+    text-decoration: none!important;
+    font-family: 'Merriweather', sans-serif;
+    margin-top: 30px!important;
+    border-radius: 1px;
+}
+.aimogen-upgrade-body .upgrade-section a:hover {
+    background-color: #303457;
+    border: 1px solid #5cb85c !important;
+}
+.aimogen-upgrade-body .compare-section {
+    padding-top: 25px;
+}
+.aimogen-upgrade-body .compare-section h5 {
+    text-align: center;
+    color: #fff;
+    font-size: 1.4em;
+    font-family: 'Merriweather', sans-serif;
+    margin-bottom: 30px;
+}
+.aimogen-upgrade-body .compare-section .compare-table {
+    background-color: #fff;
+    margin: auto;
+    border-top: 6px solid #5cb85c;
+    border-radius: 2px;
+}
+@media(min-width: 1400px) {
+.aimogen-upgrade-body .compare-section .compare-table {
+    width: 75%;
+}
+}
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-column {
+    width: 33%!important;
+    border-right: 1px solid #1c2a36 !important;
+    height: auto;
+    box-sizing: border-box!important;
+    display: inline-block!important;
+}
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-column ul {
+    display: inline-block!important;
+    width: 100%!important;
+    box-sizing: border-box!important;
+    margin: 0px!important;
+}
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-column li {
+    padding: 10px 25px 10px 25px;
+    box-sizing: border-box!important;
+    border-bottom: 1px solid #efefef;
+    box-sizing: border-box!important;
+    width: 100%;
+    color: #292c4b !important;
+    margin: 0px!important;
+}
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-column.title li {
+    padding-right: 20px!important;
+}
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-column li img {
+    position: relative;
+    top: 3.5px;
+    margin-top: -3px;
+    height: 16px;
+    width: 16px;
+}
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-column.pro {
+    border-right: 0px solid #d2d2d2 !important;
+}
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-column.title {
+    width: 75%!important;
+}
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-column.free,.aimogen-upgrade-body .compare-section .compare-table .aimogen-column.pro {
+    width: 24.5%!important;
+    text-align: center;
+}
+@media(max-width: 1250px) {
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-column.title {
+    width: 80%!important;
+}
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-column.free,.aimogen-upgrade-body .compare-section .compare-table .aimogen-column.pro {
+    width: 19%!important;
+}
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-column.pro {
+    border-bottom: 0px solid #dadada !important;
+}
+}
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-row {
+    width: 100%!important;
+    box-sizing: border-box;
+    height: auto;
+    display: inline-block!important;
+}
+.aimogen-upgrade-body .compare-section .compare-table .aimogen-column .table-header {
+    background-color: #f5f5f5 !important;
+    padding-top: 12px!important;
+    font-weight: 600;
+    font-size: 1.2em;
+    padding-bottom: 12px!important;
+}
+
+.aimogen-tooltip {
+    position: relative;
+    display: block;
+    float: right;
+    padding: 5px;
+    margin: -5px;
+    text-align: center;
+    cursor: pointer;
+}
+.aimogen-tooltip .aimogen-tooltip-text {
+    visibility: hidden;
+    width: 300px;
+    background-color: #303457;
+    color: #fff;
+    text-align: left;
+    border-radius: 1px;
+    padding: 15px 20px;
+    position: absolute;
+    z-index: 1;
+    bottom: 110%;
+    left: 50%;
+    margin-left: -170px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 13px!important;
+    pointer-events: none;
+}
+.aimogen-tooltip .aimogen-tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #1c2a36 transparent transparent transparent;
+}
+.aimogen-tooltip:hover .aimogen-tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+li.aimogen-tooltip {
+    text-align: left!important;
+    float: none!important;
+    padding: 0px;
+    margin: 0px;
+    text-align: center;
+    cursor: default;
+}
+
+.aimogen-dynamic-item {
+    margin: 0px;
+    margin-top: 0px;
+    background-color: #f5f5f5!important;
+    border: 1px solid #efeded;
+    border-left: 3.7px solid #292c4b;
+    padding: 17px 30px 17px 30px;
+    margin-bottom: 5px;
+    color: #2d304b;
+    height: auto;
+    position: relative;
+}
+.aimogen-dynamic-item .aimogen-item-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+.aimogen-dynamic-item .aimogen-item-capabilities .aimogen-admin {
+    display: inline-block;
+    position: relative;
+    bottom: 2px;
+}
+.aimogen-dynamic-item .aimogen-item-capabilities .aimogen-client {
+    display: inline-block;
+    position: relative;
+    bottom: 2px;
+}
+.aimogen-dynamic-item .aimogen-switch {
+    margin-right: 12px;
+    margin-left: 25px;
+    top: 0px;
+    height: 32px!important;
+    width: 59px!important;
+}
+.aimogen-dynamic-item .aimogen-slider:before {
+    height: 24px!important;
+    width: 24px!important;
+}
+@media (min-width: 1000px) {
+.aimogen-dynamic-item .aimogen-item-name {
+    margin-right: 20em;
+    display: inline-block;
+    position:relative;
+}
+.aimogen-dynamic-item .aimogen-item-capabilities {
+    right: 30px;
+    position:absolute;
+    top: 13px;
+}
+}
+@media (max-width: 1000px) {
+.aimogen-dynamic-item .aimogen-item-name {
+    margin-right: 0px!important;
+    display: inline;
+    position:relative;
+}
+.aimogen-dynamic-item .aimogen-item-capabilities {
+    display: block!important;
+    margin-left: -25px!important;
+    margin-top: 20px;
+    margin-bottom: -5px;
+}
+.aimogen-item-toggle {
+    vertical-align: middle;
+    border-right: none!important;
+    margin-right: 0px!important;
+    margin-left: -20px!important;
+    position: relative;
+    display: inline;
+    box-sizing: border-box;
+    line-height: 0px!important;
+}
+}
+.aimogen-dynamic-item.submenu {
+    margin-left: 56px;
+    border-left: 1px solid #efeded
+}
+.aimogen-item-toggle {
+    vertical-align: middle;
+    padding: 18px 26px 15px 26px;
+    border-right: 1px solid #efeded;
+    margin-right: 30px;
+    margin-left: -30px;
+    position: relative;
+    box-sizing: border-box;
+    line-height: 0px!important;
+}
+.aimogen-item-toggle:before {
+    content: "\f140";
+    font: normal 20px/1 dashicons;
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    color: #5cb85c;
+    font-size: 23px!important;
+
+}
+.aimogen-item-toggle.aimogen-item-toggle-active:before {
+    content: "\f142";
+}
+@media (min-width: 780px) {
+.aimogen-client-settings-wrapper input[type=text]:not(.input-short):not(.regular-text) {
+    max-width: 500px;
+    width: 100%;
+}
+}
+
+#wp-admin-bar-aimogen-landing-page-notice a {
+	color:#fff;
+	background-color: #EE3233;
+  padding-left: 14px!important;
+	padding-right: 14px!important;
+}
+
+.aimogen-item-hidden {
+	display: none;
+}
+.aimogen-dynamic-subitems-wrap.aimogen-dynamic-capabilities {
+	margin-left: 56px;
+	overflow: hidden;
+}
+.aimogen-dynamic-capabilities .aimogen-dynamic-item.submenu {
+	margin-left: 0;
+}
+.aimogen-dynamic-subitems-flex {
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+	justify-content: space-between;
+}
+.aimogen-dynamic-subitems-flex .aimogen-dynamic-item {
+	flex: 1 1 25%;
+}
+@media (min-width: 1000px) {
+	.aimogen-dynamic-subitems-flex .aimogen-dynamic-item .aimogen-item-name {
+		margin-right: 10em;
+	}
+}
+.aimogen-pro-extend-cap-screenshot {
+    width: 100%;
+    overflow: hidden!important;
+    box-sizing: border-box;
+    padding-left: 52px;
+}
+.aimogen-upgrade-button {
+    background-color: rgba(108, 209, 127, 0.2);
+}
+.aimogen-client-settings-wrapper .wp-picker-container .wp-color-result.button {
+    border: 1px solid #ccc!important;
+}
+.aimogen-client-settings-wrapper  select {
+    border: 1px solid #ddd!important;
+    position: relative!important;
+    bottom: 5px;
+}
+@media (max-width: 1300px) {
+    .aimogen-inline-option.aimogen-admin-bar-menu {
+        margin-bottom: 20px;
+    }
+}
+
+.aimogen-activation-message {
+    margin-top: 0px;
+    background-color: #f5f5f5 !important;
+    border-left: 4.7px solid #5cb85c;
+    padding: 13px 20px 13px 20px;
+    margin-bottom: 4px!important;
+    margin-top: 20px!important;
+    color: #192531;
+    display: block;
+    width: fit-content;
+}
+
+.wrap .aimogen-notice.notice {
+    padding: 0;
+    margin: 5px 0 10px;
+    border: 1px solid #E5E5E5;
+    background: #FFF;
+    overflow: hidden;
+    -webkit-border-radius: 6px;
+    border-radius: 6px;
+    -webkit-box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 1;
+    min-height: 80px;
+    display: table;
+    font: 13px "Open Sans", sans-serif;
+    width: 100%;
+}
+.aimogen-notice-logo {
+    background-color: #2e3251;
+    padding: 5px 20px;
+}
+.aimogen-notice-logo:before {
+    background-color: #2e3251;
+    content: "";
+    background-size: 47.5px 35px;
+    background-repeat: no-repeat;
+    display: block;
+    width: 47.5px;
+    height: 35px;
+}
+.aimogen-notice > div {
+    display: table-cell;
+    vertical-align: middle;
+    cursor: default;
+}
+.aimogen-notice-message {
+    width: 100%;
+    padding: 10px 30px 10px 20px;
+    color: #444;
+}
+
+.aimogen-inner-wrapper .aimogen-shortcode-tooltip {
+  position: relative;
+  display: inline-block;
+}
+.aimogen-inner-wrapper .aimogen-shortcode-tooltip .aimogen-shortcode-tooltip-text {
+  visibility: hidden;
+  width: 140px;
+  background-color: #292b4b;
+  color: #fff;
+  text-align: center;
+  border-radius: 3px;
+  padding: 5.5px;
+  padding-bottom: 7.5px!important;
+  position: absolute;
+  z-index: 1;
+  bottom: 150%;
+  left: 50%;
+  margin-left: -75px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.aimogen-inner-wrapper .aimogen-shortcode-tooltip .aimogen-shortcode-tooltip-text::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #555 transparent transparent transparent;
+}
+.aimogen-inner-wrapper .aimogen-shortcode-tooltip:hover .aimogen-shortcode-tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+.aimogen-inner-wrapper .aimogen-shortcode-tooltip button {
+    border: none!important;
+    cursor: pointer!important;
+    background-color: #f3f3f3 !important;
+    padding-left: 3px!important;
+    margin-left: 22px;
+    padding-bottom: 5px;
+    padding-top: 3px;
+    position: relative;
+    bottom: 1px;
+    font-size: 12px!important;
+    color: #777 !important;
+}
+.aimogen-inner-wrapper .aimogen-shortcode-tooltip button:focus {
+    outline: none!important;
+    border: none!important;
+}
+.aimogen-inner-wrapper .aimogen-shortcode-tooltip button:hover {
+    border: none!important;
+    cursor: pointer!important;
+    background-color: #f3f3f3 !important;
+    padding-left: 3px!important;
+    margin-left: 22px;
+    padding-bottom: 5px;
+    padding-top: 3px;
+    position: relative;
+    bottom: 1px;
+    font-size: 12px!important;
+    color: #313235 !important;
+}
+.aimogen-inner-wrapper .aimogen-shortcode-tooltip button:before {
+  content: '';
+  width: 0px;
+  height: 0px;
+  border-style: solid;
+  border-width: 12px 15px 12px 0;
+  border-color: transparent #f3f3f3 transparent transparent;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
+  left: -15px;
+  top: 0px;
+  position: absolute;
+}
+.aimogen-inner-wrapper .aimogen-pro-version th {
+    min-width: 270px!important;
+}
+.aimogen-inner-wrapper .aimogen-pro-version .aimogen-shortcode-holder {
+    border: none!important;
+    max-width: 180px!important;
+}
+.aimogen-inner-wrapper .aimogen-pro-version {
+    padding-top: 1px!important;
+    padding-bottom: 15px;
+}
+.aimogen-inner-wrapper .aimogen-pro-version td p {
+    position: relative;
+    top: 5px;
+}

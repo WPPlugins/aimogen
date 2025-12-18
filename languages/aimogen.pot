@@ -1,0 +1,5718 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Aimogen - AI Content Writer, Editor, Chat and "
+"Automation\n"
+"POT-Creation-Date: 2025-11-26 11:28+0200\n"
+"PO-Revision-Date: 2025-11-26 11:28+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Generator: Poedit 3.8\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: aimogen.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+
+#: aimogen-ajax-actions.php:2648 aimogen-ajax-actions.php:2719
+#: aimogen-ajax-actions.php:2851
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: aimogen-ajax-actions.php:2655 aimogen-ajax-actions.php:2744
+msgid "No file sent for upload."
+msgstr ""
+
+#: aimogen-ajax-actions.php:2662 aimogen-ajax-actions.php:2751
+msgid "File size exceeds maximum limit."
+msgstr ""
+
+#: aimogen-ajax-actions.php:2668
+msgid "Invalid file type submitted."
+msgstr ""
+
+#: aimogen-ajax-actions.php:2677
+msgid "Upload error: "
+msgstr ""
+
+#: aimogen-ajax-actions.php:2738
+msgid "You need to enter an OpenAI API key for this feature to work."
+msgstr ""
+
+#: aimogen-ajax-actions.php:2857
+msgid "Missing parameter (uniqid)"
+msgstr ""
+
+#: aimogen-ajax-actions.php:2863
+msgid "Missing parameter (input_text)"
+msgstr ""
+
+#: aimogen-ajax-actions.php:2869
+msgid "Missing parameter (remember_string)"
+msgstr ""
+
+#: aimogen-ajax-actions.php:2875
+msgid "Missing parameter (user_question)"
+msgstr ""
+
+#: aimogen-ajax-actions.php:2897
+msgid "Incomplete POST request for chat"
+msgstr ""
+
+#: aimogen-ajax-actions.php:3066
+msgid "Failed to decode conversation data in request!"
+msgstr ""
+
+#: aimogen-ajax-actions.php:3108 aimogen-streaming.php:391
+#: aimogen-streaming.php:864
+msgid "Invalid model provided: "
+msgstr ""
+
+#: aimogen-ajax-actions.php:3149 aimogen-streaming.php:408
+#: aimogen-streaming.php:873
+msgid "Invalid temperature provided: "
+msgstr ""
+
+#: aimogen-ajax-actions.php:3154 aimogen-streaming.php:413
+#: aimogen-streaming.php:878
+msgid "Invalid top_p provided: "
+msgstr ""
+
+#: aimogen-ajax-actions.php:3159 aimogen-streaming.php:418
+#: aimogen-streaming.php:883
+msgid "Invalid presence_penalty provided: "
+msgstr ""
+
+#: aimogen-ajax-actions.php:3164 aimogen-streaming.php:423
+#: aimogen-streaming.php:888
+msgid "Invalid frequency_penalty provided: "
+msgstr ""
+
+#: aimogen-ajax-actions.php:3170 aimogen-ajax-actions.php:6181
+#: aimogen-streaming.php:58
+msgid "You need to insert a valid OpenAI/AiomaticAPI API Key for this to work!"
+msgstr ""
+
+#. translators: %s: URL
+#. translators: %s is the login URL
+#: aimogen-ajax-actions.php:3179 aimogen-ajax-actions.php:6191
+#: aimogen-streaming.php:432 aimogen-streaming.php:897
+#, php-format
+msgid ""
+"You are not allowed to access this form if you are not logged in. Please <a "
+"href=\"%s\" target=\"_blank\">log in</a> to continue."
+msgstr ""
+
+#: aimogen-ajax-actions.php:3188
+msgid ""
+"Daily token count of your user account was exceeded! Please try again "
+"tomorrow."
+msgstr ""
+
+#: aimogen-ajax-actions.php:3288
+msgid "An internal error occurred, please try again later!"
+msgstr ""
+
+#: aimogen-ajax-actions.php:5677
+msgid "You need to log in to perform this action!"
+msgstr ""
+
+#: aimogen-ajax-actions.php:6200
+msgid ""
+"Daily token limit for your user account was exceeded! Please try again "
+"tomorrow."
+msgstr ""
+
+#: aimogen-ajax-actions.php:6253
+msgid "No image returned from API call: "
+msgstr ""
+
+#: aimogen-generators.php:21 aimogen-generators.php:4391
+#: aimogen-generators.php:8430 aimogen-generators.php:9523
+#: aimogen-generators.php:9836 aimogen-generators.php:10877
+#: aimogen-generators.php:11106 aimogen-generators.php:11345 aimogen.php:3024
+msgid "You are not allowed to do this query"
+msgstr ""
+
+#: aimogen-generators.php:192
+msgid "Empty API key provided!"
+msgstr ""
+
+#: aimogen-generators.php:4445
+msgid "Empty prompt provided for Gemini image generation"
+msgstr ""
+
+#: aimogen-generators.php:8482 aimogen-generators.php:9584
+msgid "Empty prompt added to image generator"
+msgstr ""
+
+#: aimogen-generators.php:9694
+msgid "Failed to execute the Midjourney task!"
+msgstr ""
+
+#: aimogen-generators.php:9703
+msgid "Failed to create the Midjourney task!"
+msgstr ""
+
+#: aimogen-generators.php:9722 aimogen-generators.php:9792
+msgid "Failed to check the Midjourney task!"
+msgstr ""
+
+#: aimogen-generators.php:9736
+msgid "Error during GoAPI fetch call: "
+msgstr ""
+
+#: aimogen-generators.php:9765
+msgid "Failed to execute the Midjourney upscale task!"
+msgstr ""
+
+#: aimogen-generators.php:9773
+msgid "Failed to get upscale API response"
+msgstr ""
+
+#: aimogen-generators.php:9807
+msgid "Error during GoAPI call: "
+msgstr ""
+
+#: aimogen-helpers.php:2290 aimogen-helpers.php:2304 aimogen-helpers.php:2318
+#: aimogen-helpers.php:2335 aimogen-helpers.php:2348
+msgid "All"
+msgstr ""
+
+#: aimogen-helpers.php:2491
+msgid "In"
+msgstr ""
+
+#: aimogen-helpers.php:3142 aimogen-helpers.php:3237
+msgid "Request ID: "
+msgstr ""
+
+#: aimogen-helpers.php:3145
+msgid "System"
+msgstr ""
+
+#: aimogen-helpers.php:3147
+msgid "User"
+msgstr ""
+
+#: aimogen-helpers.php:3151
+msgid "Assistant"
+msgstr ""
+
+#: aimogen-helpers.php:3168 aimogen-helpers.php:3261
+msgid "Prev"
+msgstr ""
+
+#: aimogen-helpers.php:3175 aimogen-helpers.php:3268
+msgid "Next"
+msgstr ""
+
+#: aimogen-helpers.php:3240
+msgid "Input"
+msgstr ""
+
+#: aimogen-helpers.php:3244
+msgid "Embedding"
+msgstr ""
+
+#: aimogen-helpers.php:4714 res/aimogen-spinner-list.php:1707
+msgid "None"
+msgstr ""
+
+#: aimogen-helpers.php:4715
+msgid "Relevance"
+msgstr ""
+
+#: aimogen-helpers.php:4716
+msgid "Price:LowToHigh"
+msgstr ""
+
+#: aimogen-helpers.php:4717
+msgid "Price:HighToLow"
+msgstr ""
+
+#: aimogen-helpers.php:4718
+msgid "NewestArrivals"
+msgstr ""
+
+#: aimogen-helpers.php:4719
+msgid "Featured"
+msgstr ""
+
+#: aimogen-helpers.php:4720
+msgid "AvgCustomerReviews"
+msgstr ""
+
+#: aimogen-helpers.php:4726
+msgid "United States"
+msgstr ""
+
+#: aimogen-helpers.php:4727
+msgid "United Kingdom"
+msgstr ""
+
+#: aimogen-helpers.php:4728
+msgid "United Arab Emirates"
+msgstr ""
+
+#: aimogen-helpers.php:4729
+msgid "Turkey"
+msgstr ""
+
+#: aimogen-helpers.php:4730
+msgid "Spain"
+msgstr ""
+
+#: aimogen-helpers.php:4731
+msgid "Singapore"
+msgstr ""
+
+#: aimogen-helpers.php:4732
+msgid "Mexico"
+msgstr ""
+
+#: aimogen-helpers.php:4733
+msgid "Japan"
+msgstr ""
+
+#: aimogen-helpers.php:4734
+msgid "Italy"
+msgstr ""
+
+#: aimogen-helpers.php:4735
+msgid "Canada"
+msgstr ""
+
+#: aimogen-helpers.php:4736
+msgid "Germany"
+msgstr ""
+
+#: aimogen-helpers.php:4737
+msgid "France"
+msgstr ""
+
+#: aimogen-helpers.php:4738
+msgid "Brasil"
+msgstr ""
+
+#: aimogen-helpers.php:4739
+msgid "India"
+msgstr ""
+
+#: aimogen-helpers.php:4740
+msgid "Australia"
+msgstr ""
+
+#: aimogen-helpers.php:4741
+msgid "Egypt"
+msgstr ""
+
+#: aimogen-helpers.php:4742
+msgid "Poland"
+msgstr ""
+
+#: aimogen-helpers.php:4743
+msgid "Saudi Arabia"
+msgstr ""
+
+#: aimogen-helpers.php:4744
+msgid "Sweden"
+msgstr ""
+
+#: aimogen-helpers.php:4745
+msgid "Netherlands"
+msgstr ""
+
+#. translators: 1: The name of the PHP constant that is set.
+#: aimogen-helpers.php:5663
+#, php-format
+msgid "The %s constant is set to true. WP-Cron spawning is disabled."
+msgstr ""
+
+#. translators: 1: The name of the PHP constant that is set.
+#: aimogen-helpers.php:5668
+#, php-format
+msgid "The %s constant is set to true."
+msgstr ""
+
+#. translators: 1: The HTTP response code.
+#: aimogen-helpers.php:5699
+#, php-format
+msgid "Unexpected HTTP response code: %s"
+msgstr ""
+
+#: aimogen-helpers.php:6023
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: aimogen-helpers.php:6046
+msgid "Collected Leads"
+msgstr ""
+
+#: aimogen-helpers.php:6047
+msgid ""
+"This feature will work only if you enable the 'Lead Capture' chatbot "
+"extension from the 'Extensions' tab, or if you use an AI Assistant which has "
+"the 'Lead Capture' extension enabled."
+msgstr ""
+
+#: aimogen-helpers.php:6053
+msgid "Export All To CSV"
+msgstr ""
+
+#: aimogen-helpers.php:6058
+msgid "Bulk Actions"
+msgstr ""
+
+#: aimogen-helpers.php:6059 aimogen-helpers.php:6129
+#: res/aimogen-assistants.php:303 res/aimogen-chatbot.php:1192
+msgid "Delete"
+msgstr ""
+
+#: aimogen-helpers.php:6061
+msgid "Apply"
+msgstr ""
+
+#: aimogen-helpers.php:6069
+msgid "Email"
+msgstr ""
+
+#: aimogen-helpers.php:6070 res/aimogen-assistants.php:253
+#: res/aimogen-chatbot.php:1155 res/aimogen-single-list.php:303
+#: res/aimogen-single-list.php:314 res/aimogen-single-list.php:325
+msgid "Name"
+msgstr ""
+
+#: aimogen-helpers.php:6071
+msgid "Phone Number"
+msgstr ""
+
+#: aimogen-helpers.php:6072
+msgid "Job Title"
+msgstr ""
+
+#: aimogen-helpers.php:6073
+msgid "Company"
+msgstr ""
+
+#: aimogen-helpers.php:6074
+msgid "Location"
+msgstr ""
+
+#: aimogen-helpers.php:6075
+msgid "Date Collected"
+msgstr ""
+
+#: aimogen-helpers.php:6076
+msgid "Actions"
+msgstr ""
+
+#: aimogen-helpers.php:6135
+msgid "No leads found."
+msgstr ""
+
+#: aimogen-helpers.php:6156
+msgid "&laquo; Previous"
+msgstr ""
+
+#: aimogen-helpers.php:6157
+msgid "Next &raquo;"
+msgstr ""
+
+#: aimogen-helpers.php:6180
+msgid "Invalid image URL."
+msgstr ""
+
+#: aimogen-helpers.php:8245
+msgid "Aimogen"
+msgstr ""
+
+#: aimogen-helpers.php:8252
+msgid "Loading content..."
+msgstr ""
+
+#: aimogen-shortcodes-file.php:337
+msgid "Please select a prompt"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:2881 aimogen-shortcodes-file.php:5720
+msgid "Mute/Unmute"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:2882 aimogen-shortcodes-file.php:5721
+msgid "Disable Chatbot Internet Access"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:2898 aimogen-shortcodes-file.php:5737
+msgid "Export Chat Conversation To File"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:2899 aimogen-shortcodes-file.php:5738
+msgid "Clear Chat Conversation"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:2907 aimogen-shortcodes-file.php:5745
+msgid "Click on a bubble to copy its content!"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:3793
+msgid ""
+"Your message has been flagged as potentially harmful or inappropriate. "
+"Please review your language and content to ensure it aligns with our values "
+"of respect and sensitivity towards others. Thank you for your cooperation."
+msgstr ""
+
+#: aimogen-shortcodes-file.php:3983
+msgid "PDF file uploaded successfully! You can ask questions about it."
+msgstr ""
+
+#: aimogen-shortcodes-file.php:3991
+msgid "PDF file session ended."
+msgstr ""
+
+#: aimogen-shortcodes-file.php:3999
+msgid "Failed to upload the PDF file, please try again later."
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6296
+msgid "Use this bot by default"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6300
+msgid "Ask this bot"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6452
+msgid ""
+"The AI considers this as the end of the text. Please try using a different "
+"text input"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6453
+msgid "File session ended"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6454
+msgid "File upload successful"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6455
+msgid "File upload failed"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6456
+msgid "There was an issue with processing, please try again later"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6457
+msgid "You need to enter a message to speak to the chatbot"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6458
+msgid "Text copied!"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6459
+msgid "Conversation ended"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6521
+msgid "Upload an image to the chatbot"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6525
+msgid "Upload a file to the chatbot"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6531
+msgid "Upload a PDF file to the chatbot"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6577
+msgid "Show chat logs"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6582
+msgid "Start a new chat"
+msgstr ""
+
+#: aimogen-shortcodes-file.php:6629
+msgid "Stop message processing"
+msgstr ""
+
+#: aimogen-streaming.php:27 aimogen-streaming.php:612
+msgid "You are not allowed to do this action!"
+msgstr ""
+
+#: aimogen-streaming.php:200
+msgid "Invalid bufferid sent!"
+msgstr ""
+
+#: aimogen-streaming.php:290
+msgid "Failed to decode conversation data!"
+msgstr ""
+
+#: aimogen-streaming.php:441
+msgid ""
+"Daily token count for your user account is exceeded! Please try again "
+"tomorrow."
+msgstr ""
+
+#: aimogen-streaming.php:540
+msgid "Empty API seed expression provided (after processing)"
+msgstr ""
+
+#: aimogen-streaming.php:558
+msgid "Empty input text provided!"
+msgstr ""
+
+#: aimogen-streaming.php:621
+msgid "Incomplete POST request for chat!"
+msgstr ""
+
+#: aimogen-streaming.php:627
+msgid "You need to insert a valid Anthropic Claude API Key for this to work!"
+msgstr ""
+
+#: aimogen-streaming.php:906
+msgid ""
+"The daily token count for your user account was exceeded! Please try again "
+"tomorrow."
+msgstr ""
+
+#: aimogen.php:33
+msgid "Aimogen Edited"
+msgstr ""
+
+#: aimogen.php:54 res/aimogen-single-list.php:487
+#: res/aimogen-single-list.php:840
+msgid "Yes"
+msgstr ""
+
+#: aimogen.php:58 res/aimogen-single-list.php:486
+#: res/aimogen-single-list.php:839
+msgid "No"
+msgstr ""
+
+#: aimogen.php:1171 aimogen.php:1417
+msgid "Settings"
+msgstr ""
+
+#: aimogen.php:1179 res/aimogen-single-list.php:159
+msgid "Single AI Post Creator"
+msgstr ""
+
+#: aimogen.php:1187 res/aimogen-spinner-list.php:56
+msgid "AI Content Editor"
+msgstr ""
+
+#: aimogen.php:1196 res/aimogen-chatbot.php:428
+msgid "AI Chatbot"
+msgstr ""
+
+#: aimogen.php:1203 res/aimogen-assistants.php:101
+msgid "AI Assistants"
+msgstr ""
+
+#: aimogen.php:1210
+msgid "Logs"
+msgstr ""
+
+#: aimogen.php:1284
+msgid "Show Tutorial Video"
+msgstr ""
+
+#: aimogen.php:1285
+msgid "Hide Tutorial Video"
+msgstr ""
+
+#: aimogen.php:5517
+msgctxt "taxonomy general name"
+msgid "Post Source"
+msgstr ""
+
+#: aimogen.php:5518
+msgctxt "taxonomy singular name"
+msgid "Post Source"
+msgstr ""
+
+#: aimogen.php:5519
+msgid "Search Post Source"
+msgstr ""
+
+#: aimogen.php:5520
+msgid "Popular Post Source"
+msgstr ""
+
+#: aimogen.php:5521
+msgid "All Post Sources"
+msgstr ""
+
+#: aimogen.php:5524
+msgid "Edit Post Source"
+msgstr ""
+
+#: aimogen.php:5525
+msgid "Update Post Source"
+msgstr ""
+
+#: aimogen.php:5526
+msgid "Add New Post Source"
+msgstr ""
+
+#: aimogen.php:5527
+msgid "New Post Source Name"
+msgstr ""
+
+#: aimogen.php:5528
+msgid "Separate Post Source with commas"
+msgstr ""
+
+#: aimogen.php:5529
+msgid "Add or remove Post Source"
+msgstr ""
+
+#: aimogen.php:5530
+msgid "Choose from the most used Post Source"
+msgstr ""
+
+#: aimogen.php:5531
+msgid "No Post Sources found."
+msgstr ""
+
+#: aimogen.php:5532
+msgid "Post Source"
+msgstr ""
+
+#: aimogen.php:5607
+msgid "AI Persona First Message"
+msgstr ""
+
+#: aimogen.php:5634
+msgid "AI Assistant First Message"
+msgstr ""
+
+#: aimogen.php:5705 aimogen.php:5708
+msgid "Embedding updated."
+msgstr ""
+
+#: aimogen.php:5706 aimogen.php:5724 aimogen.php:5742 aimogen.php:5760
+#: aimogen.php:5778 aimogen.php:5796 aimogen.php:5814 aimogen.php:5832
+msgid "Custom field updated."
+msgstr ""
+
+#: aimogen.php:5707 aimogen.php:5725 aimogen.php:5743 aimogen.php:5761
+#: aimogen.php:5779 aimogen.php:5797 aimogen.php:5815 aimogen.php:5833
+msgid "Custom field deleted."
+msgstr ""
+
+#. translators: %s is the post revision title
+#: aimogen.php:5710
+#, php-format
+msgid "Embedding restored to revision from %s"
+msgstr ""
+
+#: aimogen.php:5711
+msgid "Embedding published."
+msgstr ""
+
+#: aimogen.php:5712
+msgid "Embedding saved."
+msgstr ""
+
+#: aimogen.php:5713
+msgid "Embedding submitted."
+msgstr ""
+
+#. translators: %1$s is the scheduled date
+#: aimogen.php:5715
+#, php-format
+msgid "Embedding scheduled for: %1$s."
+msgstr ""
+
+#: aimogen.php:5716
+msgid "Embedding draft updated."
+msgstr ""
+
+#: aimogen.php:5723 aimogen.php:5726
+msgid "Form updated."
+msgstr ""
+
+#. translators: %s is the post revision title
+#: aimogen.php:5728
+#, php-format
+msgid "Form restored to revision from %s"
+msgstr ""
+
+#: aimogen.php:5729
+msgid "Form published."
+msgstr ""
+
+#: aimogen.php:5730
+msgid "Form saved."
+msgstr ""
+
+#: aimogen.php:5731
+msgid "Form submitted."
+msgstr ""
+
+#. translators: %1$s is the scheduled date
+#: aimogen.php:5733
+#, php-format
+msgid "Form scheduled for: %1$s."
+msgstr ""
+
+#: aimogen.php:5734
+msgid "Form draft updated."
+msgstr ""
+
+#: aimogen.php:5741 aimogen.php:5744
+msgid "Persona updated."
+msgstr ""
+
+#. translators: %s is the post revision title
+#: aimogen.php:5746
+#, php-format
+msgid "Persona restored to revision from %s"
+msgstr ""
+
+#: aimogen.php:5747
+msgid "Persona published."
+msgstr ""
+
+#: aimogen.php:5748
+msgid "Persona saved."
+msgstr ""
+
+#: aimogen.php:5749
+msgid "Persona submitted."
+msgstr ""
+
+#. translators: %1$s is the scheduled date
+#: aimogen.php:5751
+#, php-format
+msgid "Persona scheduled for: %1$s."
+msgstr ""
+
+#: aimogen.php:5752
+msgid "Persona draft updated."
+msgstr ""
+
+#: aimogen.php:5759 aimogen.php:5762
+msgid "Assistant updated."
+msgstr ""
+
+#. translators: %s is the post revision title
+#: aimogen.php:5764
+#, php-format
+msgid "Assistant restored to revision from %s"
+msgstr ""
+
+#: aimogen.php:5765
+msgid "Assistant published."
+msgstr ""
+
+#: aimogen.php:5766
+msgid "Assistant saved."
+msgstr ""
+
+#: aimogen.php:5767
+msgid "Assistant submitted."
+msgstr ""
+
+#. translators: %1$s is the scheduled date
+#: aimogen.php:5769
+#, php-format
+msgid "Assistant scheduled for: %1$s."
+msgstr ""
+
+#: aimogen.php:5770
+msgid "Assistant draft updated."
+msgstr ""
+
+#: aimogen.php:5777 aimogen.php:5780
+msgid "AI Batch Request updated."
+msgstr ""
+
+#. translators: %s is the post revision title
+#: aimogen.php:5782
+#, php-format
+msgid "AI Batch Request restored to revision from %s"
+msgstr ""
+
+#: aimogen.php:5783
+msgid "AI Batch Request published."
+msgstr ""
+
+#: aimogen.php:5784
+msgid "AI Batch Request saved."
+msgstr ""
+
+#: aimogen.php:5785
+msgid "AI Batch Request submitted."
+msgstr ""
+
+#. translators: %1$s is the scheduled date
+#: aimogen.php:5787
+#, php-format
+msgid "AI Batch Request scheduled for: %1$s."
+msgstr ""
+
+#: aimogen.php:5788
+msgid "AI Batch Request draft updated."
+msgstr ""
+
+#: aimogen.php:5795 aimogen.php:5798
+msgid "OmniBlock Template updated."
+msgstr ""
+
+#. translators: %s is the post revision title
+#: aimogen.php:5800
+#, php-format
+msgid "OmniBlock Template restored to revision from %s"
+msgstr ""
+
+#: aimogen.php:5801
+msgid "OmniBlock Template published."
+msgstr ""
+
+#: aimogen.php:5802
+msgid "OmniBlock Template saved."
+msgstr ""
+
+#: aimogen.php:5803
+msgid "OmniBlock Template submitted."
+msgstr ""
+
+#. translators: %1$s is the scheduled date
+#: aimogen.php:5805
+#, php-format
+msgid "OmniBlock Template scheduled for: %1$s."
+msgstr ""
+
+#: aimogen.php:5806
+msgid "OmniBlock Template draft updated."
+msgstr ""
+
+#: aimogen.php:5813 aimogen.php:5816
+msgid "AI Content Editor Template updated."
+msgstr ""
+
+#. translators: %s is the post revision title
+#: aimogen.php:5818
+#, php-format
+msgid "AI Content Editor Template restored to revision from %s"
+msgstr ""
+
+#: aimogen.php:5819
+msgid "AI Content Editor Template published."
+msgstr ""
+
+#: aimogen.php:5820
+msgid "AI Content Editor Template saved."
+msgstr ""
+
+#: aimogen.php:5821
+msgid "AI Content Editor Template submitted."
+msgstr ""
+
+#. translators: %1$s is the scheduled date
+#: aimogen.php:5823
+#, php-format
+msgid "AI Content Editor Template scheduled for: %1$s."
+msgstr ""
+
+#: aimogen.php:5824
+msgid "AI Content Editor Template draft updated."
+msgstr ""
+
+#: aimogen.php:5831 aimogen.php:5834
+msgid "Theme updated."
+msgstr ""
+
+#. translators: %s is the post revision title
+#: aimogen.php:5836
+#, php-format
+msgid "Theme restored to revision from %s"
+msgstr ""
+
+#: aimogen.php:5837
+msgid "Theme published."
+msgstr ""
+
+#: aimogen.php:5838
+msgid "Theme saved."
+msgstr ""
+
+#: aimogen.php:5839
+msgid "Theme submitted."
+msgstr ""
+
+#. translators: %1$s is the scheduled date
+#: aimogen.php:5841
+#, php-format
+msgid "Theme scheduled for: %1$s."
+msgstr ""
+
+#: aimogen.php:5842
+msgid "Theme draft updated."
+msgstr ""
+
+#: aimogen.php:6993
+msgid ""
+"Please enable the cURL PHP extension. Contact your hosting provider for "
+"assistance."
+msgstr ""
+
+#: aimogen.php:6994 aimogen.php:7002 aimogen.php:7019 aimogen.php:7034
+msgid "Plugin Activation Error"
+msgstr ""
+
+#: aimogen.php:7001
+msgid "You are not allowed to activate plugins!"
+msgstr ""
+
+#. translators: %1$s is the required PHP version, %2$s is the current version
+#: aimogen.php:7015
+#, php-format
+msgid ""
+"This plugin requires PHP version %1$s or higher. Your current version is "
+"%2$s."
+msgstr ""
+
+#. translators: %1$s is the required WordPress version, %2$s is the current version
+#: aimogen.php:7030
+#, php-format
+msgid ""
+"This plugin requires WordPress version %1$s or higher. Your current version "
+"is %2$s."
+msgstr ""
+
+#: res/StatisticsClass.php:133 res/StatisticsClass.php:147
+#: res/StatisticsClass.php:234 res/StatisticsClass.php:507
+#: res/StatisticsClass.php:511
+msgid "You have reached the usage limit."
+msgstr ""
+
+#: res/StatisticsClass.php:871
+msgid "Limits not available"
+msgstr ""
+
+#: res/StatisticsClass.php:967 res/StatisticsClass.php:980
+#: res/StatisticsClass.php:993 res/StatisticsClass.php:1108
+#: res/StatisticsClass.php:1121 res/StatisticsClass.php:1134
+msgid " used from a maximum of "
+msgstr ""
+
+#: res/StatisticsClass.php:971 res/StatisticsClass.php:1112
+msgid "queries"
+msgstr ""
+
+#: res/StatisticsClass.php:984 res/StatisticsClass.php:1125
+msgid "tokens"
+msgstr ""
+
+#: res/StatisticsClass.php:997 res/StatisticsClass.php:1138
+msgid "USD"
+msgstr ""
+
+#: res/StatisticsClass.php:1150
+msgid "No limit"
+msgstr ""
+
+#: res/aimogen-assistants.php:63
+msgid ""
+"You must add an OpenAI API Key into the plugin's 'Settings' menu before you "
+"can use this feature!"
+msgstr ""
+
+#: res/aimogen-assistants.php:70
+msgid "This feature is currently not supported when using Azure/Claude API!"
+msgstr ""
+
+#: res/aimogen-assistants.php:79
+msgid ""
+"This feature is currently supported only if you enter a single OpenAI API "
+"key in the plugin's 'Settings' menu."
+msgstr ""
+
+#: res/aimogen-assistants.php:86
+msgid "You need to add an API key in plugin settings for this to work."
+msgstr ""
+
+#: res/aimogen-assistants.php:94
+msgid "This feature is currently supported only for OpenAI API keys."
+msgstr ""
+
+#: res/aimogen-assistants.php:104
+msgid "Tutorial"
+msgstr ""
+
+#: res/aimogen-assistants.php:105
+msgid "Manage Assistants"
+msgstr ""
+
+#: res/aimogen-assistants.php:106
+msgid "Manage Assistant Files"
+msgstr ""
+
+#: res/aimogen-assistants.php:110
+msgid "What are AI Assistants?"
+msgstr ""
+
+#: res/aimogen-assistants.php:111
+msgid ""
+"The Assistants API (or AI GPTs) is a cool feature that lets you create AI "
+"helpers in your applications, like your WordPress site. These assistants can "
+"do a bunch of stuff like run code, find information, and even call functions "
+"to get things done. Right now, it works with a few handy tools, and there's "
+"more coming soon."
+msgstr ""
+
+#: res/aimogen-assistants.php:112
+msgid ""
+"To add an Assistants to your WordPress site, you'll follow steps like these:"
+msgstr ""
+
+#: res/aimogen-assistants.php:113
+msgid "Step 1a: Set Up Your Assistant"
+msgstr ""
+
+#: res/aimogen-assistants.php:114
+msgid ""
+"Go to the 'Manage Assistants' tab and click the 'Add New Assistant' button. "
+"Fill out an intuitive name for the assistant, select an AI model, add a "
+"description and in the 'Assistant Context Prompt' settings field, be sure to "
+"add any information that the Assistant should be aware of. Here you can "
+"teach it about its name, role and purpose. You can also enable advanced "
+"features like 'Code Interpreter' and 'File Search', add your own functions "
+"or even upload files for the assistant to process and to extract content "
+"from them. Finally, you can assign also an avatar for the Assistant, which "
+"will be used for the chatbot, when this assistant is used."
+msgstr ""
+
+#: res/aimogen-assistants.php:115
+msgid "Step 1b: Set Up Your Assistant"
+msgstr ""
+
+#: res/aimogen-assistants.php:116
+msgid ""
+"If you already have assistants created on OpenAI's platform, you can import "
+"these assistants, using the 'Import Assistants From OpenAI' button. All "
+"create assistants will appear in the plugin and will be able to be used."
+msgstr ""
+
+#: res/aimogen-assistants.php:117
+msgid "Step 2: Select The Assistants To Be Used In Plugin Settings"
+msgstr ""
+
+#: res/aimogen-assistants.php:118
+msgid ""
+"The bulk of the work is done, now you can go to the part of the plugin where "
+"you want to use assistants and select the assistant instead of the AI model "
+"(usually, you will find an 'AI Assistant Name' settings field, where you "
+"will be able to select the imported assistants."
+msgstr ""
+
+#: res/aimogen-assistants.php:119
+msgid ""
+"That's it! You've successfully set up an AI-powered Assistant on your "
+"WordPress website using the Aimogen plugin. This Assistant can be a valuable "
+"tool for engaging with your website visitors, answering frequently asked "
+"questions, and providing personalized assistance, or even create content for "
+"your site which is highly focused on your specific needs."
+msgstr ""
+
+#: res/aimogen-assistants.php:120
+msgid "AI Assistants Tutorial Video"
+msgstr ""
+
+#: res/aimogen-assistants.php:134
+msgid "Upload A New Assistant File"
+msgstr ""
+
+#: res/aimogen-assistants.php:139
+msgid "Select A File To Upload"
+msgstr ""
+
+#: res/aimogen-assistants.php:146
+msgid "File uploaded successfully!"
+msgstr ""
+
+#: res/aimogen-assistants.php:147 res/aimogen-assistants.php:389
+#: res/aimogen-chatbot.php:2371
+msgid "Uploading"
+msgstr ""
+
+#: res/aimogen-assistants.php:153
+msgid "Upload to OpenAI"
+msgstr ""
+
+#: res/aimogen-assistants.php:154
+msgid "Maximum upload file size:"
+msgstr ""
+
+#: res/aimogen-assistants.php:158
+msgid "(Please increase this value if you want to upload larger files)"
+msgstr ""
+
+#: res/aimogen-assistants.php:168
+msgid "Manage Uploaded Assistant Files"
+msgstr ""
+
+#: res/aimogen-assistants.php:170
+msgid "Sync Files"
+msgstr ""
+
+#: res/aimogen-assistants.php:171
+msgid "View Files On OpenAI"
+msgstr ""
+
+#: res/aimogen-assistants.php:175 res/aimogen-chatbot.php:1164
+#: res/aimogen-spinner-list.php:1712
+msgid "ID"
+msgstr ""
+
+#: res/aimogen-assistants.php:176
+msgid "Size"
+msgstr ""
+
+#: res/aimogen-assistants.php:177
+msgid "Purpose"
+msgstr ""
+
+#: res/aimogen-assistants.php:178
+msgid "Created At"
+msgstr ""
+
+#: res/aimogen-assistants.php:179
+msgid "Filename"
+msgstr ""
+
+#: res/aimogen-assistants.php:180 res/aimogen-single-list.php:470
+msgid "Status"
+msgstr ""
+
+#: res/aimogen-assistants.php:181
+msgid "Action"
+msgstr ""
+
+#: res/aimogen-assistants.php:189
+msgid "Manage Assistants:"
+msgstr ""
+
+#: res/aimogen-assistants.php:192
+msgid "Import Assistants From OpenAI"
+msgstr ""
+
+#: res/aimogen-assistants.php:195 res/aimogen-assistants.php:456
+msgid "Add New Assistant"
+msgstr ""
+
+#: res/aimogen-assistants.php:198 res/aimogen-assistants.php:346
+msgid "Backup/Restore Assistants"
+msgstr ""
+
+#: res/aimogen-assistants.php:201
+msgid "Check On OpenAI"
+msgstr ""
+
+#: res/aimogen-assistants.php:204
+msgid "Delete Selected Assistants"
+msgstr ""
+
+#: res/aimogen-assistants.php:225
+msgid "All assistants"
+msgstr ""
+
+#: res/aimogen-assistants.php:256
+msgid "Description"
+msgstr ""
+
+#: res/aimogen-assistants.php:259 res/aimogen-chatbot.php:1161
+msgid "Avatar"
+msgstr ""
+
+#: res/aimogen-assistants.php:262
+msgid "Assistant Local ID"
+msgstr ""
+
+#: res/aimogen-assistants.php:265
+msgid "Assistant OpenAI ID"
+msgstr ""
+
+#: res/aimogen-assistants.php:268 res/aimogen-chatbot.php:1167
+#: res/aimogen-spinner-list.php:1702 res/aimogen-spinner-list.php:1727
+msgid "Date"
+msgstr ""
+
+#: res/aimogen-assistants.php:271 res/aimogen-chatbot.php:1170
+msgid "Manage"
+msgstr ""
+
+#: res/aimogen-assistants.php:296
+msgid "Test"
+msgstr ""
+
+#: res/aimogen-assistants.php:300
+msgid "Sync"
+msgstr ""
+
+#: res/aimogen-assistants.php:301 res/aimogen-chatbot.php:1191
+msgid "Duplicate"
+msgstr ""
+
+#: res/aimogen-assistants.php:302 res/aimogen-chatbot.php:1190
+msgid "Edit"
+msgstr ""
+
+#: res/aimogen-assistants.php:304
+msgid "Convert To Persona"
+msgstr ""
+
+#: res/aimogen-assistants.php:313
+msgid ""
+"No assistants added. You can add more using the 'Add New Assistant' button "
+"from above."
+msgstr ""
+
+#: res/aimogen-assistants.php:324 res/aimogen-chatbot.php:776
+#: res/aimogen-chatbot.php:1213
+msgid "Page: "
+msgstr ""
+
+#: res/aimogen-assistants.php:356
+msgid "Restore Assistants From File"
+msgstr ""
+
+#: res/aimogen-assistants.php:360
+msgid "Hit this button and you can restore assistants from file."
+msgstr ""
+
+#: res/aimogen-assistants.php:369 res/aimogen-chatbot.php:2351
+msgid "Backup File (*.json)"
+msgstr ""
+
+#: res/aimogen-assistants.php:377 res/aimogen-chatbot.php:2359
+msgid "Overwrite Existing"
+msgstr ""
+
+#: res/aimogen-assistants.php:386
+msgid ""
+"File uploaded successfully you can view it in the assistant listing tab."
+msgstr ""
+
+#: res/aimogen-assistants.php:396
+msgid "Import Assistants From File"
+msgstr ""
+
+#: res/aimogen-assistants.php:398 res/aimogen-chatbot.php:2380
+msgid "Maximum upload file size"
+msgstr ""
+
+#: res/aimogen-assistants.php:412
+msgid "Backup Current Assistants To File:"
+msgstr ""
+
+#: res/aimogen-assistants.php:416
+msgid "Hit this button and you can backup the current assistants to file."
+msgstr ""
+
+#: res/aimogen-assistants.php:427
+msgid "Import Default Assistants (This Can Take For A While)"
+msgstr ""
+
+#: res/aimogen-assistants.php:431
+msgid ""
+"Hit this button and the plugin will create the default assistants which come "
+"bundled with the plugin."
+msgstr ""
+
+#: res/aimogen-assistants.php:439
+msgid "Import Default Assistants"
+msgstr ""
+
+#: res/aimogen-assistants.php:464 res/aimogen-assistants.php:683
+msgid "Assistant Name*"
+msgstr ""
+
+#: res/aimogen-assistants.php:467 res/aimogen-assistants.php:686
+msgid "Set the name of this assistant."
+msgstr ""
+
+#: res/aimogen-assistants.php:473 res/aimogen-assistants.php:692
+msgid "Assistant Model*"
+msgstr ""
+
+#: res/aimogen-assistants.php:476 res/aimogen-assistants.php:695
+msgid "Set the AI model of this assistant."
+msgstr ""
+
+#: res/aimogen-assistants.php:496 res/aimogen-assistants.php:715
+#: res/aimogen-chatbot.php:2293
+msgid " (Vision)"
+msgstr ""
+
+#: res/aimogen-assistants.php:503 res/aimogen-assistants.php:722
+msgid "Model Temperature"
+msgstr ""
+
+#: res/aimogen-assistants.php:506 res/aimogen-assistants.php:725
+msgid ""
+"What sampling temperature to use, between 0 and 2. Higher values like 0.8 "
+"will make the output more random, while lower values like 0.2 will make it "
+"more focused and deterministic."
+msgstr ""
+
+#: res/aimogen-assistants.php:512 res/aimogen-assistants.php:731
+msgid "Model Top_p"
+msgstr ""
+
+#: res/aimogen-assistants.php:515 res/aimogen-assistants.php:734
+msgid ""
+"An alternative to sampling with temperature, called nucleus sampling, where "
+"the model considers the results of the tokens with top_p probability mass. "
+"So 0.1 means only the tokens comprising the top 10% probability mass are "
+"considered."
+msgstr ""
+
+#: res/aimogen-assistants.php:521 res/aimogen-assistants.php:740
+msgid "Assistant Description"
+msgstr ""
+
+#: res/aimogen-assistants.php:524 res/aimogen-assistants.php:743
+msgid "Set the description of this assistant."
+msgstr ""
+
+#: res/aimogen-assistants.php:530 res/aimogen-assistants.php:749
+msgid "Assistant Context Prompt"
+msgstr ""
+
+#: res/aimogen-assistants.php:534 res/aimogen-assistants.php:753
+#, php-format
+msgid ""
+"Set the prompt which will be sent to the AI. Add a context to the AI "
+"chatbot, so it knows how to act and how to respond to customers. You can "
+"define here the language, tone of voice and role of the AI assistant. Any "
+"other settings will also be able to be defined here. This text will be "
+"preppended to each conversation, to teach the AI some additional info about "
+"you or its behavior. This text will not be displayed to users, it will be "
+"only sent to the chatbot. You can also use shortcodes in this field. List of "
+"supported shortcodes: %%post_title%%, %%post_content%%, "
+"%%post_content_plain_text%%, %%post_excerpt%%, %%post_cats%%, %%post_tags%%, "
+"%%featured_image%%, %%blog_title%%, %%author_name%%, %%current_date_time%%, "
+"%%post_link%%, %%random_sentence%%, %%random_sentence2%%, %%user_name%%, "
+"%%user_email%%, %%user_display_name%%, %%user_role%%, %%user_id%%, "
+"%%user_firstname%%, %%user_lastname%%, %%user_url%%, %%user_description%%. "
+"You can also use custom fields (post meta) that it's assigned to posts using "
+"custom shortcodes in this format: %%!custom_field_slug!%%. You can also use "
+"custom user meta fields (user meta) which is assigned to users using custom "
+"shortcodes in this format: %%~custom_field_slug~%%. Example: if you wish to "
+"add data that is imported from the custom field post_data, you should use "
+"this shortcode: %%!post_data!%%. The length of this command should not be "
+"greater than the max token count set in the settings for the seed command - "
+"Update: %%related_questions_KEYWORD%% is also supported, to get a list of "
+"PAA questions for the KEYWORD you want to use. Update: nested shortcodes "
+"also supported (shortcodes generated by rules from other plugins)."
+msgstr ""
+
+#: res/aimogen-assistants.php:540 res/aimogen-assistants.php:759
+msgid "Assistant First Message"
+msgstr ""
+
+#: res/aimogen-assistants.php:544 res/aimogen-assistants.php:763
+msgid "Set the first message of this assistant."
+msgstr ""
+
+#: res/aimogen-assistants.php:550 res/aimogen-assistants.php:769
+msgid "Code Interpreter"
+msgstr ""
+
+#: res/aimogen-assistants.php:554 res/aimogen-assistants.php:773
+msgid ""
+"Code Interpreter enables the assistant to write and run code. This tool can "
+"process files with diverse data and formatting, and generate files such as "
+"graphs. This feature supports a maximum of 20 files."
+msgstr ""
+
+#: res/aimogen-assistants.php:558 res/aimogen-assistants.php:777
+msgid "File Search"
+msgstr ""
+
+#: res/aimogen-assistants.php:562 res/aimogen-assistants.php:781
+msgid ""
+"File Search enables the assistant with knowledge from files that you or your "
+"users upload. Once a file is uploaded, the assistant automatically decides "
+"when to retrieve content based on user requests. To enable this "
+"functionality, a newer model is needed, version 1106 or newer."
+msgstr ""
+
+#: res/aimogen-assistants.php:566 res/aimogen-assistants.php:785
+msgid "Assistant Files"
+msgstr ""
+
+#: res/aimogen-assistants.php:570 res/aimogen-assistants.php:789
+msgid ""
+"Select the files which will be available for the assistant. You can add more "
+"files in the 'Manage Assistant Files' menu. To enable this functionality, "
+"code interpreter or file_search needs to be enabled for this assistant."
+msgstr ""
+
+#: res/aimogen-assistants.php:578 res/aimogen-assistants.php:797
+msgid "Assistant Functions"
+msgstr ""
+
+#: res/aimogen-assistants.php:582 res/aimogen-assistants.php:801
+msgid ""
+"Set the function or an array of functions, which the assistant will be able "
+"to call You need to respect the required function format, for this to work."
+msgstr ""
+
+#: res/aimogen-assistants.php:610 res/aimogen-assistants.php:829
+msgid "Disable Functions"
+msgstr ""
+
+#: res/aimogen-assistants.php:612 res/aimogen-assistants.php:831
+msgid "AI Generate Reasoning"
+msgstr ""
+
+#: res/aimogen-assistants.php:613 res/aimogen-assistants.php:832
+msgid "End Conversation"
+msgstr ""
+
+#: res/aimogen-assistants.php:614 res/aimogen-assistants.php:833
+msgid "Dall-E AI Images"
+msgstr ""
+
+#: res/aimogen-assistants.php:615 res/aimogen-assistants.php:834
+msgid "Stable Diffusion AI Images"
+msgstr ""
+
+#: res/aimogen-assistants.php:616 res/aimogen-assistants.php:835
+msgid "Midjourney AI Images"
+msgstr ""
+
+#: res/aimogen-assistants.php:617 res/aimogen-assistants.php:836
+msgid "Replicate AI Images"
+msgstr ""
+
+#: res/aimogen-assistants.php:618 res/aimogen-assistants.php:837
+msgid "Ideogram AI Images"
+msgstr ""
+
+#: res/aimogen-assistants.php:619 res/aimogen-assistants.php:838
+msgid "Google AI Images"
+msgstr ""
+
+#: res/aimogen-assistants.php:620 res/aimogen-assistants.php:839
+msgid "Stable Diffusion AI Videos"
+msgstr ""
+
+#: res/aimogen-assistants.php:621 res/aimogen-assistants.php:840
+msgid "Lead Capture"
+msgstr ""
+
+#: res/aimogen-assistants.php:622 res/aimogen-assistants.php:841
+msgid "Amazon Product Listing"
+msgstr ""
+
+#: res/aimogen-assistants.php:623 res/aimogen-assistants.php:842
+msgid "Amazon Product Details"
+msgstr ""
+
+#: res/aimogen-assistants.php:624 res/aimogen-assistants.php:843
+msgid "Booking Calendar Integration"
+msgstr ""
+
+#: res/aimogen-assistants.php:625 res/aimogen-assistants.php:844
+msgid "Website Scraper"
+msgstr ""
+
+#: res/aimogen-assistants.php:626 res/aimogen-assistants.php:845
+msgid "RSS Parser"
+msgstr ""
+
+#: res/aimogen-assistants.php:627 res/aimogen-assistants.php:846
+msgid "Google SERP Parser"
+msgstr ""
+
+#: res/aimogen-assistants.php:628 res/aimogen-assistants.php:847
+msgid "YouTube Video Search"
+msgstr ""
+
+#: res/aimogen-assistants.php:629 res/aimogen-assistants.php:848
+msgid "YouTube Video Captions Scraper"
+msgstr ""
+
+#: res/aimogen-assistants.php:630 res/aimogen-assistants.php:849
+msgid "Royalty Free Image Search"
+msgstr ""
+
+#: res/aimogen-assistants.php:631 res/aimogen-assistants.php:850
+msgid "Email Sending"
+msgstr ""
+
+#: res/aimogen-assistants.php:632 res/aimogen-assistants.php:851
+msgid "Webhook Calling"
+msgstr ""
+
+#: res/aimogen-assistants.php:633 res/aimogen-assistants.php:852
+msgid "OmniBlock Rule Trigger"
+msgstr ""
+
+#: res/aimogen-assistants.php:634 res/aimogen-assistants.php:853
+msgid "Database Query (WordPress Database Access)"
+msgstr ""
+
+#: res/aimogen-assistants.php:635 res/aimogen-assistants.php:854
+msgid "God Mode (WordPress Function Calling)"
+msgstr ""
+
+#: res/aimogen-assistants.php:636 res/aimogen-assistants.php:855
+msgid "Toubiz API Integration"
+msgstr ""
+
+#: res/aimogen-assistants.php:637 res/aimogen-assistants.php:856
+msgid "Facebook Posting"
+msgstr ""
+
+#: res/aimogen-assistants.php:638 res/aimogen-assistants.php:857
+msgid "Facebook Image Posting"
+msgstr ""
+
+#: res/aimogen-assistants.php:639 res/aimogen-assistants.php:858
+msgid "Twitter Posting"
+msgstr ""
+
+#: res/aimogen-assistants.php:640 res/aimogen-assistants.php:859
+msgid "Threads Posting"
+msgstr ""
+
+#: res/aimogen-assistants.php:641 res/aimogen-assistants.php:860
+msgid "Instagram Image Posting"
+msgstr ""
+
+#: res/aimogen-assistants.php:642 res/aimogen-assistants.php:861
+msgid "Pinterest Image Posting"
+msgstr ""
+
+#: res/aimogen-assistants.php:643 res/aimogen-assistants.php:862
+msgid "Google My Business Posting"
+msgstr ""
+
+#: res/aimogen-assistants.php:644 res/aimogen-assistants.php:863
+msgid "YouTube Community Posting"
+msgstr ""
+
+#: res/aimogen-assistants.php:645 res/aimogen-assistants.php:864
+msgid "Reddit Posting"
+msgstr ""
+
+#: res/aimogen-assistants.php:646 res/aimogen-assistants.php:865
+msgid "LinkedIn Posting"
+msgstr ""
+
+#: res/aimogen-assistants.php:647 res/aimogen-assistants.php:866
+msgid "Assistant Avatar"
+msgstr ""
+
+#: res/aimogen-assistants.php:651 res/aimogen-assistants.php:870
+msgid "Set the avatar of the chatbot assistant."
+msgstr ""
+
+#: res/aimogen-assistants.php:657 res/aimogen-assistants.php:876
+#: res/aimogen-chatbot.php:710 res/aimogen-chatbot.php:987
+#: res/aimogen-chatbot.php:2311
+msgid "Select an avatar"
+msgstr ""
+
+#: res/aimogen-assistants.php:658 res/aimogen-assistants.php:877
+#: res/aimogen-chatbot.php:711 res/aimogen-chatbot.php:988
+#: res/aimogen-chatbot.php:2312
+msgid "Clear avatar"
+msgstr ""
+
+#: res/aimogen-assistants.php:661 res/aimogen-assistants.php:880
+#: res/aimogen-chatbot.php:2315
+msgid "Save"
+msgstr ""
+
+#: res/aimogen-assistants.php:674
+msgid "Edit Assistant"
+msgstr ""
+
+#: res/aimogen-chatbot.php:64 res/aimogen-single-list.php:8
+#: res/aimogen-spinner-list.php:8
+msgid ""
+"You must add an OpenAI/AiomaticAPI API Key into the plugin's 'Settings' menu "
+"before you can use this feature!"
+msgstr ""
+
+#: res/aimogen-chatbot.php:430
+msgid "Bot Configuration"
+msgstr ""
+
+#: res/aimogen-chatbot.php:431
+msgid "Bot Persona Manager"
+msgstr ""
+
+#: res/aimogen-chatbot.php:432
+msgid "Global Chatbots"
+msgstr ""
+
+#: res/aimogen-chatbot.php:433
+msgid "User Interface"
+msgstr ""
+
+#: res/aimogen-chatbot.php:434
+msgid "Styling"
+msgstr ""
+
+#: res/aimogen-chatbot.php:435
+msgid "More Settings"
+msgstr ""
+
+#: res/aimogen-chatbot.php:448 res/aimogen-main.php:194
+#: res/aimogen-spinner-list.php:354
+msgid "Settings saved."
+msgstr ""
+
+#: res/aimogen-chatbot.php:457
+msgid "Bot AI Model/Assistant Settings:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:465
+msgid ""
+"Select the assistant to be used for chatbot. The model used when creating "
+"the bot will be used to create the content."
+msgstr ""
+
+#: res/aimogen-chatbot.php:469
+msgid "Bot Assistant Name (Using This Disables Chatbot Personas):"
+msgstr ""
+
+#: res/aimogen-chatbot.php:476 res/aimogen-single-list.php:742
+#: res/aimogen-spinner-list.php:540
+msgid "Only OpenAI API is supported for Assistants API"
+msgstr ""
+
+#: res/aimogen-chatbot.php:482 res/aimogen-single-list.php:748
+#: res/aimogen-spinner-list.php:546
+msgid ""
+"No Assistans added, go to the plugin's 'AI Assistans' menu to add new "
+"assistants!"
+msgstr ""
+
+#: res/aimogen-chatbot.php:491 res/aimogen-single-list.php:753
+#: res/aimogen-spinner-list.php:555
+msgid "Don't use assistants, use AI models instead"
+msgstr ""
+
+#: res/aimogen-chatbot.php:536
+msgid ""
+"Select if you want to enable file upload for the chatbot. Note that to use "
+"this feature, you will need an AI model which supports file search. "
+"Supported file "
+"types: .c, .cs, .cpp, .doc, .docx, .html, .java, .json, .md, .pdf, .php, .pptx, .py, .rb, .tex, .txt, .css, .js, .sh, .ts"
+msgstr ""
+
+#: res/aimogen-chatbot.php:540
+msgid "Enable File Uploads To The Bot (Using AI Assistants File Search):"
+msgstr ""
+
+#: res/aimogen-chatbot.php:559
+msgid "On"
+msgstr ""
+
+#: res/aimogen-chatbot.php:560
+msgid "Off"
+msgstr ""
+
+#: res/aimogen-chatbot.php:567
+msgid ""
+"An AI Assistant is selected for the chatbot. In this case, the below "
+"settings are loaded directly from the Assistant configuration. You can "
+"manage these settings in the AI Assistant settings."
+msgstr ""
+
+#: res/aimogen-chatbot.php:576
+msgid "Select the model to be used for chatbot."
+msgstr ""
+
+#: res/aimogen-chatbot.php:580
+msgid "Bot Model:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:596
+msgid " [Vision]"
+msgstr ""
+
+#: res/aimogen-chatbot.php:600
+msgid " [Tools]"
+msgstr ""
+
+#: res/aimogen-chatbot.php:610
+msgid "Bot Configuration:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:617
+#, php-format
+msgid ""
+"Set the name of the bot. This will be prepended to each AI message. This is "
+"useful to teach the AI chatbot about its role and name. List of supported "
+"shortcodes: %%post_title%%, %%post_content%%, %%post_content_plain_text%%, "
+"%%post_excerpt%%, %%post_cats%%, %%post_tags%%, %%featured_image%%, "
+"%%blog_title%%, %%author_name%%, %%current_date_time%%, %%post_link%%, "
+"%%random_sentence%%, %%random_sentence2%%, %%user_name%%, %%user_email%%, "
+"%%user_display_name%%, %%user_role%%, %%user_id%%, %%user_firstname%%, "
+"%%user_lastname%%, %%user_url%%, %%user_description%%. You can also use "
+"custom fields (post meta) that it's assigned to posts using custom "
+"shortcodes in this format: %%!custom_field_slug!%%. You can also use custom "
+"user meta fields (user meta) which is assigned to users using custom "
+"shortcodes in this format: %%~custom_field_slug~%%. Example: if you wish to "
+"add data that is imported from the custom field post_data, you should use "
+"this shortcode: %%!post_data!%%. The length of this command should not be "
+"greater than the max token count set in the settings for the seed command - "
+"Update: %%related_questions_KEYWORD%% is also supported, to get a list of "
+"PAA questions for the KEYWORD you want to use. Update: nested shortcodes "
+"also supported (shortcodes generated by rules from other plugins)."
+msgstr ""
+
+#: res/aimogen-chatbot.php:621
+msgid "Bot Name:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:635
+msgid ""
+"Set the role of the bot. This info is only informative, will appear only in "
+"the chatbot interface, is not sent to the AI writer. Be sure to add the role "
+"in the 'Chatbot Context' settings field, for it to take effect in the AI "
+"writer."
+msgstr ""
+
+#: res/aimogen-chatbot.php:639
+msgid "Bot Description:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:653
+#, php-format
+msgid ""
+"Add a context to the AI chatbot, so it knows how to act and how to respond "
+"to customers. You can define here the language, tone of voice and role of "
+"the bot. Any other settings will also be able to be defined here. This text "
+"will be preppended to each conversation, to teach the AI some additional "
+"info about you or its behavior. This text will not be displayed to users, it "
+"will be only sent to the chatbot. You can also use shortcodes in this field. "
+"List of supported shortcodes: %%post_title%%, %%post_content%%, "
+"%%post_content_plain_text%%, %%post_excerpt%%, %%post_cats%%, %%post_tags%%, "
+"%%featured_image%%, %%blog_title%%, %%author_name%%, %%current_date_time%%, "
+"%%post_link%%, %%random_sentence%%, %%random_sentence2%%, %%user_name%%, "
+"%%user_email%%, %%user_display_name%%, %%user_language%%, %%user_role%%, "
+"%%user_id%%, %%user_firstname%%, %%user_lastname%%, %%user_url%%, "
+"%%user_description%%. You can also use custom fields (post meta) that it's "
+"assigned to posts using custom shortcodes in this format: %%!"
+"custom_field_slug!%%. You can also use custom user meta fields (user meta) "
+"which is assigned to users using custom shortcodes in this format: "
+"%%~custom_field_slug~%%. Example: if you wish to add data that is imported "
+"from the custom field post_data, you should use this shortcode: %%!post_data!"
+"%%. The length of this command should not be greater than the max token "
+"count set in the settings for the seed command - Update: "
+"%%related_questions_KEYWORD%% is also supported, to get a list of PAA "
+"questions for the KEYWORD you want to use. Update: nested shortcodes also "
+"supported (shortcodes generated by rules from other plugins). Example of "
+"prompt to pretain the AI --- Article: \"%%post_content%%\" \n"
+"\n"
+" Discussion: \n"
+"\n"
+msgstr ""
+
+#: res/aimogen-chatbot.php:657
+msgid "Bot Context:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:671
+#, php-format
+msgid ""
+"Set the name of the AI. This will be prepended to each AI message. This is "
+"useful to teach the AI chatbot about its role and name. List of supported "
+"shortcodes: %%post_title%%, %%post_content%%, %%post_content_plain_text%%, "
+"%%post_excerpt%%, %%post_cats%%, %%post_tags%%, %%featured_image%%, "
+"%%blog_title%%, %%author_name%%, %%current_date_time%%, %%post_link%%, "
+"%%random_sentence%%, %%random_sentence2%%, %%user_name%%, %%user_email%%, "
+"%%user_display_name%%, %%user_role%%, %%user_id%%, %%user_firstname%%, "
+"%%user_lastname%%, %%user_url%%, %%user_description%%. You can also use "
+"custom fields (post meta) that it's assigned to posts using custom "
+"shortcodes in this format: %%!custom_field_slug!%%. You can also use custom "
+"user meta fields (user meta) which is assigned to users using custom "
+"shortcodes in this format: %%~custom_field_slug~%%. Example: if you wish to "
+"add data that is imported from the custom field post_data, you should use "
+"this shortcode: %%!post_data!%%. The length of this command should not be "
+"greater than the max token count set in the settings for the seed command - "
+"Update: %%related_questions_KEYWORD%% is also supported, to get a list of "
+"PAA questions for the KEYWORD you want to use. Update: nested shortcodes "
+"also supported (shortcodes generated by rules from other plugins)."
+msgstr ""
+
+#: res/aimogen-chatbot.php:675
+msgid "Bot Initial Messages (One Per Line):"
+msgstr ""
+
+#: res/aimogen-chatbot.php:689
+msgid ""
+"Set the avatar image of the AI. This will be shown in the chatbot interface."
+msgstr ""
+
+#: res/aimogen-chatbot.php:693
+msgid "Bot Avatar Image:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:717
+msgid "Select A Chatbot Persona: "
+msgstr ""
+
+#: res/aimogen-chatbot.php:721
+msgid ""
+"Click the persona you want to use in your chatbot and it will be selected "
+"and its values will be automatically filled in the settings fields from "
+"above. All you have to do afterwards, is to save settings and the chatbot "
+"persona will be applied to the chatbot!"
+msgstr ""
+
+#: res/aimogen-chatbot.php:738
+msgid ""
+"Chatbot personas are not available when AI Assistants are used, as in this "
+"case, the persona configuration is loaded from the AI Assistant "
+"configuration. To use AI Personas, disable AI Assistants in the 'Bot "
+"Assistant Name' settings field."
+msgstr ""
+
+#: res/aimogen-chatbot.php:748
+msgid ""
+"No chatbot personas added. Add them in the 'Manage Chatbot Personas' tab."
+msgstr ""
+
+#: res/aimogen-chatbot.php:762
+msgid "No avatar added"
+msgstr ""
+
+#: res/aimogen-chatbot.php:800
+msgid "Global Chatbots Settings:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:807
+msgid ""
+"Select if you want to inject the chatbot globally, to the entire front end "
+"and/or back end of your site."
+msgstr ""
+
+#: res/aimogen-chatbot.php:811
+msgid "Inject Chatbot Globally To Your Site:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:830
+msgid "Select where you want to show the embedded chatbot."
+msgstr ""
+
+#: res/aimogen-chatbot.php:834
+msgid "Chatbot Location:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:853
+msgid "Set the width of the chatbot form embedded. Default is 460px"
+msgstr ""
+
+#: res/aimogen-chatbot.php:857
+msgid "Chatbot Width:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:865
+msgid "Chatbot Icon Settings:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:872
+msgid "Set a icon which will open the chatbot."
+msgstr ""
+
+#: res/aimogen-chatbot.php:876
+msgid "Chatbot Open Icon:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:923
+msgid "Your Own HTML Or Image URL:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:929
+msgid "Tutorial Videos:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:941
+msgid "User Related Settings:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:948
+#, php-format
+msgid ""
+"Set the name of the user. This will be prepended to each user message. This "
+"is useful to teach the AI chatbot about its role and name. List of supported "
+"shortcodes: %%post_title%%, %%post_content%%, %%post_content_plain_text%%, "
+"%%post_excerpt%%, %%post_cats%%, %%post_tags%%, %%featured_image%%, "
+"%%blog_title%%, %%author_name%%, %%current_date_time%%, %%post_link%%, "
+"%%random_sentence%%, %%random_sentence2%%, %%user_name%%, %%user_email%%, "
+"%%user_display_name%%, %%user_role%%, %%user_id%%, %%user_firstname%%, "
+"%%user_lastname%%, %%user_url%%, %%user_description%%. You can also use "
+"custom fields (post meta) that it's assigned to posts using custom "
+"shortcodes in this format: %%!custom_field_slug!%%. You can also use custom "
+"user meta fields (user meta) which is assigned to users using custom "
+"shortcodes in this format: %%~custom_field_slug~%%. Example: if you wish to "
+"add data that is imported from the custom field post_data, you should use "
+"this shortcode: %%!post_data!%%. The length of this command should not be "
+"greater than the max token count set in the settings for the seed command - "
+"Update: %%related_questions_KEYWORD%% is also supported, to get a list of "
+"PAA questions for the KEYWORD you want to use. Update: nested shortcodes "
+"also supported (shortcodes generated by rules from other plugins)."
+msgstr ""
+
+#: res/aimogen-chatbot.php:952
+msgid "User Name:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:966
+msgid ""
+"Set the avatar image of the User. This will be shown in the chatbot "
+"interface."
+msgstr ""
+
+#: res/aimogen-chatbot.php:970
+msgid "User Avatar Image:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:997
+msgid ""
+"Select if you want to use the user's avatar if a logged in user is found to "
+"be using the chatbot."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1001
+msgid "Use User Avatar If A Logged In User Using The Chatbot:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1014
+msgid "Chatbot Interface:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1021
+msgid "Set the placeholder text of the chat input. The default is: empty."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1025
+msgid "Chat Input Placeholder:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1039
+msgid "Set the text of the submit button. The default is: Submit"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1043
+msgid "Chat Input Submit Button Text:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1057
+msgid ""
+"Set the image URL which will be used for the submit button. Note that if you "
+"set this, it will overwrite the submit button text, which instead will be "
+"used as image alt tag and title."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1061
+msgid "Chat Input Submit Button Image URL:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1073
+msgid "Set if you want to show full width buttons."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1077
+msgid "Full Width Buttons:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1094
+msgid ""
+"Set the text of the prompt selection placeholder. The default is: Please "
+"select a prompt"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1098
+msgid "Text For Prompt Templates Selection:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1112
+msgid ""
+"Set the compliance text which will be shown at the bottom of the chatbot "
+"(default is empty)"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1116
+msgid "Chat Compliance Text:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1128
+msgid "Manage Chatbot Personas:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1131
+msgid "Sync Personas"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1134 res/aimogen-chatbot.php:2230
+msgid "Add New Persona"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1137 res/aimogen-chatbot.php:2328
+msgid "Backup/Restore Personas"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1140
+msgid "Delete Selected Personas"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1143
+msgid "Delete All Personas"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1147
+msgid "All personas"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1158
+msgid "Role"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1193
+msgid "Convert to AI Assistant"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1202
+msgid ""
+"No chatbot personas added. You can add more using the 'Add New Persona' "
+"button from above."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1232 res/aimogen-single-list.php:406
+msgid "Tutorial Video:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1242
+msgid "AI Chatbot Default Styling Options:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1249
+msgid "Select if you want to show the chatbot header."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1253
+msgid "Show Chatbot Header:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1270
+msgid ""
+"Select if you want to show the Chat Log TXT or PDF File Download Button."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1274
+msgid "Show Chat Log File Download Button:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1291
+msgid "Select if you want to show the Text-To-Speech Mute Button."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1295
+msgid "Show Text-To-Speech Mute Button:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1303
+msgid "Text-To-Speech feature needs to be active for this feature to work"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1318
+msgid "Select if you want to show the Disable Internet Access Button."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1322
+msgid "Show Disable Internet Access Button:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1330 res/aimogen-chatbot.php:1357
+msgid "You need to enable Internet Access For Chatbots for this to work"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1345
+msgid "Select the default Disable Internet Access Button Default State."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1349
+msgid "Disable Internet Access Button Default State:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1372
+msgid "Select if you want to show the Chat Clearing Button."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1376
+msgid "Show Chat Clearing Button:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1393
+msgid "Select the chat font size of the chatbot form. Default is 1em"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1397
+msgid "Chat Font Size:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1416
+msgid ""
+"Select the width of the chatbot form. For full width, you can set 100% "
+"(default value). You can also set values in pixels, like: 400px"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1420
+msgid "Chat Form Width:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1432
+msgid ""
+"Select the height of the chatbot form. Default is auto. You can set values "
+"in pixels, like: 400px"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1436
+msgid "Chat Form Height:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1448
+msgid ""
+"Select the min-height of the chatbot form (when the form is resized, this is "
+"the minimum height it will be allowed to get. Default is 250px. You can set "
+"values in pixels, like: 400px"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1452
+msgid "Chat Form Min-Height:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1464
+msgid "Select the width of the chatbot top avatar."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1468
+msgid "Chat Top Avatar Width:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1480
+msgid "Select the height of the chatbot top avatar."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1484
+msgid "Chat Top Avatar Height:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1496
+msgid "Select the width of the chatbot conversation avatar."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1500
+msgid "Chat Conversation Avatar Width:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1512
+msgid "Select the height of the chatbot conversation avatar."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1516
+msgid "Chat Conversation Avatar Height:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1528
+msgid "Select the width of the chatbot bubbles."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1532
+msgid "Chat Bubble Width:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1538
+msgid "Full Width"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1539
+msgid "Resize To Text Width"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1549
+msgid "Select the alignment of the chatbot bubbles."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1553
+msgid "Bot Avatar/Chat Bubble Alignment:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1559 res/aimogen-chatbot.php:1581
+msgid "Left"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1560 res/aimogen-chatbot.php:1582
+msgid "Right"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1561 res/aimogen-chatbot.php:1583
+msgid "Center"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1571
+msgid "Select the alignment of the user bubbles."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1575
+msgid "User Avatar/Chat Bubble Alignment:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1593 res/aimogen-chatbot.php:1614
+msgid "Select if you want to show the chatbot avatar in the conversation?"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1597
+msgid "Show AI Chatbot Avatar In Conversation:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1618
+msgid "Show User Chatbot Avatar In Conversation:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1635
+msgid "Set your own custom header text for the chatbot."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1639
+msgid "Chatbot Custom Header Text:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1661
+msgid "Set your own custom footer text for the chatbot."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1665
+msgid "Chatbot Custom Footer Text:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1687
+msgid "Set your own custom CSS code for the chatbot."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1691
+msgid "Chatbot Custom CSS Code:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1708
+msgid "AI Chatbot Coloring Options:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1714 res/aimogen-chatbot.php:1730
+msgid "Select the background color of the chatbot form. Default is #f7f7f9"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1718
+msgid "Form Background Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1734
+msgid "Input Background Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1746
+msgid "Select the font color of the user chatbot form. Default is white"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1750
+msgid "User Font Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1762
+msgid ""
+"Select the font color of the user baloon chatbot form. Default is #0084ff"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1766
+msgid "User Baloon Background Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1778
+msgid "Select the font color of the AI chatbot form. Default is black"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1782
+msgid "AI Font Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1794
+msgid "Select the font color of the AI baloon chatbot form. Default is #f0f0f0"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1798
+msgid "AI Baloon Background Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1810
+msgid "Select the border color for the input field. Default is #e1e3e6"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1814
+msgid "Input Border Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1826
+msgid "Select the text color for the input field. Default is #e1e3e6"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1830
+msgid "Input Text Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1842
+msgid "Select the placeholder color for the input field. Default is #e1e3e6"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1846
+msgid "Input Placeholder Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1858
+msgid "Select the persona name color for the input field. Default is #3c434a"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1862
+msgid "Persona Name Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1874
+msgid "Select the persona role color for the input field. Default is #3c434a"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1878
+msgid "Persona Role Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1890
+msgid "Select the color of the submit button. Default is #55a7e2"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1894
+msgid "Submit Button Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1906
+msgid "Select the text color of the submit button. Default is #55a7e2"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1910
+msgid "Submit Button Text Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1922
+msgid "Select the color of the voice button. Default is #55a7e2"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1926
+msgid "Voice Button Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1938
+msgid "Select the color of the voice button when activated. Default is #55a7e2"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1942
+msgid "Voice Button Activated Color:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:1954
+msgid "Select the looks of your chatbot."
+msgstr ""
+
+#: res/aimogen-chatbot.php:1958
+msgid "Chatbot Theme:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2016
+msgid "Chatbot Theme Management:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2022
+msgid "Save new color themes from current color settings."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2026
+msgid "Save New Theme From Current Colors:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2029
+msgid "Save New Theme"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2036
+msgid "Delete an existing theme from the listed themes."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2040
+msgid "Delete Existing Theme:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2046
+msgid "Select a theme to delete"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2056
+msgid "No saved themes available"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2061
+msgid "Delete Selected Theme"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2067
+msgid "Chatbot Themes Tutorial Video:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2078
+msgid "AI Chatbot Settings:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2085
+msgid ""
+"Select if you want to make the chatbot respond with full text or do you want "
+"to enable response streaming, which is the recommended method to be used. In "
+"this case, the response will appear in real time, as it is generated by the "
+"AI (similar to ChatGPT). You can also use a typing effect, so text will "
+"appear gradually, but in this case, the response will start to appear only "
+"after the AI sent the full response to the plugin. This is also required for "
+"the text-to-speech feature of the plugin."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2089
+msgid "Enable Chatbot Instant Responses:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2093
+msgid ""
+"Note: GPT-5-Pro models do not support response streaming. Please select "
+"another option."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2101
+msgid "Instant Response"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2116
+msgid "Response Streaming (Recommended)"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2117
+msgid "Typewriter Effect"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2127
+msgid ""
+"Select if you want to automatically submit form after speech recognition is "
+"complete."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2131
+msgid "Enable Chat Auto-Submit On Voice Input Completion:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2142
+msgid "GDPR Settings:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2149
+msgid ""
+"Select if you want to show a GDPR data protection overlay on chatbots before "
+"users can start using them."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2153
+msgid "Require GDPR Consent Before Users Can Access The Chatbot:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2168
+#, php-format
+msgid ""
+"Set the chatbot consent text. You can use the following shortcode here: "
+"%%privacy_policy_url%% - the default is: By using this chatbot, you consent "
+"to the collection and use of your data as outlined in our <a "
+"href='%%privacy_policy_url%%' target='_blank'>Privacy Policy</a>. Your data "
+"will only be used to assist with your inquiry."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2172
+msgid "Privacy Policy Notice:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2184
+msgid ""
+"Set the chatbot consent checkbox label. The default is: I agree to the terms."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2188
+msgid "Privacy Policy Consent Checkbox Label:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2200
+msgid "Set the chatbot consent button text. The default is: Start chatting"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2204
+msgid "Privacy Policy Consent Button Text:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2214
+msgid "Privacy Policy Notice Tutorial Video:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2223 res/aimogen-main.php:1216
+#: res/aimogen-spinner-list.php:1768
+msgid "Save Settings"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2238
+msgid "Add New Persona:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2239
+msgid "Persona Name*"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2242
+msgid "Set the name of this persona."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2248
+msgid "Persona Role"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2251
+msgid "Set the role of this persona."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2257
+msgid "Persona Context Prompt*"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2261
+#, php-format
+msgid ""
+"Set the prompt which will be sent to the AI. Add a context to the AI "
+"chatbot, so it knows how to act and how to respond to customers. You can "
+"define here the language, tone of voice and role of the AI persona. Any "
+"other settings will also be able to be defined here. This text will be "
+"preppended to each conversation, to teach the AI some additional info about "
+"you or its behavior. This text will not be displayed to users, it will be "
+"only sent to the chatbot. You can also use shortcodes in this field. List of "
+"supported shortcodes: %%post_title%%, %%post_content%%, "
+"%%post_content_plain_text%%, %%post_excerpt%%, %%post_cats%%, %%post_tags%%, "
+"%%featured_image%%, %%blog_title%%, %%author_name%%, %%current_date_time%%, "
+"%%post_link%%, %%random_sentence%%, %%random_sentence2%%, %%user_name%%, "
+"%%user_email%%, %%user_display_name%%, %%user_role%%, %%user_id%%, "
+"%%user_firstname%%, %%user_lastname%%, %%user_url%%, %%user_description%%. "
+"You can also use custom fields (post meta) that it's assigned to posts using "
+"custom shortcodes in this format: %%!custom_field_slug!%%. You can also use "
+"custom user meta fields (user meta) which is assigned to users using custom "
+"shortcodes in this format: %%~custom_field_slug~%%. Example: if you wish to "
+"add data that is imported from the custom field post_data, you should use "
+"this shortcode: %%!post_data!%%. The length of this command should not be "
+"greater than the max token count set in the settings for the seed command - "
+"Update: %%related_questions_KEYWORD%% is also supported, to get a list of "
+"PAA questions for the KEYWORD you want to use. Update: nested shortcodes "
+"also supported (shortcodes generated by rules from other plugins)."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2267
+msgid "Persona First Message"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2271
+msgid "Set the first message of this persona."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2277
+msgid "Persona AI Model"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2281
+msgid "Set the AI model to be used by the persona."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2301
+msgid "Persona Avatar"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2305
+msgid "Set the avatar of the chatbot persona."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2338
+msgid "Restore Personas From File"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2342
+msgid "Hit this button and you can restore personas from file."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2368
+msgid "File uploaded successfully you can view it in the persona listing tab."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2378
+msgid "Import Personas From File"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2394
+msgid "Backup Current Personas To File:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2398
+msgid "Hit this button and you can backup the current personas to file."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2409
+msgid "Import Default Personas (This Can Take For A While)"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2413
+msgid ""
+"Hit this button and the plugin will create the default personas which come "
+"bundled with the plugin."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2421
+msgid "Import Default Personas"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2434
+msgid "Chatbot Preview"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2448
+msgid ""
+"To add the chat bot to your website, please include the shortcode [aimogen-"
+"chat-form] in the desired location on your site."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2471
+msgid ""
+"Input the chatbot shortcode which will be embedded globally to your site"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2478
+msgid "Rule ID "
+msgstr ""
+
+#: res/aimogen-chatbot.php:2478
+msgid "Advanced Settings"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2487
+msgid ""
+"Set a list of URL where to not show the chatbot. You can enter multiple "
+"URLs, each on a new line."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2490
+msgid "Do Not Show The Chatbot On These URLs:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2500
+msgid ""
+"Set a list of URL only where to show the chatbot. You can enter multiple "
+"URLs, each on a new line. If you enter a list of URLs, the chatbot will be "
+"shown only on these URls and not on any other URLs from your site."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2503
+msgid "Show The Chatbot Only On These URLs:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2513
+msgid ""
+"Set the hour period of each day, when you want to show the chatbot embedded "
+"on your site. Your current server time is: "
+msgstr ""
+
+#: res/aimogen-chatbot.php:2516
+msgid "Show The Chatbot Between Specific Hours Each Day:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2526
+msgid ""
+"Set the days of the week, when you want to always show the chatbot "
+"(regardless of the above hour limitations)."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2529
+msgid "Days When To Always Show The Chatbot:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2547
+msgid "Set the days of the week, when you want to never show the chatbot."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2550
+msgid "Days When To Never Show The Chatbot:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2568
+msgid "Select the WordPress content where to not show the chatbot."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2571
+msgid "Do Not Show The Chatbot On This WordPress Content:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2584
+msgid "Select the WordPress content only where to show the chatbot."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2587
+msgid "Show The Chatbot Only On This WordPress Content:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2600
+msgid "Select the languages for which the chatbot will not be shown."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2603
+msgid "Do Not Show The Chatbot For These Languages:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2616
+msgid "Select the languages for only which the chatbot will be shown."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2619
+msgid "Show The Chatbot Only For These Languages:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2632
+msgid "Select the user roles for which the chatbot will not be shown."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2635
+msgid "Do Not Show The Chatbot For These User Roles:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2648
+msgid "Select the user roles for only which the chatbot will be shown."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2651
+msgid "Show The Chatbot Only For These User Roles:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2664
+msgid "Select the devices for which the chatbot will not be shown."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2667
+msgid "Do Not Show The Chatbot For These Devices:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2680
+msgid "Select the devices for only which the chatbot will be shown."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2683
+msgid "Show The Chatbot Only For These Devices:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2696
+msgid "Select the Operating Systems for which the chatbot will not be shown."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2699
+msgid "Do Not Show The Chatbot For These Operating Systems:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2712
+msgid "Select the Operating Systems for only which the chatbot will be shown."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2715
+msgid "Show The Chatbot Only For These Operating Systems:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2728
+msgid "Select the Browsers for which the chatbot will not be shown."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2731
+msgid "Do Not Show The Chatbot For These Browsers:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2744
+msgid "Select the Browsers for only which the chatbot will be shown."
+msgstr ""
+
+#: res/aimogen-chatbot.php:2747
+msgid "Show The Chatbot Only For These Browsers:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2760
+msgid ""
+"Select the IP Addresses for which the chatbot will not be shown. List of IP "
+"addresses or IP ranges. Examples: 46.33.233.31, 46.0-46.1"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2763
+msgid "Do Not Show The Chatbot For These IP Addresses:"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2766 res/aimogen-chatbot.php:2778
+msgid "IP Addresses / Ranges"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2772
+msgid ""
+"Select the IP Addresses for only which the chatbot will be shown. List of IP "
+"addresses or IP ranges. Examples: 46.33.233.31, 46.0-46.1"
+msgstr ""
+
+#: res/aimogen-chatbot.php:2775
+msgid "Show The Chatbot Only For These IP Addresses:"
+msgstr ""
+
+#: res/aimogen-logs.php:29
+msgid "Logs & Translations"
+msgstr ""
+
+#: res/aimogen-logs.php:31
+msgid "Activity Logs"
+msgstr ""
+
+#: res/aimogen-logs.php:32
+msgid "System Info"
+msgstr ""
+
+#: res/aimogen-logs.php:36
+msgid "General System Info:"
+msgstr ""
+
+#: res/aimogen-logs.php:40
+msgid "Some general system information."
+msgstr ""
+
+#: res/aimogen-logs.php:48
+msgid "Your User Agent:"
+msgstr ""
+
+#: res/aimogen-logs.php:52
+msgid "PHP Memory Limit:"
+msgstr ""
+
+#: res/aimogen-logs.php:56
+msgid "PHP DateTime Class:"
+msgstr ""
+
+#: res/aimogen-logs.php:57 res/aimogen-logs.php:61
+msgid "Available"
+msgstr ""
+
+#: res/aimogen-logs.php:57 res/aimogen-logs.php:61
+msgid "Not available"
+msgstr ""
+
+#: res/aimogen-logs.php:60
+msgid "PHP Curl:"
+msgstr ""
+
+#: res/aimogen-logs.php:66
+msgid "Detailed System Info:"
+msgstr ""
+
+#: res/aimogen-logs.php:70
+msgid "More advanced and detailed system information."
+msgstr ""
+
+#: res/aimogen-logs.php:76 res/aimogen-logs.php:80
+msgid "WordPress Environment"
+msgstr ""
+
+#: res/aimogen-logs.php:85
+msgid "Home URL"
+msgstr ""
+
+#: res/aimogen-logs.php:85
+msgid "Home URL:"
+msgstr ""
+
+#: res/aimogen-logs.php:87
+msgid "The URL of your site's homepage."
+msgstr ""
+
+#: res/aimogen-logs.php:92
+msgid "Site URL"
+msgstr ""
+
+#: res/aimogen-logs.php:92
+msgid "Site URL:"
+msgstr ""
+
+#: res/aimogen-logs.php:93
+msgid "The root URL of your site."
+msgstr ""
+
+#: res/aimogen-logs.php:97
+msgid "WP Version"
+msgstr ""
+
+#: res/aimogen-logs.php:97
+msgid "WP Version:"
+msgstr ""
+
+#: res/aimogen-logs.php:99
+msgid "The version of WordPress installed on your site."
+msgstr ""
+
+#: res/aimogen-logs.php:103
+msgid "WP Multisite"
+msgstr ""
+
+#: res/aimogen-logs.php:103
+msgid "WP Multisite:"
+msgstr ""
+
+#: res/aimogen-logs.php:105
+msgid "Whether or not you have WordPress Multisite enabled."
+msgstr ""
+
+#: res/aimogen-logs.php:110
+msgid "WP Memory Limit"
+msgstr ""
+
+#: res/aimogen-logs.php:110
+msgid "WP Memory Limit:"
+msgstr ""
+
+#: res/aimogen-logs.php:112
+msgid "The maximum amount of memory (RAM) that your site can use at one time."
+msgstr ""
+
+#. translators: %1$s is the current memory limit; %2$s is the URL to the help article
+#: res/aimogen-logs.php:119
+#, php-format
+msgid ""
+"%1$s - We recommend setting memory to at least <strong>64MB</strong>. To "
+"learn how, see: <a href=\"%2$s\" target=\"_blank\" rel=\"noopener "
+"noreferrer\">Increasing memory allocated to PHP.</a>"
+msgstr ""
+
+#: res/aimogen-logs.php:127
+msgid "WP Debug Mode"
+msgstr ""
+
+#: res/aimogen-logs.php:127
+msgid "WP Debug Mode:"
+msgstr ""
+
+#: res/aimogen-logs.php:129
+msgid "Displays whether or not WordPress is in Debug Mode."
+msgstr ""
+
+#: res/aimogen-logs.php:140 res/aimogen-logs.php:388
+#: res/aimogen-single-list.php:591
+msgid "Language"
+msgstr ""
+
+#: res/aimogen-logs.php:140
+msgid "Language:"
+msgstr ""
+
+#: res/aimogen-logs.php:142
+msgid "The current language used by WordPress. Default = English"
+msgstr ""
+
+#: res/aimogen-logs.php:149 res/aimogen-logs.php:153
+msgid "Server Environment"
+msgstr ""
+
+#: res/aimogen-logs.php:158
+msgid "PHP Version"
+msgstr ""
+
+#: res/aimogen-logs.php:158
+msgid "PHP Version:"
+msgstr ""
+
+#: res/aimogen-logs.php:159
+msgid "The version of PHP installed on your hosting server."
+msgstr ""
+
+#: res/aimogen-logs.php:167
+msgid "PHP Post Max Size"
+msgstr ""
+
+#: res/aimogen-logs.php:167
+msgid "PHP Post Max Size:"
+msgstr ""
+
+#: res/aimogen-logs.php:168
+msgid "The largest file size that can be contained in one post."
+msgstr ""
+
+#: res/aimogen-logs.php:172
+msgid "PHP Time Limit"
+msgstr ""
+
+#: res/aimogen-logs.php:172
+msgid "PHP Time Limit:"
+msgstr ""
+
+#: res/aimogen-logs.php:173
+msgid ""
+"The amount of time (in seconds) that your site will spend on a single "
+"operation before timing out (to avoid server lockups)"
+msgstr ""
+
+#. translators: %1$s is the current max execution time; %2$s is the URL to the help article
+#. translators: %1$s is the current max execution time; %2$s is the link to the documentation page
+#: res/aimogen-logs.php:179 res/aimogen-logs.php:184
+#, php-format
+msgid ""
+"%1$s - We recommend setting max execution time to at least 600. <br /> To "
+"generate long articles, <strong>1000</strong> seconds of max execution time "
+"is recommended.<br />See: <a href=\"%2$s\" target=\"_blank\" rel=\"noopener "
+"noreferrer\">Increasing max execution to PHP</a>"
+msgstr ""
+
+#: res/aimogen-logs.php:191
+msgid "PHP Max Input Vars"
+msgstr ""
+
+#: res/aimogen-logs.php:191
+msgid "PHP Max Input Vars (optional):"
+msgstr ""
+
+#: res/aimogen-logs.php:193
+msgid ""
+"The maximum number of variables your server can use for a single function to "
+"avoid overloads. This is an optional settings, as the plugin can handle also "
+"cases when this is lower than the required value."
+msgstr ""
+
+#. translators: %1$s is the current input vars; %2$s is the URL to the help article
+#. translators: %1$s is the current max vars; %2$s is the URL to the help article
+#. translators: %1$s is the current value; %2$s is the URL to the help article
+#: res/aimogen-logs.php:213 res/aimogen-logs.php:249 res/aimogen-logs.php:278
+#, php-format
+msgid ""
+"%1$s - Recommended Value: %2$s.<br />Max input vars limitation will truncate "
+"POST data such as menus. See: <a href=\"%3$s\" target=\"_blank\" "
+"rel=\"noopener noreferrer\">Increasing max input vars limit.</a>"
+msgstr ""
+
+#: res/aimogen-logs.php:221
+msgid "SUHOSIN Installed"
+msgstr ""
+
+#: res/aimogen-logs.php:221
+msgid "SUHOSIN Installed:"
+msgstr ""
+
+#: res/aimogen-logs.php:222
+msgid ""
+"Suhosin is an advanced protection system for PHP installations. It was "
+"designed to protect your servers on the one hand against a number of well "
+"known problems in PHP applications and on the other hand against potential "
+"unknown vulnerabilities within these applications or the PHP core itself.\n"
+"\t\tIf enabled on your server, Suhosin may need to be configured to increase "
+"its data submission limits."
+msgstr ""
+
+#: res/aimogen-logs.php:228
+msgid "Suhosin Post Max Vars"
+msgstr ""
+
+#: res/aimogen-logs.php:228
+msgid "Suhosin Post Max Vars:"
+msgstr ""
+
+#: res/aimogen-logs.php:229 res/aimogen-logs.php:258
+msgid ""
+"The maximum number of variables your server can use for a single function to "
+"avoid overloads."
+msgstr ""
+
+#: res/aimogen-logs.php:257
+msgid "Suhosin Request Max Vars"
+msgstr ""
+
+#: res/aimogen-logs.php:257
+msgid "Suhosin Request Max Vars:"
+msgstr ""
+
+#: res/aimogen-logs.php:286
+msgid "Suhosin Post Max Value Length"
+msgstr ""
+
+#: res/aimogen-logs.php:286
+msgid "Suhosin Post Max Value Length:"
+msgstr ""
+
+#: res/aimogen-logs.php:287
+msgid ""
+"Defines the maximum length of a variable that is registered through a POST "
+"request."
+msgstr ""
+
+#. translators: %1$s is the current value; %2$s is the URL to the help article
+#: res/aimogen-logs.php:293
+#, php-format
+msgid ""
+"%1$s - Recommended Value: %2$s.<br />Post Max Value Length limitation may "
+"prohibit the Theme Options data from being saved to your database. See: <a "
+"href=\"%3$s\" target=\"_blank\" rel=\"noopener noreferrer\">Suhosin "
+"Configuration Info</a>."
+msgstr ""
+
+#: res/aimogen-logs.php:301
+msgid "MySQL Version"
+msgstr ""
+
+#: res/aimogen-logs.php:301
+msgid "MySQL Version:"
+msgstr ""
+
+#: res/aimogen-logs.php:302
+msgid "The version of MySQL installed on your hosting server."
+msgstr ""
+
+#: res/aimogen-logs.php:308
+msgid "WP Max Upload Size"
+msgstr ""
+
+#: res/aimogen-logs.php:308
+msgid "WP Max Upload Size:"
+msgstr ""
+
+#: res/aimogen-logs.php:309
+msgid ""
+"The largest file size that can be uploaded to your WordPress installation."
+msgstr ""
+
+#: res/aimogen-logs.php:313
+msgid "DOMDocument"
+msgstr ""
+
+#: res/aimogen-logs.php:313
+msgid "DOMDocument:"
+msgstr ""
+
+#: res/aimogen-logs.php:314
+msgid ""
+"DOMDocument is required for the Fusion Builder plugin to properly function."
+msgstr ""
+
+#: res/aimogen-logs.php:318
+msgid "GD Library"
+msgstr ""
+
+#: res/aimogen-logs.php:318
+msgid "GD Library:"
+msgstr ""
+
+#: res/aimogen-logs.php:319
+msgid ""
+"Aimogen uses this library to resize images and speed up your site's loading "
+"time"
+msgstr ""
+
+#: res/aimogen-logs.php:322
+msgid "Not Installed"
+msgstr ""
+
+#: res/aimogen-logs.php:324
+msgid "Installed"
+msgstr ""
+
+#: res/aimogen-logs.php:336
+msgid "More Info"
+msgstr ""
+
+#: res/aimogen-logs.php:347
+msgid "MySQL Detailed version"
+msgstr ""
+
+#: res/aimogen-logs.php:352
+msgid "cURL version"
+msgstr ""
+
+#: res/aimogen-logs.php:357
+msgid "cURL SSL version"
+msgstr ""
+
+#: res/aimogen-logs.php:362
+msgid "WP-Cron url"
+msgstr ""
+
+#: res/aimogen-logs.php:367
+msgid "Document root"
+msgstr ""
+
+#: res/aimogen-logs.php:372
+msgid "SERVER"
+msgstr ""
+
+#: res/aimogen-logs.php:377
+msgid "Operating System"
+msgstr ""
+
+#: res/aimogen-logs.php:382
+msgid "Maximum execution time"
+msgstr ""
+
+#. translators: %s is the number of seconds
+#: res/aimogen-logs.php:384
+#, php-format
+msgid "%s seconds"
+msgstr ""
+
+#: res/aimogen-logs.php:393
+msgid "MySQL Client encoding"
+msgstr ""
+
+#: res/aimogen-logs.php:398
+msgid "PHP Max Upload Size"
+msgstr ""
+
+#: res/aimogen-logs.php:403
+msgid "Remote Post"
+msgstr ""
+
+#: res/aimogen-logs.php:408
+msgid "Remote Get"
+msgstr ""
+
+#: res/aimogen-logs.php:415
+msgid "Is CRON running"
+msgstr ""
+
+#: res/aimogen-logs.php:421
+msgid "Loaded PHP Extensions"
+msgstr ""
+
+#: res/aimogen-logs.php:425
+msgid "Required PHP Extensions"
+msgstr ""
+
+#: res/aimogen-logs.php:434
+msgid "System Information"
+msgstr ""
+
+#: res/aimogen-logs.php:437
+msgid "Setting"
+msgstr ""
+
+#: res/aimogen-logs.php:438 res/aimogen-single-list.php:304
+#: res/aimogen-single-list.php:315 res/aimogen-single-list.php:326
+msgid "Value"
+msgstr ""
+
+#: res/aimogen-logs.php:453 res/aimogen-logs.php:457
+msgid "Active Plugins"
+msgstr ""
+
+#: res/aimogen-logs.php:474
+msgid "Visit plugin homepage"
+msgstr ""
+
+#: res/aimogen-logs.php:480
+msgid "by"
+msgstr ""
+
+#: res/aimogen-logs.php:492
+msgid "Activity Log:"
+msgstr ""
+
+#: res/aimogen-logs.php:496
+msgid ""
+"This is the main log of your plugin. Here will be listed every single "
+"instance of the rules you run or are automatically run by schedule jobs (if "
+"you enable logging, in the plugin configuration). Log location: "
+msgstr ""
+
+#: res/aimogen-logs.php:502
+msgid "Are you sure you want to delete all logs?"
+msgstr ""
+
+#: res/aimogen-logs.php:503
+msgid "Delete Logs"
+msgstr ""
+
+#: res/aimogen-logs.php:516
+msgid "Log empty"
+msgstr ""
+
+#: res/aimogen-main.php:15
+msgid "Aimogen - AI Content Writer, Editor, ChatBot & AI Toolkit"
+msgstr ""
+
+#: res/aimogen-main.php:15
+msgid "Version"
+msgstr ""
+
+#: res/aimogen-main.php:21
+msgid "Welcome"
+msgstr ""
+
+#: res/aimogen-main.php:22
+msgid "API Keys"
+msgstr ""
+
+#: res/aimogen-main.php:23
+msgid "General Settings"
+msgstr ""
+
+#: res/aimogen-main.php:203
+msgid "Welcome to Aimogen!"
+msgstr ""
+
+#: res/aimogen-main.php:205
+msgid "Hello, my name is"
+msgstr ""
+
+#: res/aimogen-main.php:205
+msgid "I am the developer of the"
+msgstr ""
+
+#: res/aimogen-main.php:205
+msgid "plugin"
+msgstr ""
+
+#: res/aimogen-main.php:205
+msgid "I am really excited to have you on board as a user!"
+msgstr ""
+
+#: res/aimogen-main.php:207
+msgid ""
+"Aimogen helps you generate high-quality, AI-created content directly inside "
+"WordPress using OpenAI or AiomaticAPI. It's a perfect starting point if you "
+"want to automate your content creation process for free."
+msgstr ""
+
+#: res/aimogen-main.php:209
+msgid ""
+"The free version includes the core AI content generation and editing "
+"features, with simplified tools that let you easily experiment with AI-"
+"generated posts, titles, and ideas for your WordPress site."
+msgstr ""
+
+#: res/aimogen-main.php:212
+msgid "You'll need to add your"
+msgstr ""
+
+#: res/aimogen-main.php:212
+msgid "API key or"
+msgstr ""
+
+#: res/aimogen-main.php:212
+msgid ""
+"API key in the plugin's settings (depending on the service you use). You can "
+"do this from the \"API Keys\" tab."
+msgstr ""
+
+#: res/aimogen-main.php:214
+msgid ""
+"Once your API key is set, hover over the Aimogen menu in your WordPress "
+"dashboard. From there, you can start generating AI content, create single "
+"posts, or explore the bulk post generator. Aimogen lets you experience how "
+"AI-driven automation works before upgrading to the full version."
+msgstr ""
+
+#: res/aimogen-main.php:217
+msgid "Want more features?"
+msgstr ""
+
+#: res/aimogen-main.php:219
+msgid ""
+"The premium version of Aimogen unlocks powerful tools such as Bulk AI Post "
+"Creators, Advanced AI Content Editor, AI embeddings, AI chatbots, AI model "
+"training, AI image generation, and detailed API usage statistics."
+msgstr ""
+
+#: res/aimogen-main.php:221
+msgid "Upgrade to Aimogen Pro"
+msgstr ""
+
+#: res/aimogen-main.php:224
+msgid "Setting up your API key"
+msgstr ""
+
+#: res/aimogen-main.php:227
+msgid "Visit"
+msgstr ""
+
+#: res/aimogen-main.php:227
+msgid "or"
+msgstr ""
+
+#: res/aimogen-main.php:227
+msgid "and create your API key."
+msgstr ""
+
+#: res/aimogen-main.php:228
+msgid "Go to the \"API Keys\" tab in the Aimogen settings."
+msgstr ""
+
+#: res/aimogen-main.php:229
+msgid ""
+"Paste your key into the \"OpenAI / AiomaticAPI API Keys\" field and save."
+msgstr ""
+
+#: res/aimogen-main.php:230
+msgid "You're all set!"
+msgstr ""
+
+#: res/aimogen-main.php:234
+msgid "Need help?"
+msgstr ""
+
+#: res/aimogen-main.php:236
+msgid "For tutorials and guides, visit"
+msgstr ""
+
+#: res/aimogen-main.php:236
+msgid "for videos that explain how to get the most out of Aimogen and Premium."
+msgstr ""
+
+#: res/aimogen-main.php:239
+msgid "Now go have some fun using Aimogen!"
+msgstr ""
+
+#: res/aimogen-main.php:241
+msgid ""
+"Thank you for choosing Aimogen. Enjoy automating your WordPress content "
+"creation process with AI!"
+msgstr ""
+
+#: res/aimogen-main.php:249
+msgid "API Key Settings"
+msgstr ""
+
+#: res/aimogen-main.php:251
+msgid ""
+"The 'API Keys' menu allows you to manage and configure unique keys essential "
+"for integrating and authenticating external AI services with the Aimogen "
+"plugin."
+msgstr ""
+
+#: res/aimogen-main.php:254
+msgid "Main AI API Settings:"
+msgstr ""
+
+#: res/aimogen-main.php:261
+msgid ""
+"Select the AI API service to use to generate content in the plugin using the "
+"gpt-3.5/gpt-4 models."
+msgstr ""
+
+#: res/aimogen-main.php:265
+msgid "Main API Service Provider Selector:"
+msgstr ""
+
+#: res/aimogen-main.php:275
+msgid "OpenAI / AiomaticAPI"
+msgstr ""
+
+#: res/aimogen-main.php:280
+msgid "Microsoft Azure"
+msgstr ""
+
+#: res/aimogen-main.php:285
+msgid "Custom OpenAI Compatible API"
+msgstr ""
+
+#: res/aimogen-main.php:290
+msgid "Custom OpenAI Compatible API Settings"
+msgstr ""
+
+#: res/aimogen-main.php:297
+msgid ""
+"Insert a custom OpnAI Compatible API Base URL which will be used for API "
+"calls."
+msgstr ""
+
+#: res/aimogen-main.php:301
+msgid "OpenAI Compabible API Base URL:"
+msgstr ""
+
+#. translators: %1$s is the URL to the written tutorial; %2$s is the URL to the video tutorial
+#: res/aimogen-main.php:315
+#, php-format
+msgid ""
+"Check <a href='%1$s' target='_blank'>this detailed step-by-step tutorial</a> "
+"and also <a href='%2$s' target='_blank'>this tutorial video</a> for info on "
+"setup and usage of Microsoft Azure OpenAI API in Aimogen."
+msgstr ""
+
+#: res/aimogen-main.php:318
+msgid "Azure API Key Settings"
+msgstr ""
+
+#. translators: %1$s is the OpenAI API-key URL; %2$s is the AiomaticAPI key URL; %3$s is the Azure key URL
+#: res/aimogen-main.php:326
+#, php-format
+msgid ""
+"Insert your API Keys (one per line). For OpenAI API, get your API key <a "
+"href='%s' target='_blank'>here</a>. For AiomaticAPI, get your API key <a "
+"href='%1$s' target='_blank'>here</a>. For Azure, get your API key <a "
+"href='%2$s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:330
+msgid "API Keys (One Per Line) - *Required:"
+msgstr ""
+
+#: res/aimogen-main.php:343
+msgid "Remaining API Tokens: "
+msgstr ""
+
+#: res/aimogen-main.php:352
+msgid "Please insert your OpenAI/AiomaticAPI API Key"
+msgstr ""
+
+#: res/aimogen-main.php:363
+msgid ""
+"Insert a list of AI models which will be available for use in this custom AI "
+"service provider. Add each model on a new line."
+msgstr ""
+
+#: res/aimogen-main.php:367
+msgid "Additional AI Model List (One Per Line):"
+msgstr ""
+
+#: res/aimogen-main.php:372
+msgid "Additional Custom AI Models List"
+msgstr ""
+
+#. translators: %1$s is the URL to the Azure Services panel
+#: res/aimogen-main.php:385
+#, php-format
+msgid ""
+"Insert your Azure OpenAI API endpoint. Get one in the <a href='%s' "
+"target='_blank'>Microsoft Azure Services panel</a>."
+msgstr ""
+
+#: res/aimogen-main.php:389
+msgid "Azure OpenAI Endpoint:"
+msgstr ""
+
+#: res/aimogen-main.php:394
+msgid "Azure Endpoint"
+msgstr ""
+
+#: res/aimogen-main.php:406 res/aimogen-spinner-list.php:1666
+#: res/aimogen-spinner-list.php:1697
+msgid "Default"
+msgstr ""
+
+#: res/aimogen-main.php:411
+msgid "2022-12-01"
+msgstr ""
+
+#: res/aimogen-main.php:416
+msgid "2023-05-15"
+msgstr ""
+
+#: res/aimogen-main.php:421
+msgid "2024-02-01"
+msgstr ""
+
+#: res/aimogen-main.php:426
+msgid "2024-06-01"
+msgstr ""
+
+#: res/aimogen-main.php:431
+msgid "2024-10-21"
+msgstr ""
+
+#: res/aimogen-main.php:436
+msgid "2024-12-01"
+msgstr ""
+
+#: res/aimogen-main.php:441
+msgid "2022-03-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:446
+msgid "2022-06-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:451
+msgid "2023-03-15-preview"
+msgstr ""
+
+#: res/aimogen-main.php:456
+msgid "2023-06-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:461
+msgid "2023-07-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:466
+msgid "2023-08-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:471
+msgid "2023-09-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:476
+msgid "2023-10-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:481
+msgid "2023-12-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:486
+msgid "2024-02-15-preview"
+msgstr ""
+
+#: res/aimogen-main.php:491
+msgid "2024-03-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:496
+msgid "2024-04-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:501
+msgid "2024-05-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:506
+msgid "2024-07-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:511
+msgid "2024-08-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:516
+msgid "2024-09-01-preview"
+msgstr ""
+
+#: res/aimogen-main.php:521
+msgid "2024-10-01-preview"
+msgstr ""
+
+#. translators: %1$s is the URL to the Azure OpenAI API version documentation
+#. translators: %1$s is the link to the Azure OpenAI API version documentation
+#. translators: %1$s is the link to the Azure OpenAI API-version documentation
+#. translators: %1$s is the link to the Azure OpenAI API version documentation
+#: res/aimogen-main.php:532 res/aimogen-main.php:554 res/aimogen-main.php:576
+#: res/aimogen-main.php:598 res/aimogen-main.php:620 res/aimogen-main.php:642
+#, php-format
+msgid ""
+"Select the API version you want to use for Azure OpenAI API. Check details "
+"<a href='%s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:536
+msgid "Azure OpenAI API Version (Textual AI Models):"
+msgstr ""
+
+#: res/aimogen-main.php:558
+msgid "Azure OpenAI API Version (Embeddings):"
+msgstr ""
+
+#: res/aimogen-main.php:580
+msgid "Azure OpenAI API Version (DallE2):"
+msgstr ""
+
+#: res/aimogen-main.php:602
+msgid "Azure OpenAI API Version (DallE3):"
+msgstr ""
+
+#: res/aimogen-main.php:624
+msgid "Azure OpenAI API Version (Assistants):"
+msgstr ""
+
+#: res/aimogen-main.php:646
+msgid "Azure OpenAI API Version (Batch API):"
+msgstr ""
+
+#: res/aimogen-main.php:657
+msgid "Azure AI Model Deployments List"
+msgstr ""
+
+#. translators: %1$s is the model name; %2$s is the link to the Azure Services panel
+#: res/aimogen-main.php:668 res/aimogen-main.php:691 res/aimogen-main.php:711
+#: res/aimogen-main.php:731
+#, php-format
+msgid ""
+"Insert your Azure OpenAI API deployment name for %1$s model. Create one in "
+"the <a href='%2$s' target='_blank'>Microsoft Azure Services panel</a>."
+msgstr ""
+
+#: res/aimogen-main.php:672 res/aimogen-main.php:695 res/aimogen-main.php:715
+#: res/aimogen-main.php:735
+msgid "Azure OpenAI Deployment Name For '"
+msgstr ""
+
+#: res/aimogen-main.php:677 res/aimogen-main.php:700 res/aimogen-main.php:720
+#: res/aimogen-main.php:740
+msgid "Azure deployment name for "
+msgstr ""
+
+#: res/aimogen-main.php:750
+msgid ""
+"For users who belong to multiple organizations, you can pass a header to "
+"specify which organization is used for an API request. Usage from these API "
+"requests will count as usage for the specified organization. This field is "
+"optional."
+msgstr ""
+
+#: res/aimogen-main.php:754
+msgid "OpenAI Organization ID (Optional)"
+msgstr ""
+
+#: res/aimogen-main.php:759
+msgid "OpenAI Organization ID (optional)"
+msgstr ""
+
+#: res/aimogen-main.php:765
+msgid "Additional AI API Settings:"
+msgstr ""
+
+#. translators: %1$s is the link to the xAI API-key page
+#: res/aimogen-main.php:773
+#, php-format
+msgid ""
+"Adding your xAI (Grok) AI API key in this settings field, will make the xAI "
+"models to appear in all model selector boxes from the plugin. To make it "
+"work, insert your xAI API Keys (one per line). Get your API key <a href='%s' "
+"target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:777 res/aimogen-main.php:799 res/aimogen-main.php:821
+#: res/aimogen-main.php:843 res/aimogen-main.php:865 res/aimogen-main.php:887
+#: res/aimogen-main.php:909 res/aimogen-main.php:939 res/aimogen-main.php:1038
+#: res/aimogen-main.php:1059 res/aimogen-main.php:1080
+#: res/aimogen-main.php:1101
+msgid "API Keys (One Per Line):"
+msgstr ""
+
+#: res/aimogen-main.php:782
+msgid "Please insert your xAI API Key"
+msgstr ""
+
+#. translators: %1$s is the link to the API-key page
+#: res/aimogen-main.php:795
+#, php-format
+msgid ""
+"Adding your Anthropic Claude API key in this settings field, will make the "
+"Anthropic Claude models to appear in all model selector boxes from the "
+"plugin. To make it work, insert your Anthropic Claude API Keys (one per "
+"line). Get your API key <a href='%s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:804
+msgid "Please insert your Anthropic Claude API Key"
+msgstr ""
+
+#. translators: %1$s is the link to the API-key page
+#: res/aimogen-main.php:817
+#, php-format
+msgid ""
+"Adding your Google AI Studio API key in this settings field, will make the "
+"Google AI Studio AI models to appear in all model selector boxes from the "
+"plugin. To make it work, insert your Google AI Studio AI API Keys (one per "
+"line). Get your API key <a href='%s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:826
+msgid "Please insert your Google AI Studio AI API Key"
+msgstr ""
+
+#. translators: %1$s is the link to the API-key page
+#: res/aimogen-main.php:839
+#, php-format
+msgid ""
+"Adding your Perplexity key in this settings field, will make the Perplexity "
+"AI models to appear in all model selector boxes from the plugin. To make it "
+"work, insert your Perplexity AI API Keys (one per line). Get your API key <a "
+"href='%s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:848
+msgid "Please insert your Perplexity AI API Key"
+msgstr ""
+
+#. translators: %1$s is the link to the API-key page
+#: res/aimogen-main.php:861
+#, php-format
+msgid ""
+"Adding your Groq AI API key in this settings field, will make the Groq AI "
+"models to appear in all model selector boxes from the plugin. To make it "
+"work, insert your Groq AI API Keys (one per line). Get your API key <a "
+"href='%s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:870
+msgid "Please insert your Groq AI API Key"
+msgstr ""
+
+#. translators: %1$s is the link to the API-key page
+#: res/aimogen-main.php:883
+#, php-format
+msgid ""
+"Adding your Nvidia AI API key in this settings field, will make the Nvidia "
+"AI models to appear in all model selector boxes from the plugin. To make it "
+"work, insert your Nvidia AI API Keys (one per line). Get your API key <a "
+"href='%s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:892
+msgid "Please insert your Nvidia AI API Key"
+msgstr ""
+
+#. translators: %1$s is the link to the API-key page
+#: res/aimogen-main.php:905
+#, php-format
+msgid ""
+"Adding your OpenRouter key in this settings field, will make the OpenRouter "
+"AI models to appear in all model selector boxes from the plugin. To make it "
+"work, insert your OpenRouter AI API Keys (one per line). Get your API key <a "
+"href='%s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:914
+msgid "Refresh Open Router Model List"
+msgstr ""
+
+#: res/aimogen-main.php:922
+msgid "Please insert your OpenRouter AI API Key"
+msgstr ""
+
+#. translators: %1$s is the link to the API-key page
+#: res/aimogen-main.php:935
+#, php-format
+msgid ""
+"Adding your HuggingFace key in this settings field, will make the "
+"HuggingFace AI models to appear in all model selector boxes from the plugin. "
+"To make it work, insert your HuggingFace AI API Keys (one per line). Get "
+"your API key <a href='%s' target='_blank'>here</a>. After you added your API "
+"key, go to the 'Advanced AI Settings' tab and add the list of the "
+"HuggingFace models you want to use."
+msgstr ""
+
+#: res/aimogen-main.php:944
+msgid "Please insert your HuggingFace AI API Key"
+msgstr ""
+
+#. translators: %1$s is the default local Ollama URL; %2$s is the Ollama download link; %3$s is the local installation tutorial link; %4$s is the remote installation tutorial link
+#: res/aimogen-main.php:957
+#, php-format
+msgid ""
+"Add your Ollama Server URL. This can be the local installation of Ollama, "
+"from your server.  If you are running Ollama locally, the default IP address "
+"+ port will be %1$s - You can download the installation files of Ollama, <a "
+"href='%2$s' target='_blank'>here</a>. Check <a href='%3$s' "
+"target='_blank'>this tutorial video</a> for details on installing Ollama "
+"locally. Check <a href='%4$s' target='_blank'>this other tutorial video</a> "
+"for details on installing Ollama remotely on Digital Ocean droplets."
+msgstr ""
+
+#: res/aimogen-main.php:961
+msgid "Server URL (One Per Line):"
+msgstr ""
+
+#: res/aimogen-main.php:971
+msgid "INFO: Ollama not found - please install it and set it up correctly!"
+msgstr ""
+
+#: res/aimogen-main.php:971
+msgid "Download and install Ollama"
+msgstr ""
+
+#: res/aimogen-main.php:975
+msgid "INFO: Ollama Test Successful"
+msgstr ""
+
+#: res/aimogen-main.php:981
+msgid "INFO: Ollama OK"
+msgstr ""
+
+#: res/aimogen-main.php:981
+msgid "Refresh Ollama Model List"
+msgstr ""
+
+#: res/aimogen-main.php:993
+msgid "Please insert your Ollama Server URL"
+msgstr ""
+
+#: res/aimogen-main.php:1010
+msgid ""
+"Select if you want to use the same API key when creating posts, or do you "
+"want to select a new API key for each API request."
+msgstr ""
+
+#: res/aimogen-main.php:1014
+msgid "Use Multiple API Keys When Creating The Same Post:"
+msgstr ""
+
+#: res/aimogen-main.php:1026
+msgid "Alternative AI Image Generator API Settings:"
+msgstr ""
+
+#. translators: %1$s is the link to the API-key page
+#: res/aimogen-main.php:1034
+#, php-format
+msgid ""
+"Insert your Stability.AI API Keys (one per line). For Stability.AI API, get "
+"your Stability.AI key <a href='%s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:1038
+msgid "Stability.AI"
+msgstr ""
+
+#: res/aimogen-main.php:1043
+msgid "Please insert your Stability.AI API Key"
+msgstr ""
+
+#. translators: %1$s is the link to the API-key page
+#: res/aimogen-main.php:1055
+#, php-format
+msgid ""
+"Insert your GoAPI API Keys (one per line). This is used to generate "
+"Midjourney images. Get your GoAPI key <a href='%s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:1059
+msgid "GoAPI.AI (Midjourney)"
+msgstr ""
+
+#: res/aimogen-main.php:1064
+msgid "Please insert your GoAPI API Key"
+msgstr ""
+
+#. translators: %1$s is the link to the API-key page
+#: res/aimogen-main.php:1076
+#, php-format
+msgid ""
+"Insert your Replicate API Keys (one per line). This is used to generate "
+"images. Get your GoAPI key <a href='%s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:1080
+msgid "Replicate"
+msgstr ""
+
+#: res/aimogen-main.php:1085
+msgid "Please insert your Replicate API Key"
+msgstr ""
+
+#. translators: %1$s is the link to the API-key page
+#: res/aimogen-main.php:1097
+#, php-format
+msgid ""
+"Insert your Ideogram API Keys (one per line). This is used to generate "
+"images. Get your GoAPI key <a href='%s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-main.php:1101
+msgid "Ideogram"
+msgstr ""
+
+#: res/aimogen-main.php:1106
+msgid "Please insert your Ideogram API Key"
+msgstr ""
+
+#: res/aimogen-main.php:1115
+msgid "Plugin General Settings"
+msgstr ""
+
+#: res/aimogen-main.php:1117
+msgid ""
+"The 'General Settings' tab allows you to configure advanced options and "
+"preferences that affect the overall operation of the plugin."
+msgstr ""
+
+#: res/aimogen-main.php:1120
+msgid "Basic Settings:"
+msgstr ""
+
+#: res/aimogen-main.php:1126
+msgid "Do you want to enable logging for rules?"
+msgstr ""
+
+#: res/aimogen-main.php:1130
+msgid "Enable Logging for Rules:"
+msgstr ""
+
+#: res/aimogen-main.php:1145
+msgid ""
+"Do you want to enable detailed logging for rules? Note that this will "
+"dramatically increase the size of the log this plugin generates."
+msgstr ""
+
+#: res/aimogen-main.php:1149
+msgid "Enable Detailed Logging for Rules:"
+msgstr ""
+
+#: res/aimogen-main.php:1167
+msgid "Choose if you want to automatically clear logs after a period of time."
+msgstr ""
+
+#: res/aimogen-main.php:1171
+msgid "Automatically Clear Logs After:"
+msgstr ""
+
+#: res/aimogen-main.php:1181 res/aimogen-spinner-list.php:416
+#: res/aimogen-spinner-list.php:1084 res/aimogen-spinner-list.php:1118
+msgid "Disabled"
+msgstr ""
+
+#: res/aimogen-main.php:1186 res/aimogen-spinner-list.php:1123
+msgid "Once a month"
+msgstr ""
+
+#: res/aimogen-main.php:1191 res/aimogen-spinner-list.php:1128
+msgid "Once a week"
+msgstr ""
+
+#: res/aimogen-main.php:1196 res/aimogen-spinner-list.php:1133
+msgid "Once a day"
+msgstr ""
+
+#: res/aimogen-main.php:1201 res/aimogen-spinner-list.php:1138
+msgid "Twice a day"
+msgstr ""
+
+#: res/aimogen-main.php:1206 res/aimogen-spinner-list.php:1143
+msgid "Once an hour"
+msgstr ""
+
+#: res/aimogen-main.php:1662
+msgid "Input the keyword to be replaced. This field is required"
+msgstr ""
+
+#: res/aimogen-main.php:1663
+msgid "Input the replacement word"
+msgstr ""
+
+#: res/aimogen-main.php:1664
+msgid "Input the URL to be added"
+msgstr ""
+
+#: res/aimogen-main.php:1678 res/aimogen-single-list.php:816
+msgid "Content"
+msgstr ""
+
+#: res/aimogen-main.php:1683 res/aimogen-single-list.php:798
+#: res/aimogen-spinner-list.php:1722
+msgid "Title"
+msgstr ""
+
+#: res/aimogen-main.php:1688
+msgid "Content and Title"
+msgstr ""
+
+#: res/aimogen-main.php:1690
+msgid "Max #"
+msgstr ""
+
+#: res/aimogen-main.php:1712
+msgid "Input the model name. This field is required"
+msgstr ""
+
+#: res/aimogen-main.php:1721
+msgid "Inference Endpoint URL (Optional)"
+msgstr ""
+
+#: res/aimogen-main.php:1741
+msgid "Add a menu name"
+msgstr ""
+
+#: res/aimogen-main.php:1742
+msgid "Add a prompt"
+msgstr ""
+
+#: res/aimogen-main.php:1748
+msgid "Text"
+msgstr ""
+
+#: res/aimogen-main.php:1753
+msgid "Image"
+msgstr ""
+
+#: res/aimogen-single-list.php:15
+msgid "English"
+msgstr ""
+
+#: res/aimogen-single-list.php:16
+msgid "Spanish"
+msgstr ""
+
+#: res/aimogen-single-list.php:17
+msgid "French"
+msgstr ""
+
+#: res/aimogen-single-list.php:18
+msgid "Italian"
+msgstr ""
+
+#: res/aimogen-single-list.php:19
+msgid "Afrikaans"
+msgstr ""
+
+#: res/aimogen-single-list.php:20
+msgid "Albanian"
+msgstr ""
+
+#: res/aimogen-single-list.php:21
+msgid "Arabic"
+msgstr ""
+
+#: res/aimogen-single-list.php:22
+msgid "Amharic"
+msgstr ""
+
+#: res/aimogen-single-list.php:23
+msgid "Armenian"
+msgstr ""
+
+#: res/aimogen-single-list.php:24
+msgid "Belarusian"
+msgstr ""
+
+#: res/aimogen-single-list.php:25
+msgid "Bulgarian"
+msgstr ""
+
+#: res/aimogen-single-list.php:26
+msgid "Catalan"
+msgstr ""
+
+#: res/aimogen-single-list.php:27
+msgid "Chinese Simplified"
+msgstr ""
+
+#: res/aimogen-single-list.php:28
+msgid "Croatian"
+msgstr ""
+
+#: res/aimogen-single-list.php:29
+msgid "Czech"
+msgstr ""
+
+#: res/aimogen-single-list.php:30
+msgid "Danish"
+msgstr ""
+
+#: res/aimogen-single-list.php:31
+msgid "Dutch"
+msgstr ""
+
+#: res/aimogen-single-list.php:32
+msgid "Estonian"
+msgstr ""
+
+#: res/aimogen-single-list.php:33
+msgid "Filipino"
+msgstr ""
+
+#: res/aimogen-single-list.php:34
+msgid "Finnish"
+msgstr ""
+
+#: res/aimogen-single-list.php:35
+msgid "Galician"
+msgstr ""
+
+#: res/aimogen-single-list.php:36
+msgid "German"
+msgstr ""
+
+#: res/aimogen-single-list.php:37
+msgid "Greek"
+msgstr ""
+
+#: res/aimogen-single-list.php:38
+msgid "Hebrew"
+msgstr ""
+
+#: res/aimogen-single-list.php:39
+msgid "Hindi"
+msgstr ""
+
+#: res/aimogen-single-list.php:40
+msgid "Hungarian"
+msgstr ""
+
+#: res/aimogen-single-list.php:41
+msgid "Icelandic"
+msgstr ""
+
+#: res/aimogen-single-list.php:42
+msgid "Indonesian"
+msgstr ""
+
+#: res/aimogen-single-list.php:43
+msgid "Irish"
+msgstr ""
+
+#: res/aimogen-single-list.php:44
+msgid "Japanese"
+msgstr ""
+
+#: res/aimogen-single-list.php:45
+msgid "Korean"
+msgstr ""
+
+#: res/aimogen-single-list.php:46
+msgid "Latvian"
+msgstr ""
+
+#: res/aimogen-single-list.php:47
+msgid "Lithuanian"
+msgstr ""
+
+#: res/aimogen-single-list.php:48
+msgid "Norwegian"
+msgstr ""
+
+#: res/aimogen-single-list.php:49
+msgid "Macedonian"
+msgstr ""
+
+#: res/aimogen-single-list.php:50
+msgid "Malay"
+msgstr ""
+
+#: res/aimogen-single-list.php:51
+msgid "Maltese"
+msgstr ""
+
+#: res/aimogen-single-list.php:52
+msgid "Persian"
+msgstr ""
+
+#: res/aimogen-single-list.php:53
+msgid "Polish"
+msgstr ""
+
+#: res/aimogen-single-list.php:54
+msgid "Portuguese"
+msgstr ""
+
+#: res/aimogen-single-list.php:55
+msgid "Romanian"
+msgstr ""
+
+#: res/aimogen-single-list.php:56
+msgid "Russian"
+msgstr ""
+
+#: res/aimogen-single-list.php:57
+msgid "Serbian"
+msgstr ""
+
+#: res/aimogen-single-list.php:58
+msgid "Slovak"
+msgstr ""
+
+#: res/aimogen-single-list.php:59
+msgid "Slovenian"
+msgstr ""
+
+#: res/aimogen-single-list.php:60 res/aimogen-single-list.php:114
+msgid "Swahili"
+msgstr ""
+
+#: res/aimogen-single-list.php:61
+msgid "Swedish"
+msgstr ""
+
+#: res/aimogen-single-list.php:62
+msgid "Thai"
+msgstr ""
+
+#: res/aimogen-single-list.php:63
+msgid "Turkish"
+msgstr ""
+
+#: res/aimogen-single-list.php:64
+msgid "Ukrainian"
+msgstr ""
+
+#: res/aimogen-single-list.php:65
+msgid "Vietnamese"
+msgstr ""
+
+#: res/aimogen-single-list.php:66
+msgid "Welsh"
+msgstr ""
+
+#: res/aimogen-single-list.php:67
+msgid "Yiddish"
+msgstr ""
+
+#: res/aimogen-single-list.php:68
+msgid "Tamil"
+msgstr ""
+
+#: res/aimogen-single-list.php:69
+msgid "Azerbaijani"
+msgstr ""
+
+#: res/aimogen-single-list.php:70
+msgid "Kannada"
+msgstr ""
+
+#: res/aimogen-single-list.php:71
+msgid "Basque"
+msgstr ""
+
+#: res/aimogen-single-list.php:72
+msgid "Bengali"
+msgstr ""
+
+#: res/aimogen-single-list.php:73
+msgid "Latin"
+msgstr ""
+
+#: res/aimogen-single-list.php:74
+msgid "Chinese Traditional"
+msgstr ""
+
+#: res/aimogen-single-list.php:75
+msgid "Esperanto"
+msgstr ""
+
+#: res/aimogen-single-list.php:76
+msgid "Georgian"
+msgstr ""
+
+#: res/aimogen-single-list.php:77
+msgid "Telugu"
+msgstr ""
+
+#: res/aimogen-single-list.php:78
+msgid "Gujarati"
+msgstr ""
+
+#: res/aimogen-single-list.php:79
+msgid "Haitian Creole"
+msgstr ""
+
+#: res/aimogen-single-list.php:80
+msgid "Urdu"
+msgstr ""
+
+#: res/aimogen-single-list.php:81
+msgid "Burmese"
+msgstr ""
+
+#: res/aimogen-single-list.php:82
+msgid "Bosnian"
+msgstr ""
+
+#: res/aimogen-single-list.php:83
+msgid "Cebuano"
+msgstr ""
+
+#: res/aimogen-single-list.php:84
+msgid "Chichewa"
+msgstr ""
+
+#: res/aimogen-single-list.php:85
+msgid "Corsican"
+msgstr ""
+
+#: res/aimogen-single-list.php:86
+msgid "Frisian"
+msgstr ""
+
+#: res/aimogen-single-list.php:87
+msgid "Scottish Gaelic"
+msgstr ""
+
+#: res/aimogen-single-list.php:88
+msgid "Hausa"
+msgstr ""
+
+#: res/aimogen-single-list.php:89
+msgid "Hawaian"
+msgstr ""
+
+#: res/aimogen-single-list.php:90
+msgid "Hmong"
+msgstr ""
+
+#: res/aimogen-single-list.php:91
+msgid "Igbo"
+msgstr ""
+
+#: res/aimogen-single-list.php:92
+msgid "Javanese"
+msgstr ""
+
+#: res/aimogen-single-list.php:93
+msgid "Kazakh"
+msgstr ""
+
+#: res/aimogen-single-list.php:94
+msgid "Khmer"
+msgstr ""
+
+#: res/aimogen-single-list.php:95
+msgid "Kurdish"
+msgstr ""
+
+#: res/aimogen-single-list.php:96
+msgid "Kyrgyz"
+msgstr ""
+
+#: res/aimogen-single-list.php:97
+msgid "Lao"
+msgstr ""
+
+#: res/aimogen-single-list.php:98
+msgid "Luxembourgish"
+msgstr ""
+
+#: res/aimogen-single-list.php:99
+msgid "Malagasy"
+msgstr ""
+
+#: res/aimogen-single-list.php:100
+msgid "Malayalam"
+msgstr ""
+
+#: res/aimogen-single-list.php:101
+msgid "Maori"
+msgstr ""
+
+#: res/aimogen-single-list.php:102
+msgid "Marathi"
+msgstr ""
+
+#: res/aimogen-single-list.php:103
+msgid "Mongolian"
+msgstr ""
+
+#: res/aimogen-single-list.php:104
+msgid "Nepali"
+msgstr ""
+
+#: res/aimogen-single-list.php:105
+msgid "Pashto"
+msgstr ""
+
+#: res/aimogen-single-list.php:106
+msgid "Punjabi"
+msgstr ""
+
+#: res/aimogen-single-list.php:107
+msgid "Samoan"
+msgstr ""
+
+#: res/aimogen-single-list.php:108
+msgid "Sesotho"
+msgstr ""
+
+#: res/aimogen-single-list.php:109
+msgid "Shona"
+msgstr ""
+
+#: res/aimogen-single-list.php:110
+msgid "Sindhi"
+msgstr ""
+
+#: res/aimogen-single-list.php:111
+msgid "Sinhala"
+msgstr ""
+
+#: res/aimogen-single-list.php:112
+msgid "Somali"
+msgstr ""
+
+#: res/aimogen-single-list.php:113
+msgid "Sundanese"
+msgstr ""
+
+#: res/aimogen-single-list.php:115
+msgid "Tajik"
+msgstr ""
+
+#: res/aimogen-single-list.php:116
+msgid "Uzbek"
+msgstr ""
+
+#: res/aimogen-single-list.php:117
+msgid "Xhosa"
+msgstr ""
+
+#: res/aimogen-single-list.php:118
+msgid "Yoruba"
+msgstr ""
+
+#: res/aimogen-single-list.php:119
+msgid "Zulu"
+msgstr ""
+
+#: res/aimogen-single-list.php:120
+msgid "Assammese"
+msgstr ""
+
+#: res/aimogen-single-list.php:121
+msgid "Aymara"
+msgstr ""
+
+#: res/aimogen-single-list.php:122
+msgid "Bambara"
+msgstr ""
+
+#: res/aimogen-single-list.php:123
+msgid "Bhojpuri"
+msgstr ""
+
+#: res/aimogen-single-list.php:124
+msgid "Dhivehi"
+msgstr ""
+
+#: res/aimogen-single-list.php:125
+msgid "Dogri"
+msgstr ""
+
+#: res/aimogen-single-list.php:126
+msgid "Ewe"
+msgstr ""
+
+#: res/aimogen-single-list.php:127
+msgid "Guarani"
+msgstr ""
+
+#: res/aimogen-single-list.php:128
+msgid "Ilocano"
+msgstr ""
+
+#: res/aimogen-single-list.php:129
+msgid "Kinyarwanda"
+msgstr ""
+
+#: res/aimogen-single-list.php:130
+msgid "Konkani"
+msgstr ""
+
+#: res/aimogen-single-list.php:131
+msgid "Krio"
+msgstr ""
+
+#: res/aimogen-single-list.php:132
+msgid "Kurdish - Sorani"
+msgstr ""
+
+#: res/aimogen-single-list.php:133
+msgid "Lingala"
+msgstr ""
+
+#: res/aimogen-single-list.php:134
+msgid "Luganda"
+msgstr ""
+
+#: res/aimogen-single-list.php:135
+msgid "Maithili"
+msgstr ""
+
+#: res/aimogen-single-list.php:136
+msgid "Meiteilon"
+msgstr ""
+
+#: res/aimogen-single-list.php:137
+msgid "Mizo"
+msgstr ""
+
+#: res/aimogen-single-list.php:138
+msgid "Odia"
+msgstr ""
+
+#: res/aimogen-single-list.php:139
+msgid "Oromo"
+msgstr ""
+
+#: res/aimogen-single-list.php:140
+msgid "Quechua"
+msgstr ""
+
+#: res/aimogen-single-list.php:141
+msgid "Sanskrit"
+msgstr ""
+
+#: res/aimogen-single-list.php:142
+msgid "Sepedi"
+msgstr ""
+
+#: res/aimogen-single-list.php:143
+msgid "Tatar"
+msgstr ""
+
+#: res/aimogen-single-list.php:144
+msgid "Tigrinya"
+msgstr ""
+
+#: res/aimogen-single-list.php:145
+msgid "Tsonga"
+msgstr ""
+
+#: res/aimogen-single-list.php:146
+msgid "Turkmen"
+msgstr ""
+
+#: res/aimogen-single-list.php:147
+msgid "Twi"
+msgstr ""
+
+#: res/aimogen-single-list.php:148
+msgid "Uyghur"
+msgstr ""
+
+#: res/aimogen-single-list.php:152
+msgid "Post created as draft. Choose what to do next:"
+msgstr ""
+
+#: res/aimogen-single-list.php:153
+msgid "Edit Created Post"
+msgstr ""
+
+#: res/aimogen-single-list.php:154
+msgid "Continue Creating Posts With AI"
+msgstr ""
+
+#: res/aimogen-single-list.php:161
+msgid "Express Mode"
+msgstr ""
+
+#. translators: %1$s is the current max_execution_time value; %2$s is the link to the server-settings help page
+#: res/aimogen-single-list.php:172 res/aimogen-spinner-list.php:49
+#, php-format
+msgid ""
+"Warning! Your PHP INI max_execution_time is less than 1000 seconds (%1$s). "
+"This means that the plugin's execution will be forcefully stopped by your "
+"server after this amount of seconds. Please increase it to ensure that the "
+"plugin functions properly. Please check details on server settings, <a "
+"href='%2$s' target='_blank'>here</a>."
+msgstr ""
+
+#: res/aimogen-single-list.php:190
+msgid "Post Title"
+msgstr ""
+
+#: res/aimogen-single-list.php:199
+msgid "Post Sections"
+msgstr ""
+
+#: res/aimogen-single-list.php:201
+msgid "Number of created sections:"
+msgstr ""
+
+#: res/aimogen-single-list.php:233
+msgid "Post Content"
+msgstr ""
+
+#: res/aimogen-single-list.php:235
+msgid "Number of paragraphs per section:"
+msgstr ""
+
+#: res/aimogen-single-list.php:284
+msgid "Post Excerpt"
+msgstr ""
+
+#: res/aimogen-single-list.php:296 res/aimogen-single-list.php:856
+msgid "Custom Fields"
+msgstr ""
+
+#: res/aimogen-single-list.php:321
+msgid "Add New Custom Field:"
+msgstr ""
+
+#: res/aimogen-single-list.php:333
+msgid "New custom field name"
+msgstr ""
+
+#: res/aimogen-single-list.php:340
+msgid "Add Custom Field"
+msgstr ""
+
+#: res/aimogen-single-list.php:341
+msgid "Generate AI Content"
+msgstr ""
+
+#: res/aimogen-single-list.php:366
+msgid "Express Content Templates"
+msgstr ""
+
+#: res/aimogen-single-list.php:376
+msgid "Default Template"
+msgstr ""
+
+#: res/aimogen-single-list.php:420
+msgid "Topic"
+msgstr ""
+
+#: res/aimogen-single-list.php:427
+msgid ""
+"To get started, you can enter a topic here and start generating the title & "
+"content!"
+msgstr ""
+
+#: res/aimogen-single-list.php:443
+msgid "Post Options"
+msgstr ""
+
+#: res/aimogen-single-list.php:453
+msgid "Post Type"
+msgstr ""
+
+#: res/aimogen-single-list.php:474
+msgid "Draft"
+msgstr ""
+
+#: res/aimogen-single-list.php:475 res/aimogen-spinner-list.php:686
+msgid "Pending"
+msgstr ""
+
+#: res/aimogen-single-list.php:476 res/aimogen-spinner-list.php:676
+msgid "Published"
+msgstr ""
+
+#: res/aimogen-single-list.php:477
+msgid "Private"
+msgstr ""
+
+#: res/aimogen-single-list.php:478
+msgid "Trash"
+msgstr ""
+
+#: res/aimogen-single-list.php:482
+msgid "Sticky"
+msgstr ""
+
+#: res/aimogen-single-list.php:491 res/aimogen-spinner-list.php:1717
+msgid "Author"
+msgstr ""
+
+#: res/aimogen-single-list.php:500
+msgid "Publish Date"
+msgstr ""
+
+#: res/aimogen-single-list.php:509
+msgid "Post Categories"
+msgstr ""
+
+#: res/aimogen-single-list.php:531
+msgid "Post Tags"
+msgstr ""
+
+#: res/aimogen-single-list.php:548
+msgid "Separate tags with commas"
+msgstr ""
+
+#: res/aimogen-single-list.php:559
+msgid "Featured Image"
+msgstr ""
+
+#: res/aimogen-single-list.php:568
+msgid "Select an image"
+msgstr ""
+
+#: res/aimogen-single-list.php:581
+msgid "Content Parameters"
+msgstr ""
+
+#: res/aimogen-single-list.php:605
+msgid "Writing Style"
+msgstr ""
+
+#: res/aimogen-single-list.php:660
+msgid "Writing Tone"
+msgstr ""
+
+#: res/aimogen-single-list.php:712
+msgid "Model Settings"
+msgstr ""
+
+#: res/aimogen-single-list.php:723
+msgid "Temperature"
+msgstr ""
+
+#: res/aimogen-single-list.php:729
+msgid "Max Tokens"
+msgstr ""
+
+#: res/aimogen-single-list.php:735 res/aimogen-single-list.php:766
+msgid "Model"
+msgstr ""
+
+#: res/aimogen-single-list.php:788
+msgid "Prompts"
+msgstr ""
+
+#: res/aimogen-single-list.php:798 res/aimogen-single-list.php:807
+#: res/aimogen-single-list.php:816 res/aimogen-single-list.php:847
+#: res/aimogen-single-list.php:856
+msgid "Prompt"
+msgstr ""
+
+#: res/aimogen-single-list.php:807
+msgid "Sections"
+msgstr ""
+
+#: res/aimogen-single-list.php:835
+msgid "Run The Content Prompt Separately For Each Section"
+msgstr ""
+
+#: res/aimogen-single-list.php:847
+msgid "Excerpt"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:58
+msgid "Editing Template Manager"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:59
+msgid "Automatic Content Editing"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:60
+msgid "Existing Content Editing"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:363
+msgid "Plugin registration failed!"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:372
+msgid "Plugin registration successful!"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:392
+msgid "AI Content Editing Options:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:398
+msgid "The plugin will rewrite the textual content of the post, using AI."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:402
+msgid "Enable AI Content Rewriting:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:411
+msgid "Enabled"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:426
+msgid "Do you want to enable post title editing?"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:430
+msgid "Enable Post Title Editing:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:437 res/aimogen-spinner-list.php:496
+#: res/aimogen-spinner-list.php:734 res/aimogen-spinner-list.php:751
+#: res/aimogen-spinner-list.php:773 res/aimogen-spinner-list.php:795
+msgid "Enable"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:441 res/aimogen-spinner-list.php:500
+#: res/aimogen-spinner-list.php:755 res/aimogen-spinner-list.php:777
+#: res/aimogen-spinner-list.php:799
+msgid "Disable"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:449
+msgid "Do you want to rewrite also post URL with the modified title?"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:453
+msgid "Rewrite Also Post URL With The Modified Title:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:466
+#, php-format
+msgid ""
+"Instruction for the AI editor, to edit post title. Please specify your "
+"instruction without adding the %%post_title%% shortcode, as the content will "
+"be automatically added at processing time.  Nested shortcodes from other "
+"plugins also supported here. You can also use the following shortcodes: "
+"%%post_title%%, %%post_content%%, %%post_content_plain_text%%, "
+"%%post_excerpt%%, %%post_cats%%, %%post_tags%%, %%featured_image%%, "
+"%%blog_title%%, %%author_name%%, %%current_date_time%%, %%post_link%%, "
+"%%random_sentence%%, %%random_sentence2%%. You can also use custom fields "
+"(post meta) that it's assigned to posts using custom shortcodes in this "
+"format: %%!custom_field_slug!%%. You can also use custom user meta fields "
+"(user meta) which is assigned to users using custom shortcodes in this "
+"format: %%~custom_field_slug~%%. Example: if you wish to add data that is "
+"imported from the custom field post_data, you should use this shortcode: %%!"
+"post_data!%%. The length of this command should not be greater than the max "
+"token count set in the settings for the prompt command - Update: "
+"%%related_questions_KEYWORD%% is also supported, to get a list of PAA "
+"questions for the KEYWORD you want to use. Update: nested shortcodes also "
+"supported (shortcodes generated by rules from other plugins)."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:470
+msgid "Instructions to Send For the AI Editor (Title Editing):"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:485
+msgid "Do you want to enable post content editing?"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:489
+msgid "Enable Post Content Editing:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:508
+#, php-format
+msgid ""
+"Instruction for the AI editor, to edit post content. Please specify your "
+"instruction without adding the %%post_content%% shortcode, as the content "
+"will be automatically added at processing time. Nested shortcodes from other "
+"plugins also supported here. You can also use the following shortcodes: "
+"%%post_title%%, %%post_content%%, %%post_content_plain_text%%, "
+"%%post_excerpt%%, %%post_cats%%, %%post_tags%%, %%featured_image%%, "
+"%%blog_title%%, %%author_name%%, %%current_date_time%%, %%post_link%%, "
+"%%random_sentence%%, %%random_sentence2%%. You can also use custom fields "
+"(post meta) that it's assigned to posts using custom shortcodes in this "
+"format: %%!custom_field_slug!%%. You can also use custom user meta fields "
+"(user meta) which is assigned to users using custom shortcodes in this "
+"format: %%~custom_field_slug~%%. Example: if you wish to add data that is "
+"imported from the custom field post_data, you should use this shortcode: %%!"
+"post_data!%%. The length of this command should not be greater than the max "
+"token count set in the settings for the prompt command - Update: "
+"%%related_questions_KEYWORD%% is also supported, to get a list of PAA "
+"questions for the KEYWORD you want to use. Update: nested shortcodes also "
+"supported (shortcodes generated by rules from other plugins)."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:512
+msgid "Instructions to Send For the AI Editor (Content Editing):"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:524
+msgid "Advanced Editing Options:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:530
+msgid ""
+"Select the AI Assistant to be used. This will disable the ability to select "
+"AI models, as the models assigned to the assistant will be used for content "
+"creation."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:534
+msgid "AI Assistant Name:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:577
+msgid "Select the AI model to use for post content editing."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:581
+msgid "AI Model To Use For Post Content Editing:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:604
+msgid "Select the AI model to use for post title editing."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:608
+msgid "AI Model To Use For Post Title Editing:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:632
+msgid "Automatic Post Editing:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:636
+msgid ""
+"Enable or disable automatic post modifications every time you publish a new "
+"post (manually or automatically)."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:654
+msgid ""
+"INFO: You can change the way the posts are edited by changing settings in "
+"the 'Editing Template Manager' tab from above!"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:658
+msgid "Posts Automatic Editing Options:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:664
+msgid "Select when do you want to automatically process posts."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:668
+msgid "Automatically Process Posts When They Are:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:681
+msgid "Drafted"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:693
+msgid ""
+"Do you want delay automatic editing of the posted article with this amount "
+"of seconds from post publish? This will create a single cron job for each "
+"post (cron is a requirement for this to function). If you leave this field "
+"blank, posts will be automatically spun on post publish."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:697
+msgid "Delay Article Editing By (Seconds):"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:706
+msgid ""
+"This option will allow you to select if you want to run posting in async "
+"mode. This means that each time you publish a post, the plugin will try to "
+"execute it's task in the background - it will no longer block new post "
+"posting, while it finishes it's job."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:710
+msgid "Use Async Posting Method:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:720
+msgid "Legacy Automatic Content Editor Settings:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:727
+msgid ""
+"Do you want to enable the legacy automatic content editor of the plugin? "
+"This feature is kept for backwards compatibility with older versions of the "
+"plugin. Instead of this, it is recommended to use the moder content editor "
+"feature."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:731
+msgid "Enable The Legacy AI Content Editor:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:741
+msgid "Do you want to enable automatically editing of WordPress 'posts'?"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:745
+msgid "Enable Editing of 'Posts':"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:762
+msgid "Do you want to enable automatically editing of WordPress 'pages'?"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:766
+msgid "Enable Editing of 'Pages':"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:784
+msgid ""
+"Do you want to enable automatically editing of WordPress 'custom post types'?"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:788
+msgid "Enable Editing of 'Custom Post Types':"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:806
+msgid ""
+"If you checked the above checkbox to disable processing of custom post "
+"types, you can define here a comma separated list of posts types which "
+"should still be process (excepted from skipping)."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:810
+msgid "Excepting This Comma Separated List Of Custom Post Types:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:819
+msgid ""
+"If you enabled custom post type processing and want to set a comma separated "
+"list of custom post types which should be processed, you can do it here."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:823
+msgid "Process Only This Comma Separated List Of Custom Post Types:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:832
+msgid "Do you want to disable automatically editing of WordPress categories?"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:836
+msgid "Disable Editing of Selected Post Categories:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:868
+msgid ""
+"Input the tags for which you want to disable editing. You can enter more "
+"tags, separated by comma. Ex: cars, vehicles, red, luxury. To disable this "
+"feature, leave this field blank."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:872
+msgid "Disable Editing of Selected Post Tags:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:885
+msgid ""
+"Input the tags for which you want to enable editing. You can enter more "
+"tags, separated by comma. Ex: cars, vehicles, red, luxury. To disable this "
+"feature, leave this field blank."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:889
+msgid "Enable Editing of Selected Post Tags:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:902
+msgid ""
+"Input the author user IDs for which you want to disable editing. You can "
+"enter more user IDs, separated by comma. To disable this feature, leave this "
+"field blank."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:906
+msgid "Disable Editing Of Posts By Author User IDs:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:919
+msgid ""
+"Input the author user IDs for which you want to enable editing. You can "
+"enter more user IDs, separated by comma. To disable this feature, leave this "
+"field blank."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:923
+msgid "Enable Editing Of Posts By Author User IDs:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:936
+msgid ""
+"Edit only posts with this custom field value. Syntax: custom_field_name => "
+"custom_field_value. To accept any value, add a * in the value field. You can "
+"add more custom fields, each on a new line. To disable this feature, leave "
+"this field blank."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:940
+msgid "Enable Editing If Custom Field Has Value:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:953
+msgid ""
+"Do not edit posts with this custom field value. Syntax: custom_field_name => "
+"custom_field_value. To accept any value, add a * in the value field. To "
+"disable this feature, leave this field blank."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:957
+msgid "Disable Editing If Custom Field Has Value:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:970
+msgid "Select the featured image status of edited posts."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:974 res/aimogen-spinner-list.php:1627
+msgid "Featured Image Status:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:981 res/aimogen-spinner-list.php:1007
+msgid "Don't Check"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:985
+msgid "Has Featured Image"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:989
+msgid "Does Not Have Featured Image"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:996
+msgid "Select the SEO Meta Description status of edited posts."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1000
+msgid "SEO Meta Description Status:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1011
+msgid "Has SEO Description"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1015
+msgid "Does Not Have SEO Description"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1026
+msgid "Existing Content Editing:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1027
+msgid ""
+"Bulk post editing might consume a large number of AI model tokens to "
+"complete! Be sure you check"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1027
+msgid "token pricing"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1027
+msgid ""
+"before you continue. You can filter which posts you need edited. Doing a "
+"general site backup is also recommended before doing bulk content editing."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1032
+msgid ""
+"INFO: You can change the way the posts are edited by changing settings in "
+"the 'Editing Template Manager' tab from above! Also, be sure to save "
+"settings before running bulk post editing!"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1041
+msgid ""
+"Do you want to run manual post editing, now? Please check configuration from "
+"below before clicking 'Run Post Editing'."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1045
+msgid "Manually Run Post Editing Now:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1053
+msgid "Select an Action"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1054
+msgid "Run Post Editing"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1055
+msgid "Simulate Post Editing"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1072
+msgid ""
+"Select the way you want to schedule automatic editing of existing posts from "
+"your site, using the below settings."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1076
+msgid "Automatic Editing Of Existing Posts:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1089
+msgid "WordPress Cron Job"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1094
+msgid "External Cron Job"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1104
+msgid ""
+"Choose how often you want to automatically check for old posts. This will "
+"change the cron scheduling time."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1108
+msgid "Plugin Autorun Interval:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1148
+msgid "Once 30 minutes"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1153
+msgid "Once 15 minutes"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1158
+msgid "Once 10 minutes"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1169
+msgid ""
+"Select a secret word that will be used when you run the post editing part of "
+"the plugin manually by URL/by cron. See details about this below."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1173
+msgid "Secret Word Used For Cron Running (Optional):"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1176
+msgid "Input a secret word"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1182
+msgid ""
+"If you want to schedule the cron event manually in your server, to allow "
+"recurring editing of existing posts on your site, you should schedule this "
+"address:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1182
+msgid "You must enter a secret word above, to use this feature."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1182
+msgid "Example:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1193
+msgid "Bulk AI Editing Settings:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1202
+msgid "Set the maximum number of posts to be processed at each run."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1206
+msgid "Maximum Number Of Posts To Process:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1221
+msgid ""
+"Set a delay to wait after each request. This is useful for rate limiting "
+"purposes. This is optional. To disable this feature, leave it blank."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1225
+msgid "Delay Between Requests (Milliseconds):"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1240
+msgid ""
+"Select if you don't want to process the same post twice using bulk post "
+"editing."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1244
+msgid "Don't Process Same Post Twice:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1262
+#, php-format
+msgid ""
+"Set the name of the custom field which will be set to posts which were "
+"already edited. Changing this can be useful if you want to reedit already "
+"edited posts. The default is: aimogen_published - You can also use this "
+"shortcode here: %%current_date%%"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1266
+msgid "Duplicate Checking Custom Field Name (Optional):"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1285
+msgid "Which Posts Should Bulk AI Editing Affect:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1293
+msgid ""
+"(int,int,int) - use author id [use minus (-) to exclude authors by ID ex. "
+"-1,-2,-3]"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1297
+msgid "Author IDs:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1308
+msgid "(string) - use 'user_nicename' (NOT name)"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1312
+msgid "Author Names:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1334
+msgid "(string,string) - use category slugs instead of names. "
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1338
+msgid "Category Slugs:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1362
+msgid "(string,string) - use tag slugs instead of names. "
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1366
+msgid "Tag Slugs:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1377
+msgid "Comma separated list of post IDs to edit."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1381
+msgid "Post IDs:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1392
+msgid "(string) - use post slug."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1396
+msgid "Post Name:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1407
+msgid "(int) - use page id."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1411
+msgid "Page ID:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1422
+msgid "(string) - use page slug."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1426
+msgid "Page Name:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1437
+msgid "(int) - use page id. Return just the child Pages."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1441
+msgid "Post Parent:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1452
+msgid ""
+"(string,string) - The post types to return. Valid values are: post, page, "
+"revision, attachment, other-custom-post-types. To match any post type enter "
+"the keyword: any. The default is post (if left empty)."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1456
+msgid "Post Type:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1480
+msgid ""
+"(string) - The post status to return. Valid values are:  publish, pending, "
+"draft, auto-draft, future, private, inherit, trash, other-custom-post-"
+"statuses"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1484
+msgid "Post Status:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1503
+msgid ""
+"(int) - number of post to alter. Use 'posts_per_page'=-1 to alter all posts."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1507
+msgid "Maximum Posts To Query For Processing:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1518
+msgid "(int) - number of post to displace or pass over."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1522
+msgid "Search Offset:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1533
+msgid "(string) - Custom field key."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1537
+msgid "Meta Key Name:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1548
+msgid "(string) - Custom field value."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1552
+msgid "Meta Key Value:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1563
+msgid "(string) - Passes along the query string variable from a search."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1567
+msgid "Search Query:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1578
+msgid "(int) - 4 digit year (e.g. 2011)."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1582
+msgid "Year Query:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1593
+msgid "(int) - Month number (from 1 to 12)."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1597
+msgid "Month Query:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1608
+msgid "(int) - Day of the month (from 1 to 31)."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1612
+msgid "Day Query:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1623
+msgid ""
+"Select which posts should be processed - posts with or without featured "
+"images."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1635
+msgid "Any"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1640
+msgid "With Featured Images"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1645
+msgid "Without Featured Images"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1654
+msgid ""
+"(string) - Designates the ascending or descending order of the 'orderby' "
+"parameter. Defaultto 'DESC'."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1658
+msgid "Order Results:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1671
+msgid "Descendent"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1676
+msgid "Ascendent"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1685
+msgid "(string) - Sort retrieved posts by parameter. Defaults to 'date'."
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1689
+msgid "Order Results By:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1732
+msgid "Modified"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1737
+msgid "Parent"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1742
+msgid "Random"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1747
+msgid "Comment Count"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1752
+msgid "Menu Order"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1757
+msgid "Meta Value"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1762
+msgid "Meta Value Number"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1769
+msgid ""
+"New! You can use the [aicontent]Your Prompt[/aicontent] shortcode in this or "
+"other"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1769
+msgid "'omatic plugins created by CodeRevolution"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1769
+msgid ", click for details:"
+msgstr ""
+
+#: res/aimogen-spinner-list.php:1769
+msgid "Nested Shortcodes also supported!"
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "Aimogen - AI Content Writer, Editor, Chat and Automation"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid ""
+"All in one AI plugin for content creation, content editing, chatbots and "
+"many more extra features, in a lite version"
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "CodeRevolution"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://coderevolution.ro"
+msgstr ""
