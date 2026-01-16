@@ -1,9 +1,9 @@
 <?php
 /**
 Plugin Name: Aimogen - AI Content Writer, Editor, Chat and Automation
-Description: All in one AI plugin for content creation, content editing, chatbots and many more extra features, in a lite version
+Description: Free plugin for AI content creation, content editing, chatbots and many more extra features powered by OpenAI, Perplexity AI, Groq, NVIDIA and other AI providers
 Author: CodeRevolution
-Version: 1.0.1
+Version: 1.0.2
 Author URI: https://wpbay.com/store/coderevolution/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -12,7 +12,12 @@ Domain Path: /languages/
 */
 defined('ABSPATH') or die();
 
-const AIMOGEN_MAJOR_VERSION = '1.0.0';
+if(!defined('AIMOGEN_LITE_MAJOR_VERSION'))
+{
+    define('AIMOGEN_LITE_MAJOR_VERSION', '1.0.1');
+}
+
+add_filter( 'aimogen-is-installed', '__return_true' );
 
 require_once (dirname(__FILE__) . "/aimogen-constants.php");
 require_once (dirname(__FILE__) . "/aimogen-helpers.php");
@@ -27,11 +32,257 @@ function aimogen_get_version() {
     $plugin_data = get_file_data( __FILE__  , array('Version' => 'Version'), false);
     return $plugin_data['Version'];
 }
-
 function aimogen_add_custom_column_to_posts($columns) 
 {
     $columns['aimogen_edited'] = esc_html__('Aimogen Edited', 'aimogen');
     return $columns;
+}
+
+add_action('admin_enqueue_scripts', 'aimogen_enqueue_live_feed_scripts');
+function aimogen_enqueue_live_feed_scripts($hook) {
+    if (strpos($hook, 'aiomatic') === false && strpos($hook, 'aimogen') === false) {
+        return;
+    }
+
+    wp_register_script('aiomatic-live-feed', '', [], '1.0', true);
+
+    $data = [
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'nonce'    => wp_create_nonce('aiomatic_live_feed'),
+        'poll_ms'  => 2500,
+        'limit'    => 50,
+    ];
+
+    wp_add_inline_script('aiomatic-live-feed', 'window.AIOMATIC_LIVE_FEED=' . wp_json_encode($data) . ';', 'before');
+
+    wp_add_inline_script('aiomatic-live-feed', <<<JS
+(function(){
+  function qs(sel){ return document.querySelector(sel); }
+  function esc(s){
+    if (s === null || s === undefined) return '';
+    return String(s)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;')
+      .replace(/'/g,'&#039;');
+  }
+
+  var box = null, statusEl = null, lastIdEl = null;
+  var lastId = 0;
+  var timer = null;
+  var paused = false;
+
+  function setStatus(t){
+    if (statusEl) statusEl.textContent = t;
+  }
+  document.addEventListener('click', function(e){
+    var row = e.target.closest('.aiomatic-live-row');
+    if (!row) return;
+
+    var id = row.getAttribute('data-id');
+    var details = document.getElementById('aiomatic-live-details-' + id);
+    var inner = details ? details.querySelector('.aiomatic-live-details-inner') : null;
+    if (!details || !inner) return;
+
+    if (details.style.display === 'block') {
+        details.style.display = 'none';
+        return;
+    }
+
+    document.querySelectorAll('.aiomatic-live-details').forEach(function(el){
+        el.style.display = 'none';
+    });
+
+    details.style.display = 'block';
+
+    if (details.dataset.loaded) return;
+
+    var cfg = window.AIOMATIC_LIVE_FEED || {};
+    var fd = new FormData();
+    fd.append('action', 'aiomatic_live_log_details');
+    fd.append('nonce', cfg.nonce || '');
+    fd.append('log_id', id);
+
+    fetch(cfg.ajax_url, { method:'POST', credentials:'same-origin', body: fd })
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+        if (!j || !j.success || !j.data || !j.data.html){
+            inner.textContent = 'No details available.';
+            return;
+        }
+        inner.innerHTML = j.data.html;
+        details.dataset.loaded = '1';
+        })
+        .catch(function(){
+        inner.textContent = 'Failed to load details.';
+        });
+    });
+  function renderItem(it){
+    var assistant = it.assistant_id ? (' · asst:' + it.assistant_id) : '';
+    var price = it.price ? (' · ' + it.price) : '';
+    var who = '';
+    if (it.userId && it.userId > 0) who = ' · user:' + it.userId;
+    else if (it.ip) who = ' · ip:' + it.ip;
+
+    return (
+        '<div class="aiomatic-live-row" data-id="' + esc(it.id) + '">' +
+        '<span class="aiomatic-live-id">#' + esc(it.id) + '</span> ' +
+        '<span class="aiomatic-live-time">' + esc(it.time) + '</span>' +
+        '<span class="aiomatic-live-main">' +
+            ' · ' + esc(it.env) +
+            ' · ' + esc(it.mode) +
+            ' · ' + esc(it.model) +
+            assistant +
+            ' · ' + esc(it.units) + ' ' + esc(it.type) +
+            price +
+            who +
+            (it.session ? (' · sess:' + esc(it.session)) : '') +
+        '</span>' +
+        '<span class="aiomatic-live-more"> ⯈</span>' +
+        '</div>' +
+        '<div class="aiomatic-live-details" id="aiomatic-live-details-' + esc(it.id) + '" style="display:none">' +
+        '<div class="aiomatic-live-details-inner">Loading…</div>' +
+        '</div>'
+    );
+    }
+
+  function appendItems(items){
+    if (!box || !items || !items.length) return;
+
+    var atBottom = (box.scrollTop + box.clientHeight + 20) >= box.scrollHeight;
+
+    var html = '';
+    for (var i=0;i<items.length;i++){
+      html += renderItem(items[i]);
+      if (items[i].id > lastId) lastId = items[i].id;
+    }
+    box.insertAdjacentHTML('beforeend', html);
+
+    var rows = box.querySelectorAll('.aiomatic-live-row');
+    if (rows.length > 300){
+      for (var k=0;k<rows.length-300;k++){
+        rows[k].remove();
+      }
+    }
+
+    if (lastIdEl) lastIdEl.textContent = String(lastId);
+
+    if (atBottom){
+      box.scrollTop = box.scrollHeight;
+    }
+  }
+
+  function poll(){
+    if (paused) return;
+
+    var cfg = window.AIOMATIC_LIVE_FEED || {};
+    var fd = new FormData();
+    fd.append('action', 'aiomatic_live_feed');
+    fd.append('nonce', cfg.nonce || '');
+    fd.append('last_id', String(lastId));
+    fd.append('limit', String(cfg.limit || 50));
+
+    setStatus('Listening…');
+
+    fetch(cfg.ajax_url, { method:'POST', credentials:'same-origin', body: fd })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!j || !j.success){
+          setStatus('Feed error');
+          return;
+        }
+        if (j.data && j.data.items){
+          appendItems(j.data.items);
+        }
+        setStatus('Live');
+      })
+      .catch(function(){
+        setStatus('Feed error');
+      });
+  }
+
+  function start(){
+    var cfg = window.AIOMATIC_LIVE_FEED || {};
+    if (timer) clearInterval(timer);
+    timer = setInterval(poll, cfg.poll_ms || 2500);
+    poll();
+  }
+
+  function stop(){
+    if (timer) clearInterval(timer);
+    timer = null;
+  }
+
+  function init(){
+    box = qs('#aiomatic_live_feed_box');
+    statusEl = qs('#aiomatic_live_feed_status');
+    lastIdEl = qs('#aiomatic_live_feed_last_id');
+
+    if (!box) return;
+
+    var btnPause = qs('#aiomatic_live_feed_pause');
+    var btnClear = qs('#aiomatic_live_feed_clear');
+    var btnJump  = qs('#aiomatic_live_feed_jump');
+
+    if (btnPause){
+      btnPause.addEventListener('click', function(e){
+        e.preventDefault();
+        paused = !paused;
+        btnPause.textContent = paused ? 'Resume' : 'Pause';
+        setStatus(paused ? 'Paused' : 'Live');
+        if (!paused) poll();
+      });
+    }
+    if (btnClear){
+      btnClear.addEventListener('click', function(e){
+        e.preventDefault();
+        box.innerHTML = '';
+      });
+    }
+    if (btnJump){
+      btnJump.addEventListener('click', function(e){
+        e.preventDefault();
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+    btnJump.click();
+    start();
+    window.addEventListener('beforeunload', stop);
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+JS
+    );
+
+    wp_enqueue_script('aiomatic-live-feed');
+
+    wp_add_inline_style('wp-admin', <<<CSS
+#aiomatic_live_feed_toolbar{display:flex;align-items:center;gap:10px;margin:10px 0;}
+#aiomatic_live_feed_box{border:1px solid #ccd0d4;background:#fff;height:420px;overflow:auto;padding:10px;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-size:12px;line-height:1.45;}
+.aiomatic-live-row{padding:4px 0;border-bottom:1px dashed rgba(0,0,0,0.07);}
+.aiomatic-live-id{font-weight:700;}
+.aiomatic-live-time{opacity:.75;}
+.aiomatic-live-main{opacity:.95;}
+.aiomatic-live-more{opacity:.6;margin-left:6px;cursor:pointer}
+.aiomatic-live-row:hover .aiomatic-live-more{opacity:1}
+
+.aiomatic-live-details{
+  background:#f8f9fa;
+  border-left:3px solid #2271b1;
+  padding:8px 10px;
+  margin-bottom:6px;
+}
+
+.aiomatic-log-detail{margin-bottom:10px}
+.aiomatic-log-detail pre{
+  white-space:pre-wrap;
+  max-height:260px;
+  overflow:auto;
+}
+CSS
+    );
 }
 
 function aimogen_custom_column_content($column_name, $post_id) 
@@ -1102,7 +1353,7 @@ function aimogen_add_inline_js_object ()
         sanitize_key( $name ) . '-admin-footer-script',
         plugins_url( 'scripts/admin-footer.js', __FILE__ ),
         array( 'jquery' ),
-        AIMOGEN_MAJOR_VERSION,
+        AIMOGEN_LITE_MAJOR_VERSION,
         true
     );
 
@@ -1162,7 +1413,7 @@ function aimogen_admin_enqueue_all()
 {
     $name = md5(get_bloginfo());
     $reg_css_code = '.cr_auto_update{background-color:#fff8e5;margin:5px 20px 15px 20px;border-left:4px solid #fff;padding:12px 12px 12px 12px !important;border-left-color:#ffb900;}';
-    wp_register_style( sanitize_key($name) . '-plugin-reg-style', false, false, AIMOGEN_MAJOR_VERSION );
+    wp_register_style( sanitize_key($name) . '-plugin-reg-style', false, false, AIMOGEN_LITE_MAJOR_VERSION );
     wp_enqueue_style( sanitize_key($name) . '-plugin-reg-style' );
     wp_add_inline_style( sanitize_key($name) . '-plugin-reg-style', $reg_css_code );
 }
@@ -1170,62 +1421,69 @@ add_action('admin_menu', 'aimogen_register_my_custom_menu_page');
 add_action('network_admin_menu', 'aimogen_register_my_custom_menu_page');
 function aimogen_register_my_custom_menu_page()
 {
-    require(dirname(__FILE__) . "/res/aimogen-main.php");
-    $skip_main = false;
-    $skip_single = false;
-    $skip_editor = false;
-    $skip_chatbot = false;
-    $skip_assistant = false;
-    $skip_logs = false;
-    $base_slug = 'aimogen_admin_settings';
-    add_menu_page('Aimogen AI Content Writer, Editor & Chatbot', 'Aimogen', 'manage_options', $base_slug, $base_slug, plugins_url('images/icon.png', __FILE__));
-    if($skip_main == false)
+    if(!function_exists('is_plugin_active'))
     {
-        $main = add_submenu_page('aimogen_admin_settings', esc_html__("Settings", 'aimogen'), esc_html__("Settings", 'aimogen'), 'manage_options', 'aimogen_admin_settings');
-        add_action( 'load-' . $main, 'aimogen_load_all_main_js' );
-        add_action( 'load-' . $main, 'aimogen_load_main_admin_js' );
-        add_action( 'load-' . $main, 'aimogen_load_playground' );
-    }    
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
+    if (!is_plugin_active('aimogen-pro/aimogen-pro.php')) 
     {
-        if($skip_single == false)
+        require(dirname(__FILE__) . "/res/aimogen-main.php");
+        $skip_main = false;
+        $skip_single = false;
+        $skip_editor = false;
+        $skip_chatbot = false;
+        $skip_assistant = false;
+        $skip_logs = false;
+        $base_slug = 'aimogen_admin_settings';
+        add_menu_page('Aimogen AI Content Writer, Editor & Chatbot', 'Aimogen', 'manage_options', $base_slug, $base_slug, plugins_url('images/icon.png', __FILE__));
+        if($skip_main == false)
         {
-            $single = add_submenu_page($base_slug, esc_html__('Single AI Post Creator', 'aimogen'), esc_html__('Single AI Post Creator', 'aimogen'), 'manage_options', 'aimogen_single_panel', 'aimogen_single_panel');
-            add_action( 'load-' . $single, 'aimogen_load_admin_js_no_rules' );
-            add_action( 'load-' . $single, 'aimogen_load_all_main_js' );
-            add_action( 'load-' . $single, 'aimogen_load_single' );
-            add_action( 'load-' . $single, 'aimogen_load_playground' );
-        }
-        if($skip_editor == false)
+            $main = add_submenu_page('aimogen_admin_settings', esc_html__("Settings", 'aimogen'), esc_html__("Settings", 'aimogen'), 'manage_options', 'aimogen_admin_settings');
+            add_action( 'load-' . $main, 'aimogen_load_all_main_js' );
+            add_action( 'load-' . $main, 'aimogen_load_main_admin_js' );
+            add_action( 'load-' . $main, 'aimogen_load_playground' );
+        }    
         {
-            $auto = add_submenu_page($base_slug, esc_html__('AI Content Editor', 'aimogen'), esc_html__('AI Content Editor', 'aimogen'), 'manage_options', 'aimogen_spinner_panel', 'aimogen_spinner_panel');
-            add_action( 'load-' . $auto, 'aimogen_load_post_admin_js' );
-            add_action( 'load-' . $auto, 'aimogen_load_all_main_js' );
-            add_action( 'load-' . $auto, 'aimogen_load_playground' );
-            add_action( 'load-' . $auto, 'aimogen_load_auto_rules_css' );
-            add_action( 'load-' . $auto, 'aimogen_load_spin' );
+            if($skip_single == false)
+            {
+                $single = add_submenu_page($base_slug, esc_html__('Single AI Post Creator', 'aimogen'), esc_html__('Single AI Post Creator', 'aimogen'), 'manage_options', 'aimogen_single_panel', 'aimogen_single_panel');
+                add_action( 'load-' . $single, 'aimogen_load_admin_js_no_rules' );
+                add_action( 'load-' . $single, 'aimogen_load_all_main_js' );
+                add_action( 'load-' . $single, 'aimogen_load_single' );
+                add_action( 'load-' . $single, 'aimogen_load_playground' );
+            }
+            if($skip_editor == false)
+            {
+                $auto = add_submenu_page($base_slug, esc_html__('AI Content Editor', 'aimogen'), esc_html__('AI Content Editor', 'aimogen'), 'manage_options', 'aimogen_spinner_panel', 'aimogen_spinner_panel');
+                add_action( 'load-' . $auto, 'aimogen_load_post_admin_js' );
+                add_action( 'load-' . $auto, 'aimogen_load_all_main_js' );
+                add_action( 'load-' . $auto, 'aimogen_load_playground' );
+                add_action( 'load-' . $auto, 'aimogen_load_auto_rules_css' );
+                add_action( 'load-' . $auto, 'aimogen_load_spin' );
+            }
+            if($skip_chatbot == false)
+            {
+                $chatbot = add_submenu_page($base_slug, esc_html__('AI Chatbot', 'aimogen'), esc_html__('AI Chatbot', 'aimogen'), 'manage_options', 'aimogen_chatbot_panel', 'aimogen_chatbot_panel');
+                add_action( 'load-' . $chatbot, 'aimogen_load_all_main_js' );
+                add_action( 'load-' . $chatbot, 'aimogen_load_playground' );
+                add_action( 'load-' . $chatbot, 'aimogen_load_live_preview' );
+            }
+            if($skip_assistant == false)
+            {
+                $assistants = add_submenu_page($base_slug, esc_html__('AI Assistants', 'aimogen'), esc_html__('AI Assistants', 'aimogen'), 'manage_options', 'aimogen_assistants_panel', 'aimogen_assistants_panel');
+                add_action( 'load-' . $assistants, 'aimogen_load_all_main_js' );
+                add_action( 'load-' . $assistants, 'aimogen_load_playground' );
+                add_action( 'load-' . $assistants, 'aimogen_load_assistants' );
+            }
+            if($skip_logs == false)
+            {
+                $logs = add_submenu_page($base_slug, esc_html__("Logs & Info", 'aimogen'), esc_html__("Logs & Info", 'aimogen'), 'manage_options', 'aimogen_logs', 'aimogen_logs');
+                add_action( 'load-' . $logs, 'aimogen_load_all_main_js' );
+                add_action( 'load-' . $logs, 'aimogen_load_playground' );
+            }
+            $media = add_media_page( 'Aimogen Images', 'Aimogen Images', 'manage_options', 'aimogen', 'aimogen_media_page' );
+            add_action( 'load-' . $media, 'aimogen_load_all_admin_js' );
         }
-        if($skip_chatbot == false)
-        {
-            $chatbot = add_submenu_page($base_slug, esc_html__('AI Chatbot', 'aimogen'), esc_html__('AI Chatbot', 'aimogen'), 'manage_options', 'aimogen_chatbot_panel', 'aimogen_chatbot_panel');
-            add_action( 'load-' . $chatbot, 'aimogen_load_all_main_js' );
-            add_action( 'load-' . $chatbot, 'aimogen_load_playground' );
-            add_action( 'load-' . $chatbot, 'aimogen_load_live_preview' );
-        }
-        if($skip_assistant == false)
-        {
-            $assistants = add_submenu_page($base_slug, esc_html__('AI Assistants', 'aimogen'), esc_html__('AI Assistants', 'aimogen'), 'manage_options', 'aimogen_assistants_panel', 'aimogen_assistants_panel');
-            add_action( 'load-' . $assistants, 'aimogen_load_all_main_js' );
-            add_action( 'load-' . $assistants, 'aimogen_load_playground' );
-            add_action( 'load-' . $assistants, 'aimogen_load_assistants' );
-        }
-        if($skip_logs == false)
-        {
-            $logs = add_submenu_page($base_slug, esc_html__("Logs & Info", 'aimogen'), esc_html__("Logs & Info", 'aimogen'), 'manage_options', 'aimogen_logs', 'aimogen_logs');
-            add_action( 'load-' . $logs, 'aimogen_load_all_main_js' );
-            add_action( 'load-' . $logs, 'aimogen_load_playground' );
-        }
-        $media = add_media_page( 'Aimogen Images', 'Aimogen Images', 'manage_options', 'aimogen', 'aimogen_media_page' );
-        add_action( 'load-' . $media, 'aimogen_load_all_admin_js' );
     }
 }
 function aimogen_load_post_admin_js()
@@ -1236,7 +1494,7 @@ function aimogen_load_post_admin_js()
 function aimogen_admin_load_post_files()
 {
     $name = md5(get_bloginfo());
-    wp_register_script(sanitize_key($name) . '-submitter-script', plugins_url('scripts/poster.js', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+    wp_register_script(sanitize_key($name) . '-submitter-script', plugins_url('scripts/poster.js', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_script(sanitize_key($name) . '-submitter-script');
     wp_localize_script(sanitize_key($name) . '-submitter-script', 'aimogen_object', array(
 		'ajax_url' => admin_url('admin-ajax.php'),
@@ -1253,7 +1511,7 @@ function aimogen_load_spin(){
 function aimogen_enqueue_only_spin()
 {
     $name = md5(get_bloginfo());
-    wp_enqueue_script(sanitize_key($name) . '-spin-script', plugins_url('scripts/spin.js', __FILE__), array('jquery'), AIMOGEN_MAJOR_VERSION, true);
+    wp_enqueue_script(sanitize_key($name) . '-spin-script', plugins_url('scripts/spin.js', __FILE__), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION, true);
 }
 function aimogen_enqueue_only_rules()
 {
@@ -1264,7 +1522,7 @@ function aimogen_enqueue_only_rules()
         $more_logs = '1';
     }
     $name = md5(get_bloginfo());
-    wp_enqueue_script('aimogen-bulk-script', plugins_url('scripts/bulk-editor.js', __FILE__), array('jquery'), AIMOGEN_MAJOR_VERSION, true);
+    wp_enqueue_script('aimogen-bulk-script', plugins_url('scripts/bulk-editor.js', __FILE__), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION, true);
     $footer_conf_settings = array(
         'plugin_dir_url' => plugin_dir_url(__FILE__),
 		'nonce' => wp_create_nonce('openai-bulk-nonce'),
@@ -1288,13 +1546,13 @@ function aimogen_enqueue_admin_js()
         $more_logs = '1';
     }
     $name = md5(get_bloginfo());
-    wp_enqueue_script('aimogen-modeselect-script', plugins_url('scripts/modeselect.js', __FILE__), array('jquery'), AIMOGEN_MAJOR_VERSION, true);
+    wp_enqueue_script('aimogen-modeselect-script', plugins_url('scripts/modeselect.js', __FILE__), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION, true);
     $footer_conf_settingsx = array(
         'showme' => esc_html__("Show Tutorial Video", 'aimogen'),
         'hideme' => esc_html__("Hide Tutorial Video", 'aimogen')
     );
     wp_localize_script('aimogen-modeselect-script', 'aimogen_varsx', $footer_conf_settingsx);
-    wp_enqueue_script('aimogen-footer-script', plugins_url('scripts/footer.js', __FILE__), array('jquery'), AIMOGEN_MAJOR_VERSION, true);
+    wp_enqueue_script('aimogen-footer-script', plugins_url('scripts/footer.js', __FILE__), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION, true);
     $cr_miv = ini_get('max_input_vars');
 	if($cr_miv === null || $cr_miv === false || !is_numeric($cr_miv))
 	{
@@ -1309,7 +1567,7 @@ function aimogen_enqueue_admin_js()
 		'bulk_nonce' => wp_create_nonce('openai-bulk-nonce')
     );
     wp_localize_script('aimogen-footer-script', 'aimogen_mycustomsettings', $footer_conf_settings);
-    wp_register_style(sanitize_key($name) . '-rules-style', plugins_url('styles/aimogen-rules.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+    wp_register_style(sanitize_key($name) . '-rules-style', plugins_url('styles/aimogen-rules.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_style(sanitize_key($name) . '-rules-style');
 }
 function aimogen_enqueue_admin_js_no_rules()
@@ -1321,13 +1579,13 @@ function aimogen_enqueue_admin_js_no_rules()
         $more_logs = '1';
     }
     $name = md5(get_bloginfo());
-    wp_enqueue_script('aimogen-modeselect-script', plugins_url('scripts/modeselect.js', __FILE__), array('jquery'), AIMOGEN_MAJOR_VERSION, true);
+    wp_enqueue_script('aimogen-modeselect-script', plugins_url('scripts/modeselect.js', __FILE__), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION, true);
     $footer_conf_settingsx = array(
         'showme' => esc_html__("Show Tutorial Video", 'aimogen'),
         'hideme' => esc_html__("Hide Tutorial Video", 'aimogen')
     );
     wp_localize_script('aimogen-modeselect-script', 'aimogen_varsx', $footer_conf_settingsx);
-    wp_enqueue_script('aimogen-footer-script', plugins_url('scripts/footer.js', __FILE__), array('jquery'), AIMOGEN_MAJOR_VERSION, true);
+    wp_enqueue_script('aimogen-footer-script', plugins_url('scripts/footer.js', __FILE__), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION, true);
     $cr_miv = ini_get('max_input_vars');
 	if($cr_miv === null || $cr_miv === false || !is_numeric($cr_miv))
 	{
@@ -1349,7 +1607,7 @@ function aimogen_load_main_admin_js(){
 function aimogen_enqueue_main_admin_js(){
     $name = md5(get_bloginfo());
     $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
-    wp_enqueue_script('aimogen-main-script', plugins_url('scripts/main.js', __FILE__), array('jquery'), AIMOGEN_MAJOR_VERSION);
+    wp_enqueue_script('aimogen-main-script', plugins_url('scripts/main.js', __FILE__), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION);
     if(!isset($aimogen_Main_Settings['best_user']))
     {
         $best_user = '';
@@ -1381,7 +1639,7 @@ function aimogen_load_single()
     wp_enqueue_script( 'jquery-ui-dialog' );
     wp_enqueue_style( 'wp-jquery-ui-dialog' );
     wp_enqueue_media();
-    wp_enqueue_script( sanitize_key($name) . '-media-loader-js', plugins_url( 'scripts/media.js' , __FILE__ ), array('jquery'), AIMOGEN_MAJOR_VERSION );
+    wp_enqueue_script( sanitize_key($name) . '-media-loader-js', plugins_url( 'scripts/media.js' , __FILE__ ), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION );
     wp_localize_script(sanitize_key($name) . '-media-loader-js', 'aimogen_ajax_object', array(
 		'nonce' => wp_create_nonce('openai-single-nonce')
 	));
@@ -1403,7 +1661,7 @@ function aimogen_enqueue_custom_css_for_toc_meta()
             if ( $meta_value === '1' ) 
             {
                 $name = md5(get_bloginfo());
-                wp_register_style(sanitize_key($name) . '-toc-css-ai', plugins_url('styles/toc.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+                wp_register_style(sanitize_key($name) . '-toc-css-ai', plugins_url('styles/toc.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
                 wp_enqueue_style(sanitize_key($name) . '-toc-css-ai');
             }
         }
@@ -1413,7 +1671,7 @@ add_action( 'wp_enqueue_scripts', 'aimogen_enqueue_custom_css_for_toc_meta' );
 function aimogen_admin_single()
 {
     $name = md5(get_bloginfo());
-    wp_register_script(sanitize_key($name) . '-single-script', plugins_url('scripts/single.js', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+    wp_register_script(sanitize_key($name) . '-single-script', plugins_url('scripts/single.js', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_script(sanitize_key($name) . '-single-script');
     $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
     if (isset($aimogen_Main_Settings['no_jobs']) && $aimogen_Main_Settings['no_jobs'] === 'on')
@@ -7200,16 +7458,6 @@ function aimogen_list_stability_engines()
 
     return true;
 }
-add_action('admin_init', function() {
-    $premium_plugin = 'aiomatic-automatic-ai-content-writer/aiomatic-automatic-ai-content-writer.php';
-
-    if (is_plugin_active($premium_plugin)) {
-        deactivate_plugins(plugin_basename(__FILE__));
-        add_action('admin_notices', function() {
-            echo '<div class="notice notice-warning"><p><strong>Aimogen Pro</strong> is active, so <strong>Aimogen</strong> has been deactivated automatically.</p></div>';
-        });
-    }
-});
 
 function aimogen_sanitize_main_settings($input) {
     if (!is_array($input)) return aimogen_sanitize_text_field($input);
@@ -7267,18 +7515,18 @@ function aimogen_wp_load_files()
 {
     $name = md5(get_bloginfo());
     $reg_css_code = '.autox-thickbox.button{margin: 0 5px;}.automaticx-video-container{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}.automaticx-video-container embed,.automaticx-video-container amp-youtube,.automaticx-video-container iframe,.automaticx-video-container object{position:absolute;top:0;left:0;width:100%;height:100%}.automaticx-dual-ring{width:10px;aspect-ratio:1;border-radius:50%;border:6px solid;border-color:#000 #0000;animation:1s infinite automaticxs1}@keyframes automaticxs1{to{transform:rotate(.5turn)}}#openai-chat-response{padding-top:5px}.openchat-dots-bars-2{width:28px;height:28px;--c:linear-gradient(currentColor 0 0);--r1:radial-gradient(farthest-side at bottom,currentColor 93%,#0000);--r2:radial-gradient(farthest-side at top   ,currentColor 93%,#0000);background:var(--c),var(--r1),var(--r2),var(--c),var(--r1),var(--r2),var(--c),var(--r1),var(--r2);background-repeat:no-repeat;animation:1s infinite alternate automaticxdb2}@keyframes automaticxdb2{0%,25%{background-size:8px 0,8px 4px,8px 4px,8px 0,8px 4px,8px 4px,8px 0,8px 4px,8px 4px;background-position:0 50%,0 calc(50% - 2px),0 calc(50% + 2px),50% 50%,50% calc(50% - 2px),50% calc(50% + 2px),100% 50%,100% calc(50% - 2px),100% calc(50% + 2px)}50%{background-size:8px 100%,8px 4px,8px 4px,8px 0,8px 4px,8px 4px,8px 0,8px 4px,8px 4px;background-position:0 50%,0 calc(0% - 2px),0 calc(100% + 2px),50% 50%,50% calc(50% - 2px),50% calc(50% + 2px),100% 50%,100% calc(50% - 2px),100% calc(50% + 2px)}75%{background-size:8px 100%,8px 4px,8px 4px,8px 100%,8px 4px,8px 4px,8px 0,8px 4px,8px 4px;background-position:0 50%,0 calc(0% - 2px),0 calc(100% + 2px),50% 50%,50% calc(0% - 2px),50% calc(100% + 2px),100% 50%,100% calc(50% - 2px),100% calc(50% + 2px)}100%,95%{background-size:8px 100%,8px 4px,8px 4px,8px 100%,8px 4px,8px 4px,8px 100%,8px 4px,8px 4px;background-position:0 50%,0 calc(0% - 2px),0 calc(100% + 2px),50% 50%,50% calc(0% - 2px),50% calc(100% + 2px),100% 50%,100% calc(0% - 2px),100% calc(100% + 2px)}}';
-    wp_register_style( sanitize_key($name) . '-front-css', false, false, AIMOGEN_MAJOR_VERSION );
+    wp_register_style( sanitize_key($name) . '-front-css', false, false, AIMOGEN_LITE_MAJOR_VERSION );
     wp_enqueue_style( sanitize_key($name) . '-front-css' );
     wp_add_inline_style( sanitize_key($name) . '-front-css', $reg_css_code );
 }
 function aimogen_admin_load_main()
 {
     $name = md5(get_bloginfo());
-    wp_register_style(sanitize_key($name) . '-browser-style', plugins_url('styles/aimogen-browser.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+    wp_register_style(sanitize_key($name) . '-browser-style', plugins_url('styles/aimogen-browser.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_style(sanitize_key($name) . '-browser-style');
-    wp_register_style(sanitize_key($name) . '-custom-style', plugins_url('styles/coderevolution-style.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+    wp_register_style(sanitize_key($name) . '-custom-style', plugins_url('styles/coderevolution-style.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_style(sanitize_key($name) . '-custom-style');
-    wp_register_style(sanitize_key($name) . '-stylish-style', plugins_url('styles/aimogen-stylish.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+    wp_register_style(sanitize_key($name) . '-stylish-style', plugins_url('styles/aimogen-stylish.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_style(sanitize_key($name) . '-stylish-style');
     wp_enqueue_script('jquery');
     wp_enqueue_script('jquery-ui-core');
@@ -7291,11 +7539,11 @@ function aimogen_admin_load_main()
 function aimogen_admin_load_files()
 {
     $name = md5(get_bloginfo());
-    wp_register_style(sanitize_key($name) . '-browser-style', plugins_url('styles/aimogen-browser.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+    wp_register_style(sanitize_key($name) . '-browser-style', plugins_url('styles/aimogen-browser.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_style(sanitize_key($name) . '-browser-style');
-    wp_register_style(sanitize_key($name) . '-modern-style', plugins_url('styles/aimogen-modern.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+    wp_register_style(sanitize_key($name) . '-modern-style', plugins_url('styles/aimogen-modern.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_style(sanitize_key($name) . '-modern-style');
-    wp_register_style(sanitize_key($name) . '-custom-style', plugins_url('styles/coderevolution-style.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+    wp_register_style(sanitize_key($name) . '-custom-style', plugins_url('styles/coderevolution-style.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_style(sanitize_key($name) . '-custom-style');
     wp_enqueue_script('jquery');
     wp_enqueue_script('jquery-ui-core');
@@ -7308,7 +7556,7 @@ function aimogen_admin_load_files()
 function aimogen_admin_load_playground()
 {
     $name = md5(get_bloginfo());
-    wp_register_script(sanitize_key($name) . '-playground-script', plugins_url('scripts/playground.js', __FILE__), array('jquery'), AIMOGEN_MAJOR_VERSION);
+    wp_register_script(sanitize_key($name) . '-playground-script', plugins_url('scripts/playground.js', __FILE__), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_script(sanitize_key($name) . '-playground-script');
     wp_localize_script(sanitize_key($name) . '-playground-script', 'aimogen_object', array(
 		'ajax_url' => admin_url('admin-ajax.php'),
@@ -7324,7 +7572,7 @@ function aimogen_add_admin_scripts( $hook ) {
         if ( $post && 'aimogen_personas' === $post->post_type ) 
         {
             $name = md5(get_bloginfo());    
-            wp_register_style(sanitize_key($name) . '-custom-persona-style', plugins_url('styles/aimogen-persona.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+            wp_register_style(sanitize_key($name) . '-custom-persona-style', plugins_url('styles/aimogen-persona.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
             wp_enqueue_style(sanitize_key($name) . '-custom-persona-style');
         }
     }
@@ -7332,7 +7580,7 @@ function aimogen_add_admin_scripts( $hook ) {
 function aimogen_admin_load_live_preview()
 {
     $name = md5(get_bloginfo());
-    wp_register_script(sanitize_key($name) . '-chat-live-preview-script', plugins_url('scripts/chat-live-preview.js', __FILE__), array('jquery'), AIMOGEN_MAJOR_VERSION);
+    wp_register_script(sanitize_key($name) . '-chat-live-preview-script', plugins_url('scripts/chat-live-preview.js', __FILE__), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_script(sanitize_key($name) . '-chat-live-preview-script');
     wp_localize_script(sanitize_key($name) . '-chat-live-preview-script', 'aimogen_object', array(
 		'ajax_url' => admin_url('admin-ajax.php'),
@@ -7340,11 +7588,11 @@ function aimogen_admin_load_live_preview()
         'modelsvision' => aimogen_get_all_vision_models()
 	));
     wp_enqueue_media();
-    wp_enqueue_script( sanitize_key($name) . '-media-loader-js', plugins_url( 'scripts/media.js' , __FILE__ ), array('jquery'), AIMOGEN_MAJOR_VERSION );
+    wp_enqueue_script( sanitize_key($name) . '-media-loader-js', plugins_url( 'scripts/media.js' , __FILE__ ), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION );
     wp_localize_script(sanitize_key($name) . '-media-loader-js', 'aimogen_ajax_object', array(
 		'nonce' => wp_create_nonce('openai-single-nonce')
 	));
-    wp_register_style(sanitize_key($name) . '-custom-persona-style', plugins_url('styles/aimogen-persona.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+    wp_register_style(sanitize_key($name) . '-custom-persona-style', plugins_url('styles/aimogen-persona.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_style(sanitize_key($name) . '-custom-persona-style');
     
     wp_enqueue_script('jquery-ui-sortable');
@@ -7352,14 +7600,14 @@ function aimogen_admin_load_live_preview()
 function aimogen_admin_load_magic()
 {
     $name = md5(get_bloginfo());
-    wp_register_style(sanitize_key($name) . '-magic-style', plugins_url('styles/magic.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+    wp_register_style(sanitize_key($name) . '-magic-style', plugins_url('styles/magic.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_style(sanitize_key($name) . '-magic-style');
 }
 function aimogen_admin_load_assistants()
 {
     $name = md5(get_bloginfo());
     wp_enqueue_media();
-    wp_register_script(sanitize_key($name) . '-assistants-script', plugins_url('scripts/assistants.js', __FILE__), array('jquery'), AIMOGEN_MAJOR_VERSION);
+    wp_register_script(sanitize_key($name) . '-assistants-script', plugins_url('scripts/assistants.js', __FILE__), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_script(sanitize_key($name) . '-assistants-script');
 	wp_localize_script(sanitize_key($name) . '-assistants-script', 'aimogen_object', array(
 		'ajax_url' => admin_url('admin-ajax.php'),
@@ -7368,7 +7616,7 @@ function aimogen_admin_load_assistants()
 		'nonce' => wp_create_nonce('openai-ajax-nonce'),
         'singlenonce' => wp_create_nonce('openai-single-nonce')
 	));
-    wp_register_style(sanitize_key($name) . '-assistants-style', plugins_url('styles/assistants.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+    wp_register_style(sanitize_key($name) . '-assistants-style', plugins_url('styles/assistants.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
     wp_enqueue_style(sanitize_key($name) . '-assistants-style');
 }
 function aimogen_do_bulk_post()

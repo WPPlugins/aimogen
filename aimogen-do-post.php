@@ -426,6 +426,14 @@ function aimogen_do_post_callback()
 }
 function aimogen_do_post($post, $manual = false, $template = false, $editor_rule = false)
 {
+    if(!function_exists('is_plugin_active'))
+    {
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
+    if (is_plugin_active('aimogen-pro/aimogen-pro.php')) 
+    {
+        return;
+    }
     $plugin = plugin_basename(__FILE__);
     $plugin_slug = explode('/', $plugin);
     $plugin_slug = $plugin_slug[0]; 
@@ -439,14 +447,6 @@ function aimogen_do_post($post, $manual = false, $template = false, $editor_rule
     $post_tagz = '';
     $thread_id = '';
     $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
-    if (isset($aimogen_Main_Settings['rule_timeout']) && $aimogen_Main_Settings['rule_timeout'] != '') 
-    {
-        $timeout = intval($aimogen_Main_Settings['rule_timeout']);
-    } 
-    else 
-    {
-        $timeout = 36000;
-    }
     {
         require_once(dirname(__FILE__) . "/res/aimogen-chars.php");
         wp_cache_delete('aimogen_Spinner_Settings', 'options');

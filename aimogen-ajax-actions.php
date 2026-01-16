@@ -2,6 +2,81 @@
 defined('ABSPATH') or die();
 use Aimogen\OpenAi\OpenAi;
 
+add_action('wp_ajax_aiomatic_live_feed', function () {
+    if (!current_user_can('manage_options')) {
+        wp_send_json_error(['message' => 'forbidden'], 403);
+    }
+
+    $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
+    if (!wp_verify_nonce($nonce, 'aiomatic_live_feed')) {
+        wp_send_json_error(['message' => 'bad_nonce'], 400);
+    }
+
+    if (empty($GLOBALS['aiomatic_stats']) || !is_object($GLOBALS['aiomatic_stats'])) {
+        wp_send_json_error(['message' => 'stats_unavailable'], 500);
+    }
+
+    $last_id = isset($_POST['last_id']) ? intval($_POST['last_id']) : 0;
+    $limit   = isset($_POST['limit']) ? intval($_POST['limit']) : 30;
+    if ($limit < 1) $limit = 30;
+    if ($limit > 100) $limit = 100;
+
+    $filters = [];
+    $sort    = ['accessor' => 'id', 'by' => 'desc'];
+
+    $res = $GLOBALS['aiomatic_stats']->logs_query([], 0, $limit, $filters, $sort);
+    $rows = isset($res['rows']) && is_array($res['rows']) ? $res['rows'] : [];
+
+    $new = [];
+    foreach ($rows as $r) {
+        if (!isset($r['id'])) {
+            continue;
+        }
+        if (intval($r['id']) > $last_id) {
+            $new[] = $r;
+        }
+    }
+
+    usort($new, function($a, $b){
+        return intval($a['id']) <=> intval($b['id']);
+    });
+
+    $out = [];
+    $max_id = $last_id;
+
+    foreach ($new as $r) {
+        $id = intval($r['id']);
+        if ($id > $max_id) $max_id = $id;
+
+        $price = '';
+        if (isset($r['apiRef']) && function_exists('aiomatic_is_aiomaticapi_key') && aiomatic_is_aiomaticapi_key($r['apiRef'])) {
+            $price = 'N/A';
+        } else {
+            $price = isset($r['price']) ? (string)$r['price'] . '$' : '';
+        }
+
+        $out[] = [
+            'id'           => $id,
+            'time'         => isset($r['time']) ? (string)$r['time'] : '',
+            'env'          => isset($r['env']) ? (string)$r['env'] : '',
+            'mode'         => isset($r['mode']) ? (string)$r['mode'] : '',
+            'model'        => isset($r['model']) ? (string)$r['model'] : '',
+            'assistant_id' => isset($r['assistant_id']) ? (string)$r['assistant_id'] : '',
+            'units'        => isset($r['units']) ? (int)$r['units'] : 0,
+            'type'         => isset($r['type']) ? (string)$r['type'] : '',
+            'price'        => $price,
+            'session'      => isset($r['session']) ? (string)$r['session'] : '',
+            'userId'       => isset($r['userId']) ? (int)$r['userId'] : 0,
+            'ip'           => isset($r['ip']) ? (string)$r['ip'] : '',
+        ];
+    }
+
+    wp_send_json_success([
+        'last_id' => $max_id,
+        'items'   => $out,
+    ]);
+});
+
 add_action('wp_ajax_aimogen_dismiss_notice', 'aimogen_dismiss_notice');
 function aimogen_dismiss_notice()
 {
@@ -380,7 +455,7 @@ function aimogen_persona_upload()
                 array(
                     'post_type'              => 'aimogen_personas',
                     'title'                  => $jsonf['name'],
-                    'post_status'            => 'all',
+                    'post_status'            => 'any',
                     'posts_per_page'         => 1,
                     'no_found_rows'          => true,
                     'ignore_sticky_posts'    => true,
@@ -597,7 +672,7 @@ function aimogen_assistant_upload()
                                 'compare' => 'EXISTS'
                             ),
                         ),
-                        'post_status'            => 'all',
+                        'post_status'            => 'any',
                         'posts_per_page'         => 1,
                         'no_found_rows'          => true,
                         'ignore_sticky_posts'    => true,
@@ -1000,7 +1075,7 @@ function aimogen_default_assistant()
                             'compare' => 'EXISTS'
                         ),
                     ),
-                    'post_status'            => 'all',
+                    'post_status'            => 'any',
                     'posts_per_page'         => 1,
                     'no_found_rows'          => true,
                     'ignore_sticky_posts'    => true,
@@ -1346,7 +1421,7 @@ function aimogen_default_persona()
             array(
                 'post_type'              => 'aimogen_personas',
                 'title'                  => $jsonf['name'],
-                'post_status'            => 'all',
+                'post_status'            => 'any',
                 'posts_per_page'         => 1,
                 'no_found_rows'          => true,
                 'ignore_sticky_posts'    => true,

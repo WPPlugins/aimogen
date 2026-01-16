@@ -840,10 +840,28 @@ class AimogenLiteBlockConverter {
     }
 
     private function table($element) {
-        $html = $this->get_html($element);
-        if ($this->is_empty_element($html)) {
-            return [];
+        $table = $element->cloneNode(true);
+        foreach (['thead', 'tfoot'] as $tag) {
+            $nodes = $table->getElementsByTagName($tag);
+            while ($nodes->length) {
+                $nodes->item(0)->parentNode->removeChild($nodes->item(0));
+            }
         }
+        $ths = $table->getElementsByTagName('th');
+        while ($ths->length) {
+            $th = $ths->item(0);
+            $td = $th->ownerDocument->createElement('td', $th->textContent);
+            $th->parentNode->replaceChild($td, $th);
+        }
+        if ($table->getElementsByTagName('tbody')->length === 0) {
+            $tbody = $table->ownerDocument->createElement('tbody');
+            while ($table->firstChild) {
+                $tbody->appendChild($table->firstChild);
+            }
+            $table->appendChild($tbody);
+        }
+        $table->setAttribute('class', 'has-fixed-layout');
+        $html = $table->ownerDocument->saveHTML($table);
         return [
             'blockName' => 'core/table',
             'attrs'     => [],
@@ -961,9 +979,6 @@ class AimogenLiteBlockConverter {
 
         $tmp = download_url($img_src);
         if (is_wp_error($tmp)) {
-            if (file_exists($tmp)) {
-                wp_delete_file($tmp);
-            }
             return $tmp;
         }
 

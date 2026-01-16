@@ -800,7 +800,7 @@ function aimogen_chat_shortcode($atts) {
         }
         $chat_download_format = 'txt';
         $name = md5(get_bloginfo());
-        wp_enqueue_script($name . 'openai-chat-images-ajax', plugins_url('scripts/openai-chat-images-ajax.js', __FILE__), array('jquery'), AIMOGEN_MAJOR_VERSION);
+        wp_enqueue_script($name . 'openai-chat-images-ajax', plugins_url('scripts/openai-chat-images-ajax.js', __FILE__), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION);
         wp_localize_script($name . 'openai-chat-images-ajax', 'aimogen_chat_image_ajax_object' . $chatid, array(
             'ajax_url' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('openai-ajax-images-nonce'),
@@ -826,7 +826,7 @@ function aimogen_chat_shortcode($atts) {
             'show_user_avatar' => $show_user_avatar,
             'show_ai_avatar' => $show_ai_avatar
         ));
-        wp_enqueue_style($name . 'css-ai-front', plugins_url('styles/form-front.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+        wp_enqueue_style($name . 'css-ai-front', plugins_url('styles/form-front.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
         $css_added = false;
         $reg_css_code = '.aimogen_chat_history{';
         if($font_size != '')
@@ -3267,7 +3267,7 @@ if(!empty($avatar_url_user))
             }
         }
         $name = md5(get_bloginfo());
-        wp_enqueue_script($name . 'openai-chat-ajax', plugins_url('scripts/openai-chat-ajax.js', __FILE__), array('jquery'), AIMOGEN_MAJOR_VERSION);
+        wp_enqueue_script($name . 'openai-chat-ajax', plugins_url('scripts/openai-chat-ajax.js', __FILE__), array('jquery'), AIMOGEN_LITE_MAJOR_VERSION);
         $chat_preppend_text = do_shortcode($chat_preppend_text);
         if(stristr($chat_preppend_text, '%%') !== false)
         {
@@ -4059,7 +4059,7 @@ if(!empty($avatar_url_user))
         {
             $is_azure = '0';
         }
-        wp_enqueue_style($name . 'css-ai-front', plugins_url('styles/form-front.css', __FILE__), false, AIMOGEN_MAJOR_VERSION);
+        wp_enqueue_style($name . 'css-ai-front', plugins_url('styles/form-front.css', __FILE__), false, AIMOGEN_LITE_MAJOR_VERSION);
         $css_added = false;
         $reg_css_code = '.aimogen_chat_history{';
         if (isset($aimogen_Chatbot_Settings['font_size']) && $aimogen_Chatbot_Settings['font_size'] != '') 

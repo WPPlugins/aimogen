@@ -6294,6 +6294,7 @@ function aimogen_delete_video_from_library( $post_id )
 
 function aimogen_generate_text_perplexity($token, $model, $aicontent, $temperature, $top_p, $presence_penalty, $frequency_penalty, $functions, $available_tokens, $stream, $retry_count, $query, $count_vision, $vision_file, $user_question, $env, $is_chat, &$error, $function_result)
 {
+    $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
     $token = apply_filters('aimogen_perplexity_api_key', $token);
     if($temperature == 2)
     {
@@ -6588,6 +6589,7 @@ function aimogen_generate_text_perplexity($token, $model, $aicontent, $temperatu
 }
 function aimogen_generate_text_groq($token, $model, $aicontent, $temperature, $top_p, $presence_penalty, $frequency_penalty, $functions, $available_tokens, $stream, $retry_count, $query, $count_vision, $vision_file, $user_question, $env, $is_chat, &$error, $function_result)
 {
+    $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
     $token = apply_filters('aimogen_groq_api_key', $token);
     if($temperature == 2)
     {
@@ -6880,6 +6882,7 @@ function aimogen_generate_text_groq($token, $model, $aicontent, $temperature, $t
 }
 function aimogen_generate_text_nvidia($token, $model, $aicontent, $temperature, $top_p, $presence_penalty, $frequency_penalty, $functions, $available_tokens, $stream, $retry_count, $query, $count_vision, $vision_file, $user_question, $env, $is_chat, &$error, $function_result)
 {
+    $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
     $token = apply_filters('aimogen_nvidia_api_key', $token);
     if($temperature == 2)
     {
@@ -7179,6 +7182,7 @@ function aimogen_generate_text_nvidia($token, $model, $aicontent, $temperature, 
 }
 function aimogen_generate_text_xai($token, $model, $aicontent, $temperature, $top_p, $presence_penalty, $frequency_penalty, $functions, $available_tokens, $stream, $retry_count, $query, $count_vision, $vision_file, $user_question, $env, $is_chat, &$error, $function_result)
 {
+    $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
     $token = apply_filters('aimogen_xai_api_key', $token);
     if($temperature == 2)
     {
