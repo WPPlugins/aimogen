@@ -3,7 +3,7 @@
 Plugin Name: Aimogen - AI Content Writer, Editor, Chat and Automation
 Description: Free plugin for AI content creation, content editing, chatbots and many more extra features powered by OpenAI, Perplexity AI, Groq, NVIDIA and other AI providers
 Author: CodeRevolution
-Version: 1.0.2
+Version: 1.0.3
 Author URI: https://wpbay.com/store/coderevolution/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -440,10 +440,11 @@ function aimogen_get_max_tokens($model)
         'claude-3-opus-20240229' => 4000, //4096,
         'claude-3-sonnet-20240229' => 4000, //4096,
         'claude-3-haiku-20240307' => 4000, //4096,
+        'claude-opus-4-6' => 4000, //4096,
+        'claude-opus-4-5-20251101' => 4000, //4096,
         'claude-3-5-sonnet-20240620' => 4000, //4096,
         'claude-3-5-sonnet-20241022' => 8000, //8192,
-        'claude-3-5-haiku-20241022' => 8000, //8192,
-        'claude-3-7-sonnet-20250219' => 8000, //8192,
+        'claude-haiku-4-5-20251001' => 8000, //8192,
         'claude-sonnet-4-20250514' => 8000, //8192,
         'claude-opus-4-20250514' => 8000, //8192,
         'claude-opus-4-1-20250805' => 8000, //8192,
@@ -559,10 +560,11 @@ function aimogen_get_max_input_tokens($model)
         'claude-3-opus-20240229' => 199800, //200000,
         'claude-3-sonnet-20240229' => 199800, //200000,
         'claude-3-haiku-20240307' => 199800, //200000,
+        'claude-opus-4-6' => 199800, //200000,
+        'claude-opus-4-5-20251101' => 199800, //200000,
         'claude-3-5-sonnet-20240620' => 199800, //200000,
         'claude-3-5-sonnet-20241022' => 199800, //200000,
-        'claude-3-5-haiku-20241022' => 199800, //200000,
-        'claude-3-7-sonnet-20250219' => 199800, //200000,
+        'claude-haiku-4-5-20251001' => 199800, //200000,
         'claude-sonnet-4-20250514' => 199800, //200000,
         'claude-opus-4-20250514' => 199800, //200000,
         'claude-opus-4-1-20250805' => 199800, //200000,

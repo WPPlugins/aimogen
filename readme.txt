@@ -5,7 +5,7 @@ Tags: AI, chatbot, Claude, gpt, openai
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -354,3 +354,6 @@ Fixed found bugs
 
 = 1.0.2 =
 Improved integration with Aimogen Pro
+
+= 1.0.3 =
+Updated Anthropic Claude models list, added support for claude-opus-4-6, claude-opus-4-5-20251101, claude-haiku-4-5-20251001
