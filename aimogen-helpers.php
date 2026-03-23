@@ -976,6 +976,9 @@ class AimogenLiteBlockConverter {
         if (!filter_var($img_src, FILTER_VALIDATE_URL)) {
             return new WP_Error('invalid_url', 'Invalid image URL');
         }
+        if(!function_exists('download_url')){
+            include_once( ABSPATH . 'wp-admin/includes/file.php' );
+        }
 
         $tmp = download_url($img_src);
         if (is_wp_error($tmp)) {
@@ -988,7 +991,10 @@ class AimogenLiteBlockConverter {
             'tmp_name' => $tmp,
             'size'     => filesize($tmp),
         ];
-
+        if (!function_exists('media_handle_sideload')) {
+            require_once ABSPATH . 'wp-admin/includes/media.php';
+            require_once ABSPATH . 'wp-admin/includes/image.php';
+        }
         $attachment_id = media_handle_sideload($json);
         if (file_exists($tmp)) {
             wp_delete_file($tmp);
@@ -3484,6 +3490,10 @@ function aimogen_testOllama()
     }
     $ollama_url = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['ollama_url']));
     $ollama_url = array_filter($ollama_url);
+    if (empty($ollama_url)) 
+    {
+        return 0;
+    }
     $ollama_url = $ollama_url[array_rand($ollama_url)];
     $ollama_url = rtrim(trim($ollama_url), '/');
     $cmdResult = aimogen_get_web_page($ollama_url . '/api/tags');
@@ -6078,6 +6088,11 @@ function aimogen_media_sideload_image( $file, $post_id = 0, $desc = null, $retur
         if(is_wp_error($file_array['tmp_name']))
         {
             return new WP_Error( 'File download error: ' . $file . ' error: ' . $file_array['tmp_name']->get_error_message());
+        }
+        if (!function_exists('media_handle_sideload')) {
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+            require_once ABSPATH . 'wp-admin/includes/media.php';
+            require_once ABSPATH . 'wp-admin/includes/image.php';
         }
 		$id = media_handle_sideload( $file_array, $post_id, $desc );
 		if ( is_wp_error( $id ) ) {
@@ -9853,6 +9868,26 @@ function aimogen_is_chatgpt_5_model($model)
         return true;
     }
     elseif($model == 'gpt-5.2-pro-2025-12-11')
+    {
+        return true;
+    }
+    elseif($model == 'gpt-5.3-chat-latest')
+    {
+        return true;
+    }
+    elseif($model == 'gpt-5.4')
+    {
+        return true;
+    }
+    elseif($model == 'gpt-5.4-mini')
+    {
+        return true;
+    }
+    elseif($model == 'gpt-5.4-nano')
+    {
+        return true;
+    }
+    elseif($model == 'gpt-5.4-pro')
     {
         return true;
     }

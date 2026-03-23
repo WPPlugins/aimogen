@@ -650,6 +650,11 @@ function aimogen_generate_text_completion($token, $model, $aicontent, $available
         }
         $appids_claude = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_claude']));
         $appids_claude = array_filter($appids_claude);
+        if(empty($appids_claude))
+        {
+            aimogen_log_to_file('No valid Anthropic Claude API keys found in the plugin settings!');
+            return false;
+        }
         $token_claude = $appids_claude[array_rand($appids_claude)];
         if($retry_count > 0)
         {
@@ -697,6 +702,11 @@ function aimogen_generate_text_completion($token, $model, $aicontent, $available
         }
         $appids_openrouter = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_openrouter']));
         $appids_openrouter = array_filter($appids_openrouter);
+        if(empty($appids_openrouter))
+        {
+            aimogen_log_to_file('No valid OpenRouter API keys found in the plugin settings!');
+            return false;
+        }
         $token_openrouter = $appids_openrouter[array_rand($appids_openrouter)];
         if($retry_count > 0)
         {
@@ -744,6 +754,11 @@ function aimogen_generate_text_completion($token, $model, $aicontent, $available
         }
         $appids_perplexity = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_perplexity']));
         $appids_perplexity = array_filter($appids_perplexity);
+        if(empty($appids_perplexity))
+        {
+            aimogen_log_to_file('No valid PerplexityAI API keys found in the plugin settings!');
+            return false;
+        }
         $token_perplexity = $appids_perplexity[array_rand($appids_perplexity)];
         if($retry_count > 0)
         {
@@ -791,6 +806,11 @@ function aimogen_generate_text_completion($token, $model, $aicontent, $available
         }
         $appids_groq = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_groq']));
         $appids_groq = array_filter($appids_groq);
+        if(empty($appids_groq))
+        {
+            aimogen_log_to_file('No valid Groq API keys found in the plugin settings!');
+            return false;
+        }
         $token_groq = $appids_groq[array_rand($appids_groq)];
         if($retry_count > 0)
         {
@@ -838,6 +858,11 @@ function aimogen_generate_text_completion($token, $model, $aicontent, $available
         }
         $appids_nvidia = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_nvidia']));
         $appids_nvidia = array_filter($appids_nvidia);
+        if(empty($appids_nvidia))
+        {
+            aimogen_log_to_file('No valid Nvidia API keys found in the plugin settings!');
+            return false;
+        }
         $token_nvidia = $appids_nvidia[array_rand($appids_nvidia)];
         if($retry_count > 0)
         {
@@ -885,6 +910,11 @@ function aimogen_generate_text_completion($token, $model, $aicontent, $available
         }
         $appids_xai = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_xai']));
         $appids_xai = array_filter($appids_xai);
+        if(empty($appids_xai))
+        {
+            aimogen_log_to_file('No valid xAI API keys found in the plugin settings!');
+            return false;
+        }
         $token_xai = $appids_xai[array_rand($appids_xai)];
         if($retry_count > 0)
         {
@@ -937,6 +967,11 @@ function aimogen_generate_text_completion($token, $model, $aicontent, $available
         }
         $appids_google = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_google']));
         $appids_google = array_filter($appids_google);
+        if(empty($appids_google))
+        {
+            aimogen_log_to_file('No valid Google Vertex API keys found in the plugin settings!');
+            return false;
+        }
         $token_google = $appids_google[array_rand($appids_google)];
         if($retry_count > 0)
         {
@@ -2768,6 +2803,11 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
         }
         $appids_claude = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_claude']));
         $appids_claude = array_filter($appids_claude);
+        if(empty($appids_claude))
+        {
+            aimogen_log_to_file('No valid Anthropic Claude API keys found in the plugin settings!');
+            return false;
+        }
         $token_claude = $appids_claude[array_rand($appids_claude)];
         if($retry_count > 0)
         {
@@ -2817,6 +2857,11 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
         {
             $appids_hugging = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_huggingface']));
             $appids_hugging = array_filter($appids_hugging);
+            if(empty($appids_hugging))
+            {
+                aimogen_log_to_file('No valid HuggingFace API keys found in the plugin settings!');
+                return false;
+            }
             $token_hugging = $appids_hugging[array_rand($appids_hugging)];
             $error = '';
             $available_tokens = 2000;
@@ -2864,6 +2909,11 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
         {
             $ollama_url = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['ollama_url']));
             $ollama_url = array_filter($ollama_url);
+            if(empty($ollama_url))
+            {
+                aimogen_log_to_file('No valid Ollama API URLs found in the plugin settings!');
+                return false;
+            }
             $ollama_url = $ollama_url[array_rand($ollama_url)];
             $ollama_url = rtrim(trim($ollama_url), '/');
             $error = '';
@@ -2913,6 +2963,11 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
         }
         $appids_openrouter = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_openrouter']));
         $appids_openrouter = array_filter($appids_openrouter);
+        if(empty($appids_openrouter))
+        {
+            aimogen_log_to_file('No valid OpenRouter API keys found in the plugin settings!');
+            return false;
+        }
         $token_openrouter = $appids_openrouter[array_rand($appids_openrouter)];
         if($retry_count > 0)
         {
@@ -2960,6 +3015,11 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
         }
         $appids_perplexity = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_perplexity']));
         $appids_perplexity = array_filter($appids_perplexity);
+        if(empty($appids_perplexity))
+        {
+            aimogen_log_to_file('No valid PerplexityAI API keys found in the plugin settings!');
+            return false;
+        }
         $token_perplexity = $appids_perplexity[array_rand($appids_perplexity)];
         if($retry_count > 0)
         {
@@ -3007,6 +3067,11 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
         }
         $appids_groq = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_groq']));
         $appids_groq = array_filter($appids_groq);
+        if(empty($appids_groq))
+        {
+            aimogen_log_to_file('No valid Groq API keys found in the plugin settings!');
+            return false;
+        }
         $token_groq = $appids_groq[array_rand($appids_groq)];
         if($retry_count > 0)
         {
@@ -3054,6 +3119,11 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
         }
         $appids_nvidia = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_nvidia']));
         $appids_nvidia = array_filter($appids_nvidia);
+        if(empty($appids_nvidia))
+        {
+            aimogen_log_to_file('No valid Nvidia API keys found in the plugin settings!');
+            return false;
+        }
         $token_nvidia = $appids_nvidia[array_rand($appids_nvidia)];
         if($retry_count > 0)
         {
@@ -3101,6 +3171,11 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
         }
         $appids_xai = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_xai']));
         $appids_xai = array_filter($appids_xai);
+        if(empty($appids_xai))
+        {
+            aimogen_log_to_file('No valid xAI API keys found in the plugin settings!');
+            return false;
+        }
         $token_xai = $appids_xai[array_rand($appids_xai)];
         if($retry_count > 0)
         {
@@ -3153,6 +3228,11 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
         }
         $appids_google = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_google']));
         $appids_google = array_filter($appids_google);
+        if(empty($appids_google))
+        {
+            aimogen_log_to_file('No valid Google AI Studio API keys found in the plugin settings!');
+            return false;
+        }
         $token_google = $appids_google[array_rand($appids_google)];
         if($retry_count > 0)
         {
@@ -4266,6 +4346,11 @@ function aimogen_generate_image_google($prompt, $model = AIMOGEN_GOOGLE_IMAGE_DE
     }
     $appids_google = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_google']));
     $appids_google = array_filter($appids_google);
+    if(empty($appids_google))
+    {
+        aimogen_log_to_file('No valid Google AI Studio API keys found in the plugin settings!');
+        return false;
+    }
     $token = $appids_google[array_rand($appids_google)];
     $aimogen_Limit_Settings = get_option('aimogen_Limit_Settings', false);
     $stop = null;
@@ -4611,7 +4696,10 @@ function aimogen_list_models_google_gemini(&$error = '')
 
     $appids_google = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id_google']));
     $appids_google = array_filter($appids_google);
-
+    if (empty($appids_google)) {
+        aimogen_log_to_file('No valid Google AI Studio API keys found in the plugin settings!');
+        return false;
+    }
     $token = apply_filters('aimogen_google_api_key', $appids_google[array_rand($appids_google)]);
 
     $url = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000&key=" . urlencode($token);
@@ -4884,6 +4972,124 @@ function aimogen_generate_text_google_chat($token, $model, $aicontent, $temperat
             if(empty($postData))
             {
                 $error = 'Error: Failed to encode post data: ' . json_encode($js_arr);
+                return false;
+            }
+            break;
+        case 'gemini-3.1-flash-lite-preview':
+            if($stream == false)
+            {
+                $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent?key=" . $token;
+            }
+            else
+            {
+                $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:streamGenerateContent?key=" . $token;
+            }
+            if (!empty($vision_file)) {
+                $base64_vision = aiomatic_get_base64_from_url($vision_file);
+                if (!empty($base64_vision)) {
+                    $gemini_contents[0]['parts'][]['inline_data'] = [
+                        'mime_type' => 'image/jpeg',
+                        'data' => $base64_vision
+                    ];
+                }
+            }
+            $js_arr = array(
+                "contents" => $gemini_contents,
+                "generationConfig" => [
+                    "temperature" => $temperature,
+                    "topK" => 1,
+                    "topP" => $top_p,
+                    "stopSequences" => []
+                ],
+                "safetySettings" => [
+                    ["category" => "HARM_CATEGORY_HARASSMENT", "threshold" => "BLOCK_MEDIUM_AND_ABOVE"]
+                ],
+                "tools" => $gemini_functions,
+                "tool_config" => [
+                    "function_calling_config" => [
+                        "mode" => "auto" 
+                    ]
+                ]
+            );
+            if((int)$max_tokens > 0)
+            {
+                $js_arr['generationConfig']['maxOutputTokens'] = $max_tokens;
+            }
+            if(empty($gemini_functions))
+            {
+                unset($js_arr['tool_config']);
+            }
+            try
+            {
+                $postData = aiomatic_safe_json_encode($js_arr);
+            }
+            catch(Exception $e)
+            {
+                $error = 'Error: Exception in the API payload encoding: ' . print_r($e->getMessage(), true);
+                return false;
+            }
+            if(empty($postData))
+            {
+                $error = 'Error: Failed to encode post data: ' . print_r($js_arr, true);
+                return false;
+            }
+            break;
+        case 'gemini-3.1-pro-preview':
+            if($stream == false)
+            {
+                $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent?key=" . $token;
+            }
+            else
+            {
+                $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:streamGenerateContent?key=" . $token;
+            }
+            if (!empty($vision_file)) {
+                $base64_vision = aiomatic_get_base64_from_url($vision_file);
+                if (!empty($base64_vision)) {
+                    $gemini_contents[0]['parts'][]['inline_data'] = [
+                        'mime_type' => 'image/jpeg',
+                        'data' => $base64_vision
+                    ];
+                }
+            }
+            $js_arr = array(
+                "contents" => $gemini_contents,
+                "generationConfig" => [
+                    "temperature" => $temperature,
+                    "topK" => 1,
+                    "topP" => $top_p,
+                    "stopSequences" => []
+                ],
+                "safetySettings" => [
+                    ["category" => "HARM_CATEGORY_HARASSMENT", "threshold" => "BLOCK_MEDIUM_AND_ABOVE"]
+                ],
+                "tools" => $gemini_functions,
+                "tool_config" => [
+                    "function_calling_config" => [
+                        "mode" => "auto" 
+                    ]
+                ]
+            );
+            if((int)$max_tokens > 0)
+            {
+                $js_arr['generationConfig']['maxOutputTokens'] = $max_tokens;
+            }
+            if(empty($gemini_functions))
+            {
+                unset($js_arr['tool_config']);
+            }
+            try
+            {
+                $postData = aiomatic_safe_json_encode($js_arr);
+            }
+            catch(Exception $e)
+            {
+                $error = 'Error: Exception in the API payload encoding: ' . print_r($e->getMessage(), true);
+                return false;
+            }
+            if(empty($postData))
+            {
+                $error = 'Error: Failed to encode post data: ' . print_r($js_arr, true);
                 return false;
             }
             break;
@@ -5893,6 +6099,10 @@ function aimogen_create_openai_video( $prompt, $model = 'sora-2', $size = '1280x
         {
             $appids = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id']));
             $appids = array_filter($appids);
+            if(empty($appids))
+            {
+                throw new Exception('You need to add a valid API key in plugin settings for this shortcode to work.');
+            }
             $token = $appids[array_rand($appids)];
             $token = apply_filters('aimogen_openai_api_key', $token);
             if(empty($token))
@@ -5972,6 +6182,10 @@ function aimogen_check_openai_video_status( $video_ids)
         {
             $appids = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id']));
             $appids = array_filter($appids);
+            if(empty($appids))
+            {
+                throw new Exception('You need to add a valid API key in plugin settings for this shortcode to work.');
+            }
             $token = $appids[array_rand($appids)];
             $token = apply_filters('aimogen_openai_api_key', $token);
             if(empty($token))
@@ -7807,7 +8021,7 @@ function aimogen_generate_text_local_claude_chat($token, $model, $aicontent, $te
     {
         $base_params['stream'] = true;
     }
-    if($model == 'claude-opus-4-1-20250805' || $model == 'claude-sonnet-4-5-20250929' || $model == 'claude-opus-4-5-20251101' || $model == 'claude-opus-4-6')
+    if($model == 'claude-opus-4-1-20250805' || $model == 'claude-sonnet-4-5-20250929' || $model == 'claude-opus-4-5-20251101' || $model == 'claude-opus-4-6' || $model == 'claude-sonnet-4-6')
     {
         if(isset($base_params['temperature']) && isset($base_params['top_p']))
         {
@@ -9335,6 +9549,12 @@ function aimogen_generate_ai_image_midjourney($prompt, $width, $height, $env, $n
     }
     $appids = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['midjourney_app_id']));
     $appids = array_filter($appids);
+    if(empty($appids))
+    {
+        $error = 'GoAPI API key is needed to be entered for this feature to work!';
+        $error = apply_filters('aimogen_modify_ai_error', $error);
+        return false;
+    }
     $token = $appids[array_rand($appids)];
     $token = apply_filters('aimogen_goapi_api_key', $token);
     if (!isset($aimogen_Main_Settings['midjourney_image_model']) || trim($aimogen_Main_Settings['midjourney_image_model']) == '')
@@ -9667,6 +9887,12 @@ function aimogen_generate_stability_image($text = '', $height = '512', $width = 
     }
     $appids = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['stability_app_id']));
     $appids = array_filter($appids);
+    if(empty($appids))
+    {
+        $error = 'You need to enter a Stability.AI API key in the plugin\'s "Settings" menu to use this feature!';
+        $error = apply_filters('aimogen_modify_ai_error', $error);
+        return false;
+    }
     $token = $appids[array_rand($appids)];
     $token = apply_filters('aimogen_stability_api_key', $token);
     $aimogen_Limit_Settings = get_option('aimogen_Limit_Settings', false);
@@ -10814,6 +11040,12 @@ function aimogen_generate_replicate_image($text = '', $height = '512', $width = 
     }
     $appids = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['replicate_app_id']));
     $appids = array_filter($appids);
+    if(empty($appids))
+    {
+        $error = 'You need to enter a Replicate API key in the plugin\'s "Settings" menu to use this feature!';
+        $error = apply_filters('aimogen_modify_ai_error', $error);
+        return false;
+    }
     $token = $appids[array_rand($appids)];
     $token = apply_filters('aimogen_replicate_api_key', $token);
     $aimogen_Limit_Settings = get_option('aimogen_Limit_Settings', false);
@@ -11043,6 +11275,12 @@ function aimogen_generate_ideogram_image($text = '', $height = '512', $width = '
     }
     $appids = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['ideogram_app_id']));
     $appids = array_filter($appids);
+    if(empty($appids))
+    {
+        $error = 'You need to enter a Ideogram API key in the plugin\'s "Settings" menu to use this feature!';
+        $error = apply_filters('aimogen_modify_ai_error', $error);
+        return false;
+    }
     $token = $appids[array_rand($appids)];
     $token = apply_filters('aimogen_ideogram_api_key', $token);
     $aimogen_Limit_Settings = get_option('aimogen_Limit_Settings', false);
@@ -11446,6 +11684,12 @@ function aimogen_generate_stability_video($image_url = '', $image_size = '768x76
     }
     $appids = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['stability_app_id']));
     $appids = array_filter($appids);
+    if(empty($appids))
+    {
+        $error = 'You need to enter a Stability.AI API key in the plugin\'s "Settings" menu to use this feature!';
+        $error = apply_filters('aimogen_modify_ai_error', $error);
+        return false;
+    }
     $token = $appids[array_rand($appids)];
     $token = apply_filters('aimogen_stability_api_key', $token);
     $aimogen_Limit_Settings = get_option('aimogen_Limit_Settings', false);
@@ -11752,6 +11996,11 @@ function aimogen_generate_audio_convertion($prompt, $url = '', $purpose = 'trans
     {
         $appids = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id']));
         $appids = array_filter($appids);
+        if(empty($appids))
+        {
+            $aimogen_result['msg'] = 'You need to enter a valid API key in the plugin\'s "Settings" menu to use this feature!';
+            return $aimogen_result;
+        }
         $token = $appids[array_rand($appids)];
         $token = apply_filters('aimogen_openai_api_key', $token);
         if(empty($token))

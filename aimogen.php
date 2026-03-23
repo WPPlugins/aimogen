@@ -3,7 +3,7 @@
 Plugin Name: Aimogen - AI Content Writer, Editor, Chat and Automation
 Description: Free plugin for AI content creation, content editing, chatbots and many more extra features powered by OpenAI, Perplexity AI, Groq, NVIDIA and other AI providers
 Author: CodeRevolution
-Version: 1.0.3
+Version: 1.0.4
 Author URI: https://wpbay.com/store/coderevolution/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ defined('ABSPATH') or die();
 
 if(!defined('AIMOGEN_LITE_MAJOR_VERSION'))
 {
-    define('AIMOGEN_LITE_MAJOR_VERSION', '1.0.1');
+    define('AIMOGEN_LITE_MAJOR_VERSION', '1.0.4');
 }
 
 add_filter( 'aimogen-is-installed', '__return_true' );
@@ -401,6 +401,11 @@ function aimogen_get_max_tokens($model)
         'gpt-5' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2-2025-12-11' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.4' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.4-mini' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.4-nano' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.4-pro' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.3-chat-latest' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2-chat-latest' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2-pro' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2-pro-2025-12-11' => 127000, //32768 for output, 1047576 for input
@@ -437,13 +442,12 @@ function aimogen_get_max_tokens($model)
         'text-embedding-ada-002' => 8000, //8191,
         'text-embedding-3-small' => 8000, //8191,
         'text-embedding-3-large' => 8000, //8191,
-        'claude-3-opus-20240229' => 4000, //4096,
-        'claude-3-sonnet-20240229' => 4000, //4096,
+        'claude-3-5-haiku-20241022' => 4000, //4096,
         'claude-3-haiku-20240307' => 4000, //4096,
         'claude-opus-4-6' => 4000, //4096,
+        'claude-sonnet-4-6' => 4000, //4096,
         'claude-opus-4-5-20251101' => 4000, //4096,
-        'claude-3-5-sonnet-20240620' => 4000, //4096,
-        'claude-3-5-sonnet-20241022' => 8000, //8192,
+        'claude-3-7-sonnet-20250219' => 4000, //4096,
         'claude-haiku-4-5-20251001' => 8000, //8192,
         'claude-sonnet-4-20250514' => 8000, //8192,
         'claude-opus-4-20250514' => 8000, //8192,
@@ -464,13 +468,15 @@ function aimogen_get_max_tokens($model)
         'grok-4-0709' => 8000, //8191,
         'grok-4-fast-non-reasoning' => 8000, //8191,
         'grok-4-fast-reasoning' => 8000, //8191,
+        'grok-4-1-fast-non-reasoning' => 8000, //8191,
+        'grok-4-1-fast-reasoning' => 8000, //8191,
         'grok-code-fast-1' => 8000, //8191, 
         'grok-2-1212' => 8000, //8191,
         'grok-2' => 8000, //8191,
         'grok-2-latest' => 8000, //8191,
-        'embedding-001' => 2048, //2048,
-        'text-embedding-004' => 2048, //2048,
         'text-embedding-005' => 2048, //2048,
+        'gemini-embedding-001' => 2048, //2048,
+        'gemini-embedding-2-preview' => 2048, //2048,
     );
     $model_tokens = array_merge($model_tokens, aimogen_get_perplexity_model_tokens());
     $model_tokens = array_merge($model_tokens, aimogen_get_groq_model_tokens());
@@ -521,6 +527,11 @@ function aimogen_get_max_input_tokens($model)
         'gpt-5' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2-2025-12-11' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.4' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.4-mini' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.4-nano' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.4-pro' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.3-chat-latest' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2-chat-latest' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2-pro' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2-pro-2025-12-11' => 390000, //32768 for output, 1047576 for input
@@ -557,13 +568,12 @@ function aimogen_get_max_input_tokens($model)
         'text-embedding-ada-002' => 8000, //8191,
         'text-embedding-3-small' => 8000, //8191,
         'text-embedding-3-large' => 8000, //8191,
-        'claude-3-opus-20240229' => 199800, //200000,
-        'claude-3-sonnet-20240229' => 199800, //200000,
+        'claude-3-5-haiku-20241022' => 199800, //200000,
         'claude-3-haiku-20240307' => 199800, //200000,
         'claude-opus-4-6' => 199800, //200000,
+        'claude-sonnet-4-6' => 199800, //200000,
         'claude-opus-4-5-20251101' => 199800, //200000,
-        'claude-3-5-sonnet-20240620' => 199800, //200000,
-        'claude-3-5-sonnet-20241022' => 199800, //200000,
+        'claude-3-7-sonnet-20250219' => 199800, //200000,
         'claude-haiku-4-5-20251001' => 199800, //200000,
         'claude-sonnet-4-20250514' => 199800, //200000,
         'claude-opus-4-20250514' => 199800, //200000,
@@ -585,6 +595,9 @@ function aimogen_get_max_input_tokens($model)
         'gemini-2.5-flash-preview-04-17' => 999000, //1000000,
         'gemma-3-27b-it' => 999000, //1000000,
         'gemini-2.0-pro-exp-02-05' => 999000, //1000000,
+        'gemini-3.1-flash-lite-preview' => 999000, //1000000,
+        'gemini-3-flash-preview' => 999000, //1000000,
+        'gemini-3.1-pro-preview' => 999000, //1000000,
         'chat-bison-001' => 8192, //8192,
         'text-bison-001' => 8192, //8192,
         'grok-2-vision-1212' => 32000, //32768,
@@ -596,13 +609,15 @@ function aimogen_get_max_input_tokens($model)
         'grok-4-0709' => 250000, //128000,
         'grok-4-fast-non-reasoning' => 250000, //128000,
         'grok-4-fast-reasoning' => 250000, //128000,
+        'grok-4-1-fast-non-reasoning' => 250000, //128000,
+        'grok-4-1-fast-reasoning' => 250000, //128000,
         'grok-code-fast-1' => 250000, //128000, 
         'grok-2-1212' => 128000, //128000,
         'grok-2' => 128000, //128000,
         'grok-2-latest' => 128000, //128000,
-        'embedding-001' => 2048, //2048,
-        'text-embedding-004' => 2048, //2048,
         'text-embedding-005' => 2048, //2048,
+        'gemini-embedding-001' => 2048, //2048,
+        'gemini-embedding-2-preview' => 2048, //2048,
     );
     $model_tokens = array_merge($model_tokens, aimogen_get_perplexity_model_tokens());
     $model_tokens = array_merge($model_tokens, aimogen_get_groq_model_tokens());
