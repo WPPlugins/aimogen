@@ -1485,7 +1485,7 @@ jQuery(document).ready(function($) {
         {
             ed.forEach((element) => element.on('keyup', function(e)
             {
-                aimogen_content_empty(ed.id);
+                aimogen_content_empty(element.id);
             }));
         }
     }
@@ -1496,7 +1496,7 @@ jQuery(document).ready(function($) {
       var generate_paragraphs = document.getElementById("generate_paragraphs");
       var generate_excerpt = document.getElementById("generate_excerpt");
       var form = $(this);
-      var title = form.find('#title').val();
+      var title = jQuery('#title').val();
       if(typeof(tinyMCE) != "undefined")
       {
           if(window.parent.tinymce.get('post_content') !== undefined && window.parent.tinymce.get('post_content') !== null)
@@ -1524,18 +1524,18 @@ jQuery(document).ready(function($) {
           $("#post_content").val('');
       }
       var metaFieldsArray = aimogenExtractMetaFields();
-      var excerpt = form.find('#post_excerpt').val();
-      var submit_status = form.find('#submit_status').val();
-      var submit_type = form.find('#submit_type').val();
-      var post_sticky = form.find('#post_sticky').val();
-      var post_date = form.find('#post_date').val();
-      var post_author = form.find('#post_author').val();
-      var aimogen_image_id = form.find('#aimogen_image_id').val();
+      var excerpt = jQuery('#post_excerpt').val();
+      var submit_status = jQuery('#submit_status').val();
+      var submit_type = jQuery('#submit_type').val();
+      var post_sticky = jQuery('#post_sticky').val();
+      var post_date = jQuery('#post_date').val();
+      var post_author = jQuery('#post_author').val();
+      var aimogen_image_id = jQuery('#aimogen_image_id').val();
       var post_category = document.getElementById('post_category').selectedOptions;
       post_category = Array.from(post_category).map(({ value }) => value);
       post_category = JSON.stringify(post_category);
-      var post_tags = form.find('#post_tags').val();
-      var nonce = form.find('#create_post_nonce').val();
+      var post_tags = jQuery('#post_tags').val();
+      var nonce = jQuery('#create_post_nonce').val();
       $("#title").val("");
       $("#post_excerpt").val("");
       $("#post_sections").val("");

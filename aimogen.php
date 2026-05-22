@@ -3,7 +3,7 @@
 Plugin Name: Aimogen - AI Content Writer, Editor, Chat and Automation
 Description: Free plugin for AI content creation, content editing, chatbots and many more extra features powered by OpenAI, Perplexity AI, Groq, NVIDIA and other AI providers
 Author: CodeRevolution
-Version: 1.0.4
+Version: 1.0.5
 Author URI: https://wpbay.com/store/coderevolution/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ defined('ABSPATH') or die();
 
 if(!defined('AIMOGEN_LITE_MAJOR_VERSION'))
 {
-    define('AIMOGEN_LITE_MAJOR_VERSION', '1.0.4');
+    define('AIMOGEN_LITE_MAJOR_VERSION', '1.0.5');
 }
 
 add_filter( 'aimogen-is-installed', '__return_true' );
@@ -34,6 +34,23 @@ function aimogen_get_version() {
 }
 function aimogen_add_custom_column_to_posts($columns) 
 {
+    if(defined('AIMOGEN_IS_PRO'))
+    {
+        return $columns;
+    }
+    $screen = get_current_screen();
+
+    if (!$screen || empty($screen->post_type)) {
+        return $columns;
+    }
+
+    $excluded = defined('AIMOGEN_EXCEPTED_POST_TYPES_FROM_EDITING')
+        ? AIMOGEN_EXCEPTED_POST_TYPES_FROM_EDITING
+        : [];
+
+    if (in_array($screen->post_type, $excluded, true)) {
+        return $columns;
+    }
     $columns['aimogen_edited'] = esc_html__('Aimogen Edited', 'aimogen');
     return $columns;
 }
@@ -901,9 +918,12 @@ function aimogen_load_textdomain()
     {
         if (isset($aimogen_Main_Settings['assistant_disable']) && ($aimogen_Main_Settings['assistant_disable'] == 'front' || $aimogen_Main_Settings['assistant_disable'] == 'both'))
         {
-            add_filter("mce_external_plugins", "aimogen_enqueue_plugin_scripts");
-            add_action('wp_head', 'aimogen_classic_mce_inline_script_always');
-            add_filter("mce_buttons", "aimogen_register_buttons_editor");
+            if(!defined('AIMOGEN_IS_PRO'))
+            {
+                add_filter("mce_external_plugins", "aimogen_enqueue_plugin_scripts");
+                add_action('wp_head', 'aimogen_classic_mce_inline_script_always');
+                add_filter("mce_buttons", "aimogen_register_buttons_editor");
+            }
         }
         $appids = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id']));
         $appids = array_filter($appids);
@@ -1414,9 +1434,12 @@ if(is_admin())
         {
             if (!isset($aimogen_Main_Settings['assistant_disable']) || ($aimogen_Main_Settings['assistant_disable'] == 'back' || $aimogen_Main_Settings['assistant_disable'] == 'both'))
             {
-                add_filter("mce_external_plugins", "aimogen_enqueue_plugin_scripts");
-                add_action('admin_head', 'aimogen_classic_mce_inline_script');
-                add_filter("mce_buttons", "aimogen_register_buttons_editor");
+                if(!defined('AIMOGEN_IS_PRO'))
+                {
+                    add_filter("mce_external_plugins", "aimogen_enqueue_plugin_scripts");
+                    add_action('admin_head', 'aimogen_classic_mce_inline_script');
+                    add_filter("mce_buttons", "aimogen_register_buttons_editor");
+                }
             }
         }
     }
@@ -4129,25 +4152,7 @@ function aimogen_get_stable_image_models()
 {
     return AIMOGEN_STABLE_IMAGE_MODELS;
 }
-add_action( 'admin_enqueue_scripts', 'aimogen_admin_menu_style' );
-function aimogen_admin_menu_style( $hook ) {
-    wp_register_style(
-        'aimogen-admin-style',
-        false,
-        array(),
-        '1.0'
-    );
-    wp_enqueue_style( 'aimogen-admin-style' );
-$custom_css = "
-#adminmenu .toplevel_page_aimogen_admin_settings .wp-menu-image img {
-    width: 30px;
-    height: 30px;
-    position: relative;
-    padding-top: 1px !important;
-}
-    ";
-    wp_add_inline_style( 'aimogen-admin-style', $custom_css );
-}
+
 function aimogen_copy_video_locally($image_url, $filename, $location = 'local')
 {
     $extension = 'mp4';

@@ -6704,6 +6704,7 @@ if(!empty($avatar_url_user))
 ';
     }
     $return_me .= '</div>';
-    return $return_me;
+    echo $return_me;
+    return;
 }
 ?>

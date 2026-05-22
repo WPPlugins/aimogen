@@ -1605,13 +1605,13 @@ function aimogen_create_post() {
     if ( isset( $_POST['content'] ) ) {
         $raw_content = wp_unslash( $_POST['content'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
     }
-    $post_content = sanitize_text_field( $raw_content );
+    $post_content = wp_kses_post( $raw_content );
 
     $raw_excerpt = '';
     if ( isset( $_POST['excerpt'] ) ) {
         $raw_excerpt = wp_unslash( $_POST['excerpt'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
     }
-    $post_excerpt = sanitize_text_field( $raw_excerpt );
+    $post_excerpt = wp_kses_post( $raw_excerpt );
 
     $raw_submit_status = '';
     if ( isset( $_POST['submit_status'] ) ) {

@@ -241,7 +241,7 @@ if(!defined('AIMOGEN_DEFAULT_BIG_TIMEOUT') && !defined('AIMOGEN_IS_PRO'))
     define('AIMOGEN_MAX_HUGGINGFACE_TOKEN_COUNT', 2000);
     define('AIMOGEN_MAX_OLLAMA_TOKEN_COUNT', 4000);
     define('AIMOGEN_IS_DEBUG', false);
-    define('AIMOGEN_EXCEPTED_POST_TYPES_FROM_EDITING', array('aimogen_video', 'aimogen_embeddings', 'aimogen_file', 'aimogen_remote_chat', 'aimogen_convert', 'aimogen_finetune', 'aimogen_forms', 'aimogen_personas', 'aimogen_assistants', 'aimogen_batches', 'aimogen_omni_temp', 'aimogen_editor_temp', 'aimogen_omni_file', 'aimogen_themes', 'aimogen_user_data'));
+    define('AIMOGEN_EXCEPTED_POST_TYPES_FROM_EDITING', array('aiomatic_agent', 'aimogen_video', 'aimogen_embeddings', 'aimogen_file', 'aimogen_remote_chat', 'aimogen_convert', 'aimogen_finetune', 'aimogen_forms', 'aimogen_personas', 'aimogen_assistants', 'aimogen_batches', 'aimogen_omni_temp', 'aimogen_editor_temp', 'aimogen_omni_file', 'aimogen_themes', 'aimogen_user_data'));
     define('AIMOGEN_AZURE_API_VERSION', '?api-version=2025-06-01');
     define('AIMOGEN_AZURE_API_VERSION_EMBEDDINGS', '?api-version=2024-06-01');
     define('AIMOGEN_AZURE_DALLE_API_VERSION', '?api-version=2023-06-01-preview');
