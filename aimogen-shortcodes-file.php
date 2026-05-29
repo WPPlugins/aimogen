@@ -725,7 +725,7 @@ function aimogen_chat_shortcode($atts) {
             $user_id = get_current_user_id();
             if($user_id == 0 && ($persistent_guests == 'on' || $persistent_guests == '1'))
             {
-                $user_id = aimogen_get_the_user_ip();
+                $user_id = aimogen_get_guest_id();
             }
             if(($persistent != 'off' && $persistent != 'logs' && $persistent != 'history' && $persistent != 'vector' && $persistent != '0' && $persistent != '') && $user_id != 0)
             {
@@ -3214,7 +3214,7 @@ if(!empty($avatar_url_user))
             $user_id = get_current_user_id();
             if($user_id == 0 && ($persistent_guests == 'on' || $persistent_guests == '1'))
             {
-                $user_id = aimogen_get_the_user_ip();
+                $user_id = aimogen_get_guest_id();
             }
             if(($persistent != 'off' && $persistent != 'logs' && $persistent != 'vector' && $persistent != 'history' && $persistent != '0' && $persistent != '') && $user_id != 0)
             {
@@ -6483,7 +6483,7 @@ if(!empty($avatar_url_user))
             $user_id = get_current_user_id();
             if($user_id == 0 && ($persistent_guests == 'on' || $persistent_guests == '1'))
             {
-                $user_id = aimogen_get_the_user_ip();
+                $user_id = aimogen_get_guest_id();
             }
             if($user_id != 0)
             {

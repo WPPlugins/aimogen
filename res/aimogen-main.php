@@ -131,11 +131,6 @@ function aimogen_admin_settings()
             } else {
                 $azure_api_selector_embeddings = '';
             }
-            if (isset($aimogen_Main_Settings['azure_api_selector_dalle2'])) {
-                $azure_api_selector_dalle2 = $aimogen_Main_Settings['azure_api_selector_dalle2'];
-            } else {
-                $azure_api_selector_dalle2 = '';
-            }
             if (isset($aimogen_Main_Settings['azure_api_selector_dalle3'])) {
                 $azure_api_selector_dalle3 = $aimogen_Main_Settings['azure_api_selector_dalle3'];
             } else {
@@ -633,29 +628,7 @@ function aimogen_azure_api_options($azure_api_selector_var)
                            ?>
                      </div>
                   </div>
-                  <b><?php echo esc_html__("Azure OpenAI API Version (DallE2):", 'aimogen');?></b>   
-               </div>
-            </th>
-            <td>
-               <div>
-               <select id="azure_api_selector_dalle2" name="aimogen_Main_Settings[azure_api_selector_dalle2]"  class="cr_width_full">
-                     <?php aimogen_azure_api_options($azure_api_selector_dalle2);?>
-                  </select>
-               </div>
-            </td>
-            </tr>
-            <tr class="azurehide">
-            <th>
-               <div>
-                  <div class="bws_help_box bws_help_box_right dashicons dashicons-editor-help cr_align_middle">
-                     <div class="bws_hidden_help_text cr_min_260px">
-                        <?php
-                           /* translators: %1$s is the link to the Azure OpenAI API version documentation */
-                           echo sprintf( wp_kses( __( "Select the API version you want to use for Azure OpenAI API. Check details <a href='%s' target='_blank'>here</a>.", 'aimogen'), array(  'a' => array( 'href' => array(), 'target' => array() ) ) ), 'https://learn.microsoft.com/en-us/azure/ai-services/openai/api-version-deprecation' );
-                           ?>
-                     </div>
-                  </div>
-                  <b><?php echo esc_html__("Azure OpenAI API Version (DallE3):", 'aimogen');?></b>   
+                  <b><?php echo esc_html__("Azure OpenAI API Version (Images):", 'aimogen');?></b>   
                </div>
             </th>
             <td>
@@ -737,26 +710,6 @@ foreach (AIMOGEN_AZURE_MODELS as $model) {
    <?php
 }
 ?>
-<tr class="azurehide">
-       <th>
-           <div>
-               <div class="bws_help_box bws_help_box_right dashicons dashicons-editor-help cr_align_middle">
-                   <div class="bws_hidden_help_text cr_min_260px">
-                       <?php
-                       /* translators: %1$s is the model name; %2$s is the link to the Azure Services panel */
-                       echo sprintf( wp_kses( __( "Insert your Azure OpenAI API deployment name for %1\$s model. Create one in the <a href='%2\$s' target='_blank'>Microsoft Azure Services panel</a>.", 'aimogen'), array( 'a' => array( 'href' => array(), 'target' => array() ) ) ), esc_html('dall-e-3'), 'https://portal.azure.com/?microsoft_azure_marketplace_ItemHideKey=microsoft_openai_tip#home' );
-                       ?>
-                   </div>
-               </div>
-               <b><?php echo esc_html__("Azure OpenAI Deployment Name For '", 'aimogen') . 'Dall-E 3' . "':";?></b>   
-           </div>
-       </th>
-       <td>
-           <div>
-               <input type="text" class="cr_width_full" autocomplete="off" id="azure_model_deployments_dall-e-3" name="aimogen_Main_Settings[azure_model_deployments][dall-e-3]" placeholder="<?php echo esc_html__("Azure deployment name for ", 'aimogen') . 'dall-e-3';?>" value="<?php echo esc_attr( isset($azure_model_deployments['dall-e-3']) ? $azure_model_deployments['dall-e-3'] : '' );?>">
-           </div>
-       </td>
-   </tr>
 <tr class="azurehide">
        <th>
            <div>

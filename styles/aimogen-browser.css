@@ -718,6 +718,10 @@ text-align: center;
     height: auto;
     width: auto;
     margin: 0;
+    top:0px;
+    left:0px;
+    bottom:0px;
+    right:0px;
 }
 .bws_help_box.dashicons-editor-help:hover {
     color: #2ea2cc;

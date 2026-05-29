@@ -5541,6 +5541,30 @@ function aimogen_removeUrlParameter($url, $paramKey) {
 
     return $updatedUrl;
 }
+function aimogen_get_guest_id() {
+
+    if ( ! empty( $_COOKIE['aimogen_guest_id'] ) ) {
+        return sanitize_text_field(
+            wp_unslash( $_COOKIE['aimogen_guest_id'] )
+        );
+    }
+
+    $guest_id = wp_generate_uuid4();
+
+    setcookie(
+        'aimogen_guest_id',
+        $guest_id,
+        time() + YEAR_IN_SECONDS,
+        COOKIEPATH,
+        COOKIE_DOMAIN,
+        is_ssl(),
+        true
+    );
+
+    $_COOKIE['aimogen_guest_id'] = $guest_id;
+
+    return $guest_id;
+}
 function aimogen_get_the_user_ip() {
 
     if ( ! empty( $_SERVER['HTTP_CLIENT_IP'] ) ) 
@@ -9859,19 +9883,11 @@ function aimogen_is_chatgpt_5_model($model)
     {
         return true;
     }
-    elseif($model == 'gpt-5.2-chat-latest')
-    {
-        return true;
-    }
     elseif($model == 'gpt-5.2-pro')
     {
         return true;
     }
     elseif($model == 'gpt-5.2-pro-2025-12-11')
-    {
-        return true;
-    }
-    elseif($model == 'gpt-5.3-chat-latest')
     {
         return true;
     }

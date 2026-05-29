@@ -8438,7 +8438,7 @@ function aimogen_generate_text_huggingface($token, $model, $aicontent, $zenv, $t
     }
     return $response;
 }
-function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocopy, $retry_count, &$error, $image_model = 'dalle2', $file_name = '')
+function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocopy, $retry_count, &$error, $image_model = 'gpt-image-2', $file_name = '')
 {
     $token = apply_filters('aimogen_openai_api_key', $token);
     $is_allowed = apply_filters('aimogen_is_ai_image_allowed', true, $prompt);
@@ -8451,7 +8451,7 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
     $image_model = trim($image_model);
     if(!in_array($image_model, AIMOGEN_DALLE_IMAGE_MODELS))
     {
-        $image_model = 'dalle2';
+        $image_model = 'gpt-image-2';
     }
     if(empty($file_name))
     {
@@ -8464,7 +8464,7 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
     $mode = 'image';
     $maxResults = 1;
     $temperature = 1;
-    if(($size == '1792x1024' || $size == '1024x1792') && stristr($image_model, 'dall') === false)
+    if(($size == '1792x1024' || $size == '1024x1792'))
     {
         if($size == '1792x1024')
         {
@@ -8499,29 +8499,9 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
         $error = apply_filters('aimogen_modify_ai_error', $error);
         return false;
     }
-    if($image_model == 'dalle2')
+    if(strlen($prompt) > 32000)
     {
-        if(strlen($prompt) > 1000)
-        {
-            $prompt = aimogen_substr($prompt, 0, 1000);
-        }
-    }
-    else
-    {
-        if(stristr($image_model, 'dall') !== false)
-        {
-            if(strlen($prompt) > 4000)
-            {
-                $prompt = aimogen_substr($prompt, 0, 4000);
-            }
-        }
-        else
-        {
-            if(strlen($prompt) > 32000)
-            {
-                $prompt = aimogen_substr($prompt, 0, 32000);
-            }
-        }
+        $prompt = aimogen_substr($prompt, 0, 32000);
     }
     if(isset($aimogen_Main_Settings['enable_detailed_logging']) && $aimogen_Main_Settings['enable_detailed_logging'] == 'on' && AIMOGEN_IS_DEBUG === true)
     {
@@ -8574,34 +8554,11 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
             usleep($delay);
         }
     }
-    if($image_model == 'dalle2')
+    if($size != '1792x1024' && $size != '1024x1792' && $size != '1024x1024')
     {
-        if($size != '256x256' && $size != '512x512' && $size != '1024x1024')
-        {
-            $size = '512x512';
-        }
-    }
-    else
-    {
-        if($size != '1792x1024' && $size != '1024x1792' && $size != '1024x1024' && stristr($image_model, 'dall') !== false)
-        {
-            $size = '1024x1024';
-        }
+        $size = '1024x1024';
     }
     $is_hd = false;
-    if($image_model == 'dalle3hd')
-    {
-        $is_hd = true;
-    }
-    if($image_model == 'dalle2')
-    {
-        $image_model = 'dall-e-2';
-    }
-    elseif($image_model == 'dalle3' || $image_model == 'dalle3hd')
-    {
-        $image_model = 'dall-e-3';
-        $number = 1;
-    }
     $return_arr = array();
     if(aimogen_is_aimogen_key($token))
     {
@@ -8615,10 +8572,6 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
         $pargs['prompt'] = trim($prompt);
         $pargs['model'] = trim($send_model);
         $pargs['image_size'] = $size;
-        if ($image_model != 'dall-e-2' && stristr($image_model, 'dall') !== false && isset($aimogen_Main_Settings['dalle_style']) && $aimogen_Main_Settings['dalle_style'] != '')
-        {
-            $pargs['style'] = $aimogen_Main_Settings['dalle_style'];
-        }
         $api_headers = array(
             'Authorization' => 'Bearer ' . trim($token)
         );  
@@ -8684,33 +8637,6 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
                 return false;
             }
         }
-        if(stristr($image_model, 'dall') !== false)
-        {
-            $ai_json = apply_filters( 'aimogen_dalle_reply_raw', $ai_json, $prompt );
-            apply_filters( 'aimogen_ai_reply', $ai_json->result, $query );
-            if(isset($ai_json->remainingtokens))
-            {
-                set_transient('aimogenapi_tokens', $ai_json->remainingtokens, 86400);
-            }
-            if (isset($aimogen_Main_Settings['copy_locally']) && $aimogen_Main_Settings['copy_locally'] != 'disabled' && $nocopy === false) 
-            {
-                $attached_id = '';
-                $localpath = aimogen_copy_image_locally($ai_json->result, $attached_id, '', false, $file_name);
-                if($localpath !== false)
-                {
-                    $return_arr[] = $localpath[0];
-                }
-                else
-                {
-                    $return_arr[] = $ai_json->result;
-                }
-            }
-            else
-            {
-                $return_arr[] = $ai_json->result;
-            }
-        }
-        else
         {
             apply_filters( 'aimogen_ai_reply', $ai_json->result, $query );
             if(isset($ai_json->remainingtokens))
@@ -8764,7 +8690,7 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
             $error = 'You need to enter an Azure Endpoint for this to work!';
             return false;
         }
-        if($image_model == 'dall-e-3' || $image_model == 'gpt-image-1' || $image_model == 'gpt-image-1-mini')
+        if($image_model == 'gpt-image-1' || $image_model == 'gpt-image-1-mini')
         {
             $localAzureDeployments = array();
             $depl_arr = aimogen_get_deployments($token);
@@ -8851,7 +8777,6 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
             }
             $apiurl = trailingslashit(trim($aimogen_Main_Settings['azure_endpoint'])) . 'openai/images/generations:submit' . $api_ver;
         }
-        //https://learn.microsoft.com/en-us/azure/ai-services/openai/dall-e-quickstart?tabs=dalle3%2Ccommand-line&pivots=rest-api
         try
         {
             $jsarrx = [
@@ -8862,10 +8787,6 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
             if($is_hd == true)
             {
                 $jsarrx['quality'] = 'hd';
-            }
-            if ($image_model != 'dall-e-2' && stristr($image_model, 'dall') !== false && isset($aimogen_Main_Settings['dalle_style']) && $aimogen_Main_Settings['dalle_style'] != '')
-            {
-                $jsarrx['style'] = $aimogen_Main_Settings['dalle_style'];
             }
             $send_json = aimogen_safe_json_encode($jsarrx);
         }
@@ -8988,51 +8909,7 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
                         }
                     }
                 }
-                if($image_model == 'dall-e-3')
-                {
-                    if(!isset($result->created) || !isset($result->data))
-                    {
-                        delete_option('aimogen_deployments_list');
-                        if (isset($aimogen_Main_Settings['max_retry']) && $aimogen_Main_Settings['max_retry'] != '' && is_numeric($aimogen_Main_Settings['max_retry']) && intval($aimogen_Main_Settings['max_retry']) > $retry_count)
-                        {
-                            aimogen_log_to_file('Retrying (' . (intval($retry_count) + 1) . ') API call after incorrect DALLE3 response: ' . json_encode($result));
-                            sleep(pow(2, $retry_count));
-                            $image_model = apply_filters('aimogen_model_fallback', $image_model, $error, $prompt);
-                            $prompt = apply_filters('aimogen_aicontent_try_fix', $prompt, $error, $image_model);
-                            return aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocopy, intval($retry_count) + 1, $error, $image_model, $file_name);
-                        }
-                        else
-                        {
-                            $error = 'Incorrect response format for Azure Dall-E3 images: ' . json_encode($result);
-                            $error = apply_filters('aimogen_modify_ai_error', $error);
-                            return false;
-                        }
-                    }
-                    else
-                    {
-                        $final_url = $result->data[0]->url;
-                        $result = apply_filters( 'aimogen_dalle_reply_raw', $result, $prompt );
-                        apply_filters( 'aimogen_ai_reply', $final_url, $query );
-                        if (isset($aimogen_Main_Settings['copy_locally']) && $aimogen_Main_Settings['copy_locally'] != 'disabled' && $nocopy === false) 
-                        {
-                            $attached_id = '';
-                            $localpath = aimogen_copy_image_locally($final_url, $attached_id, '', false, $file_name);
-                            if($localpath !== false)
-                            {
-                                $return_arr[] = $localpath[0];
-                            }
-                            else
-                            {
-                                $return_arr[] = $final_url;
-                            }
-                        }
-                        else
-                        {
-                            $return_arr[] = $final_url;
-                        }
-                    }
-                }
-                elseif($image_model == 'gpt-image-1')
+                if($image_model == 'gpt-image-1')
                 {
                     if(!isset($result->created) || !isset($result->data))
                     {
@@ -9286,17 +9163,9 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
                 'size' => $size,
                 'model' => $image_model
             ];
-            if(stristr($image_model, 'dall') !== false)
-            {
-                $send_arr['response_format'] = 'url';
-            }
             if($is_hd === true)
             {
                 $send_arr['quality'] = 'hd';
-            }
-            if ($image_model != 'dall-e-2' && stristr($image_model, 'dall') !== false && isset($aimogen_Main_Settings['dalle_style']) && $aimogen_Main_Settings['dalle_style'] != '')
-            {
-                $send_arr['style'] = $aimogen_Main_Settings['dalle_style'];
             }
             $send_json = aimogen_safe_json_encode( $send_arr );
         }

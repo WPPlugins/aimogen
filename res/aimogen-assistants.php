@@ -681,7 +681,7 @@ foreach($assist_mods as $modelx)
         <br/>
         <input type='checkbox' class="god_mode-checkbox" id="function_ai"/><label for="function_ai"><?php echo esc_html__( 'AI Generate Reasoning', 'aimogen' ); ?></label>&nbsp;
         <input type='checkbox' class="god_mode-checkbox" id="function_end"/><label for="function_end"><?php echo esc_html__( 'End Conversation', 'aimogen' ); ?></label>&nbsp;
-        <input type='checkbox' class="god_mode-checkbox" id="function_dalle"/><label for="function_dalle"><?php echo esc_html__( 'Dall-E AI Images', 'aimogen' ); ?></label>&nbsp;
+        <input type='checkbox' class="god_mode-checkbox" id="function_dalle"/><label for="function_dalle"><?php echo esc_html__( 'OpenAI AI Images', 'aimogen' ); ?></label>&nbsp;
         <input type='checkbox' class="god_mode-checkbox" id="function_stable"/><label for="function_stable"><?php echo esc_html__( 'Stable Diffusion AI Images', 'aimogen' ); ?></label>&nbsp;
         <input type='checkbox' class="god_mode-checkbox" id="function_midjourney"/><label for="function_midjourney"><?php echo esc_html__( 'Midjourney AI Images', 'aimogen' ); ?></label>&nbsp;
         <input type='checkbox' class="god_mode-checkbox" id="function_replicate"/><label for="function_replicate"><?php echo esc_html__( 'Replicate AI Images', 'aimogen' ); ?></label>&nbsp;
@@ -900,7 +900,7 @@ foreach($assist_mods as $modelx)
         <br/>
         <input type='checkbox' class="god_mode-edit-checkbox" id="function_ai-edit"/><label for="function_ai-edit"><?php echo esc_html__( 'AI Generate Reasoning', 'aimogen' ); ?></label>&nbsp;
         <input type='checkbox' class="god_mode-edit-checkbox" id="function_end-edit"/><label for="function_end-edit"><?php echo esc_html__( 'End Conversation', 'aimogen' ); ?></label>&nbsp;
-        <input type='checkbox' class="god_mode-edit-checkbox" id="function_dalle-edit"/><label for="function_dalle-edit"><?php echo esc_html__( 'Dall-E AI Images', 'aimogen' ); ?></label>&nbsp;
+        <input type='checkbox' class="god_mode-edit-checkbox" id="function_dalle-edit"/><label for="function_dalle-edit"><?php echo esc_html__( 'OpenAI AI Images', 'aimogen' ); ?></label>&nbsp;
         <input type='checkbox' class="god_mode-edit-checkbox" id="function_stable-edit"/><label for="function_stable-edit"><?php echo esc_html__( 'Stable Diffusion AI Images', 'aimogen' ); ?></label>&nbsp;
         <input type='checkbox' class="god_mode-edit-checkbox" id="function_midjourney-edit"/><label for="function_midjourney-edit"><?php echo esc_html__( 'Midjourney AI Images', 'aimogen' ); ?></label>&nbsp;
         <input type='checkbox' class="god_mode-edit-checkbox" id="function_replicate-edit"/><label for="function_replicate-edit"><?php echo esc_html__( 'Replicate AI Images', 'aimogen' ); ?></label>&nbsp;

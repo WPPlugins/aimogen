@@ -188,7 +188,7 @@ return;
       <aside class="aimogen-admin-sidebar">
          <div class="aimogen-admin-sidebar-inner">
             <div class="aimogen-sidebar-heading">
-               <?php esc_html_e( 'Single AI Post Creator', 'aimogen' ); ?>
+               <?php esc_html_e( 'AI Content Creator', 'aimogen' ); ?>
             </div>
             <div class="aimogen-sidebar-nav">
                

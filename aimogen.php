@@ -3,7 +3,7 @@
 Plugin Name: Aimogen - AI Content Writer, Editor, Chat and Automation
 Description: Free plugin for AI content creation, content editing, chatbots and many more extra features powered by OpenAI, Perplexity AI, Groq, NVIDIA and other AI providers
 Author: CodeRevolution
-Version: 1.0.5
+Version: 1.0.6
 Author URI: https://wpbay.com/store/coderevolution/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -422,8 +422,6 @@ function aimogen_get_max_tokens($model)
         'gpt-5.4-mini' => 127000, //32768 for output, 1047576 for input
         'gpt-5.4-nano' => 127000, //32768 for output, 1047576 for input
         'gpt-5.4-pro' => 127000, //32768 for output, 1047576 for input
-        'gpt-5.3-chat-latest' => 127000, //32768 for output, 1047576 for input
-        'gpt-5.2-chat-latest' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2-pro' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2-pro-2025-12-11' => 127000, //32768 for output, 1047576 for input
         'gpt-5.1' => 127000, //32768 for output, 1047576 for input
@@ -548,8 +546,6 @@ function aimogen_get_max_input_tokens($model)
         'gpt-5.4-mini' => 390000, //32768 for output, 1047576 for input
         'gpt-5.4-nano' => 390000, //32768 for output, 1047576 for input
         'gpt-5.4-pro' => 390000, //32768 for output, 1047576 for input
-        'gpt-5.3-chat-latest' => 390000, //32768 for output, 1047576 for input
-        'gpt-5.2-chat-latest' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2-pro' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2-pro-2025-12-11' => 390000, //32768 for output, 1047576 for input
         'gpt-5.1' => 390000, //32768 for output, 1047576 for input
@@ -932,13 +928,20 @@ function aimogen_load_textdomain()
         $aimogen_Chatbot_Settings = get_option('aimogen_Chatbot_Settings', false);
         if (isset($aimogen_Chatbot_Settings['enable_front_end']) && $aimogen_Chatbot_Settings['enable_front_end'] != '') 
         {
-            if(($aimogen_Chatbot_Settings['enable_front_end'] === 'front' || $aimogen_Chatbot_Settings['enable_front_end'] === 'both'))
+            if(!function_exists('is_plugin_active'))
             {
-                add_action( 'wp_footer', 'aimogen_inject_chat' );
+                require_once ABSPATH . 'wp-admin/includes/plugin.php';
             }
-            if(($aimogen_Chatbot_Settings['enable_front_end'] === 'back' || $aimogen_Chatbot_Settings['enable_front_end'] === 'both'))
+            if (!is_plugin_active('aimogen-pro/aimogen-pro.php')) 
             {
-                add_action( 'admin_footer', 'aimogen_inject_chat_admin' );
+                if(($aimogen_Chatbot_Settings['enable_front_end'] === 'front' || $aimogen_Chatbot_Settings['enable_front_end'] === 'both'))
+                {
+                    add_action( 'wp_footer', 'aimogen_inject_chat' );
+                }
+                if(($aimogen_Chatbot_Settings['enable_front_end'] === 'back' || $aimogen_Chatbot_Settings['enable_front_end'] === 'both'))
+                {
+                    add_action( 'admin_footer', 'aimogen_inject_chat_admin' );
+                }
             }
         }
     }
@@ -1320,7 +1323,7 @@ function aimogen_inject_chat()
         {
             $global_chat_params['enable_god_mode'] = 'enabled';
         }
-        echo wp_kses_post(aimogen_chat_shortcode($global_chat_params));
+        echo aimogen_chat_shortcode($global_chat_params);
     }
 }
 function aimogen_inject_chat_admin()
@@ -1344,7 +1347,7 @@ function aimogen_inject_chat_admin()
         {
             $global_chat_params['enable_god_mode'] = 'enabled';
         }
-        echo wp_kses_post(aimogen_chat_shortcode($global_chat_params));
+        echo aimogen_chat_shortcode( $global_chat_params ) ?? '';
     }
 }
 
@@ -1486,7 +1489,7 @@ function aimogen_register_my_custom_menu_page()
         {
             if($skip_single == false)
             {
-                $single = add_submenu_page($base_slug, esc_html__('Single AI Post Creator', 'aimogen'), esc_html__('Single AI Post Creator', 'aimogen'), 'manage_options', 'aimogen_single_panel', 'aimogen_single_panel');
+                $single = add_submenu_page($base_slug, esc_html__('AI Content Creator', 'aimogen'), esc_html__('AI Content Creator', 'aimogen'), 'manage_options', 'aimogen_single_panel', 'aimogen_single_panel');
                 add_action( 'load-' . $single, 'aimogen_load_admin_js_no_rules' );
                 add_action( 'load-' . $single, 'aimogen_load_all_main_js' );
                 add_action( 'load-' . $single, 'aimogen_load_single' );
@@ -6262,7 +6265,6 @@ function aimogen_activation_callback($defaults = FALSE)
             'no_img_translate' => '',
             'omni_webhook' => '',
             'omni_caching' => '',
-            'dalle_style' => 'vivid',
             'midjourney_image_model' => 'fast',
             'ideogram_image_model' => 'V_2_TURBO',
             'ideogram_magic_prompt' => 'AUTO',
@@ -6367,8 +6369,6 @@ sentence_ending => .;!;!!',
             'multi_separator' => '',
             'azure_endpoint' => '',
             'azure_api_selector_embeddings' => '',
-            'azure_api_selector_dalle2' => '',
-            'azure_api_selector_dalle3' => '',
             'azure_api_selector_assistants' => '',
             'azure_api_selector_batch' => '',
             'azure_api_selector' => '',

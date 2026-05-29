@@ -254,7 +254,7 @@ function aimogen_load_chat_conversation_data()
     $user_id = get_current_user_id();
     if($user_id == 0 && ($persistent_guests == 'on' || $persistent_guests == '1'))
     {
-        $user_id = aimogen_get_the_user_ip();
+        $user_id = aimogen_get_guest_id();
     }
     if($user_id == 0)
     {
@@ -343,7 +343,7 @@ function aimogen_remove_chat_logs()
     $user_id = get_current_user_id();
     if($user_id == 0 && ($persistent_guests == 'on' || $persistent_guests == '1'))
     {
-        $user_id = aimogen_get_the_user_ip();
+        $user_id = aimogen_get_guest_id();
     }
     if($user_id == 0)
     {
@@ -481,16 +481,23 @@ function aimogen_persona_upload()
                     }
                 }
             }
+            $name    = isset( $jsonf['name'] ) ? sanitize_text_field( $jsonf['name'] ) : '';
+            $role    = isset( $jsonf['role'] ) ? sanitize_text_field( $jsonf['role'] ) : '';
+            $prompt  = isset( $jsonf['prompt'] ) ? wp_kses_post( $jsonf['prompt'] ) : '';
+            $message = isset( $jsonf['message'] ) ? wp_kses_post( $jsonf['message'] ) : '';
+            $model   = isset( $jsonf['model'] ) ? sanitize_text_field( $jsonf['model'] ) : '';
+
+            if ( $name === '' ) {
+                continue;
+            }
             $personas_data = array(
                 'post_type' => 'aimogen_personas',
-                'post_title' => $jsonf['name'],
-                'post_excerpt' => $jsonf['role'],
-                'post_content' => $jsonf['prompt'],
+                'post_title' => $name,
+                'post_excerpt' => $role,
+                'post_content' => $prompt,
                 'post_status' => 'publish'
             );
             $personas_data['ID'] = $address_post_id;
-            remove_filter('content_save_pre', 'wp_filter_post_kses');
-            remove_filter('content_filtered_save_pre', 'wp_filter_post_kses');remove_filter('title_save_pre', 'wp_filter_kses');
             if($overwrite != '1')
             {
                 $personas_id = wp_insert_post($personas_data);
@@ -506,8 +513,6 @@ function aimogen_persona_upload()
                     $personas_id = wp_insert_post($personas_data);
                 }
             }
-            add_filter('content_save_pre', 'wp_filter_post_kses');
-            add_filter('content_filtered_save_pre', 'wp_filter_post_kses');add_filter('title_save_pre', 'wp_filter_kses');
             if(is_wp_error($personas_id))
             {
                 aimogen_log_to_file('Failed to import persona: ' . $personas_id->get_error_message());
@@ -542,11 +547,11 @@ function aimogen_persona_upload()
                 }
                 if(isset($jsonf['message']) && !empty($jsonf['message']))
                 {
-                    update_post_meta($personas_id, '_persona_first_message', $jsonf['message']);
+                    update_post_meta($personas_id, '_persona_first_message', $message);
                 }
                 if(isset($jsonf['model']) && !empty($jsonf['model']))
                 {
-                    update_post_meta($personas_id, '_persona_model', $jsonf['model']);
+                    update_post_meta($personas_id, '_persona_model', $model);
                 }
             }
         }
@@ -6342,7 +6347,7 @@ function aimogen_imager() {
     {
         $image_size = $aimogen_Main_Settings['assistant_image_size'];
     }
-    $image_model = 'dalle2';
+    $image_model = 'gpt-image-2';
 	if (isset($aimogen_Main_Settings['assistant_image_model']) && trim($aimogen_Main_Settings['assistant_image_model']) != '') 
     {
         $image_model = $aimogen_Main_Settings['assistant_image_model'];
@@ -6642,7 +6647,7 @@ function aimogen_image_chat_submit()
     {
         $image_size = $aimogen_Chatbot_Settings['image_chat_size'];
     }
-    $image_chat_model = 'dalle2';
+    $image_chat_model = 'gpt-image-2';
 	if (isset($aimogen_Chatbot_Settings['image_chat_model']) && trim($aimogen_Chatbot_Settings['image_chat_model']) != '') 
     {
         $image_chat_model = $aimogen_Chatbot_Settings['image_chat_model'];
