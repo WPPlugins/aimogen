@@ -3,7 +3,7 @@
 Plugin Name: Aimogen - AI Content Writer, Editor, Chat and Automation
 Description: Free plugin for AI content creation, content editing, chatbots and many more extra features powered by OpenAI, Perplexity AI, Groq, NVIDIA and other AI providers
 Author: CodeRevolution
-Version: 1.0.6
+Version: 1.0.7
 Author URI: https://wpbay.com/store/coderevolution/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ defined('ABSPATH') or die();
 
 if(!defined('AIMOGEN_LITE_MAJOR_VERSION'))
 {
-    define('AIMOGEN_LITE_MAJOR_VERSION', '1.0.5');
+    define('AIMOGEN_LITE_MAJOR_VERSION', '1.0.7');
 }
 
 add_filter( 'aimogen-is-installed', '__return_true' );
@@ -57,7 +57,7 @@ function aimogen_add_custom_column_to_posts($columns)
 
 add_action('admin_enqueue_scripts', 'aimogen_enqueue_live_feed_scripts');
 function aimogen_enqueue_live_feed_scripts($hook) {
-    if (strpos($hook, 'aiomatic') === false && strpos($hook, 'aimogen') === false) {
+    if (empty($hook) || (strpos($hook, 'aiomatic') === false && strpos($hook, 'aimogen') === false)) {
         return;
     }
 
@@ -389,7 +389,6 @@ function aimogen_get_max_tokens($model)
         'gpt-4-turbo-2024-04-09' => 4000, //4096 for output, 128000 for input
         'gpt-4o' => 16000, //4096 for output, 128000 for input
         'gpt-4o-2024-05-13' => 4000, //4096 for output, 128000 for input
-        'chatgpt-4o-latest' => 16000, //16384 for output, 128000 for input 
         'o1-pro' => 100000, //100000 for output, 200000 for input , 
         'o3-mini' => 100000, //100000 for output, 200000 for input , 
         'o3-mini-2025-01-31' => 100000, //100000 for output, 200000 for input , 
@@ -418,23 +417,34 @@ function aimogen_get_max_tokens($model)
         'gpt-5' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2-2025-12-11' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.5-pro' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.5' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.6-luna' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.6-terra' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.6-sol' => 127000, //32768 for output, 1047576 for input
         'gpt-5.4' => 127000, //32768 for output, 1047576 for input
         'gpt-5.4-mini' => 127000, //32768 for output, 1047576 for input
         'gpt-5.4-nano' => 127000, //32768 for output, 1047576 for input
         'gpt-5.4-pro' => 127000, //32768 for output, 1047576 for input
+        'gpt-5-codex' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.3-codex' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.2-codex' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.1-codex' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.1-codex-max' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.1-codex-mini' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2-pro' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2-pro-2025-12-11' => 127000, //32768 for output, 1047576 for input
         'gpt-5.1' => 127000, //32768 for output, 1047576 for input
         'gpt-5.1-2025-11-13' => 127000, //32768 for output, 1047576 for input
-        'gpt-5.1-chat-latest' => 127000, //32768 for output, 1047576 for input
+        'gpt-5.1-chat-latest' => 16000, //32768 for output, 1047576 for input
         'gpt-5-2025-08-07' => 127000, //32768 for output, 1047576 for input
         'gpt-5-mini' => 127000, //32768 for output, 1047576 for input
         'gpt-5-mini-2025-08-07' => 127000, //32768 for output, 1047576 for input
         'gpt-5-nano' => 127000, //32768 for output, 1047576 for input
         'gpt-5-nano-2025-08-07' => 127000, //32768 for output, 1047576 for input
-        'gpt-5-pro-2025-10-06' => 127000, //32768 for output, 1047576 for input
-        'gpt-5-pro' => 127000, //32768 for output, 1047576 for input
-        'gpt-5-chat-latest' => 127000, //32768 for output, 1047576 for input
+        'gpt-5-pro-2025-10-06' => 250000, //32768 for output, 1047576 for input
+        'gpt-5-pro' => 250000, //32768 for output, 1047576 for input
+        'gpt-5-chat-latest' => 16000, //32768 for output, 1047576 for input
         'gpt-3.5-turbo-0125' => 4000, //4096,
         'gpt-3.5-turbo' => 4000, //4096,
         'gpt-4' => 8000, //8192,
@@ -459,8 +469,13 @@ function aimogen_get_max_tokens($model)
         'text-embedding-3-large' => 8000, //8191,
         'claude-3-5-haiku-20241022' => 4000, //4096,
         'claude-3-haiku-20240307' => 4000, //4096,
+        'claude-fable-5' => 120000, //120000,
+        'claude-mythos-5' => 120000, //120000,
+        'claude-opus-4-7' => 4000, //4096,
         'claude-opus-4-6' => 4000, //4096,
+        'claude-opus-4-8' => 4000, //4096,
         'claude-sonnet-4-6' => 4000, //4096,
+        'claude-sonnet-5' => 4000, //4096,
         'claude-opus-4-5-20251101' => 4000, //4096,
         'claude-3-7-sonnet-20250219' => 4000, //4096,
         'claude-haiku-4-5-20251001' => 8000, //8192,
@@ -474,21 +489,12 @@ function aimogen_get_max_tokens($model)
         'gemini-2.0-flash-lite' => 8000, //8191,
         'chat-bison-001' => 1000, //1024,
         'text-bison-001' => 1000, //1024,
-        'grok-2-vision-1212' => 8000, //8191,
-        'grok-3' => 8000, //8191,
-        'grok-3-latest' => 8000, //8191,
-        'grok-3-mini' => 8000, //8191,
-        'grok-3-fast' => 8000, //8191,
-        'grok-3-mini-fast' => 8000, //8191,
-        'grok-4-0709' => 8000, //8191,
-        'grok-4-fast-non-reasoning' => 8000, //8191,
-        'grok-4-fast-reasoning' => 8000, //8191,
-        'grok-4-1-fast-non-reasoning' => 8000, //8191,
-        'grok-4-1-fast-reasoning' => 8000, //8191,
-        'grok-code-fast-1' => 8000, //8191, 
-        'grok-2-1212' => 8000, //8191,
-        'grok-2' => 8000, //8191,
-        'grok-2-latest' => 8000, //8191,
+        'grok-4.20-multi-agent-0309' => 8000,
+        'grok-4.20-0309-non-reasoning' => 8000,
+        'grok-4.20-0309-reasoning' => 8000,
+        'grok-4.3' => 8000,
+        'grok-4.5' => 8000,
+        'grok-build-0.1' => 8000,
         'text-embedding-005' => 2048, //2048,
         'gemini-embedding-001' => 2048, //2048,
         'gemini-embedding-2-preview' => 2048, //2048,
@@ -513,7 +519,6 @@ function aimogen_get_max_input_tokens($model)
         'gpt-4-turbo-2024-04-09' => 128000, //4096 for output, 128000 for input
         'gpt-4o' => 128000, //4096 for output, 128000 for input
         'gpt-4o-2024-05-13' => 128000, //4096 for output, 128000 for input
-        'chatgpt-4o-latest' => 128000, //4096 for output, 128000 for input 
         'o1-pro' => 200000, //100000 for output, 200000 for input 
         'o3-mini' => 200000, //100000 for output, 200000 for input  
         'o3-mini-2025-01-31' => 200000, //100000 for output, 200000 for input  
@@ -542,15 +547,26 @@ function aimogen_get_max_input_tokens($model)
         'gpt-5' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2-2025-12-11' => 390000, //32768 for output, 1047576 for input
-        'gpt-5.4' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.5-pro' => 1000000, //32768 for output, 1047576 for input
+        'gpt-5.5' => 1000000, //32768 for output, 1047576 for input
+        'gpt-5.6-luna' => 1000000, //32768 for output, 1047576 for input
+        'gpt-5.6-terra' => 1000000, //32768 for output, 1047576 for input
+        'gpt-5.6-sol' => 1000000, //32768 for output, 1047576 for input
+        'gpt-5.4' => 1000000, //32768 for output, 1047576 for input
         'gpt-5.4-mini' => 390000, //32768 for output, 1047576 for input
         'gpt-5.4-nano' => 390000, //32768 for output, 1047576 for input
-        'gpt-5.4-pro' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.4-pro' => 1000000, //32768 for output, 1047576 for input
+        'gpt-5-codex' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.3-codex' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.2-codex' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.1-codex' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.1-codex-max' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.1-codex-mini' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2-pro' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2-pro-2025-12-11' => 390000, //32768 for output, 1047576 for input
         'gpt-5.1' => 390000, //32768 for output, 1047576 for input
         'gpt-5.1-2025-11-13' => 390000, //32768 for output, 1047576 for input
-        'gpt-5.1-chat-latest' => 390000, //32768 for output, 1047576 for input
+        'gpt-5.1-chat-latest' => 120000, //32768 for output, 1047576 for input
         'gpt-5-2025-08-07' => 390000, //32768 for output, 1047576 for input
         'gpt-5-mini' => 390000, //32768 for output, 1047576 for input
         'gpt-5-mini-2025-08-07' => 390000, //32768 for output, 1047576 for input
@@ -558,7 +574,7 @@ function aimogen_get_max_input_tokens($model)
         'gpt-5-nano-2025-08-07' => 390000, //32768 for output, 1047576 for input
         'gpt-5-pro-2025-10-06' => 390000, //32768 for output, 1047576 for input
         'gpt-5-pro' => 390000, //32768 for output, 1047576 for input
-        'gpt-5-chat-latest' => 390000, //32768 for output, 1047576 for input
+        'gpt-5-chat-latest' => 120000, //32768 for output, 1047576 for input
         'gpt-3.5-turbo-0125' => 16385, //16385,
         'gpt-3.5-turbo' => 16385, //16385,
         'gpt-4' => 8192, //8192,
@@ -583,8 +599,13 @@ function aimogen_get_max_input_tokens($model)
         'text-embedding-3-large' => 8000, //8191,
         'claude-3-5-haiku-20241022' => 199800, //200000,
         'claude-3-haiku-20240307' => 199800, //200000,
+        'claude-fable-5' => 999000, //1000000,
+        'claude-mythos-5' => 999000, //1000000,
+        'claude-opus-4-7' => 199800, //200000,
         'claude-opus-4-6' => 199800, //200000,
+        'claude-opus-4-8' => 199800, //200000,
         'claude-sonnet-4-6' => 199800, //200000,
+        'claude-sonnet-5' => 199800, //200000,
         'claude-opus-4-5-20251101' => 199800, //200000,
         'claude-3-7-sonnet-20250219' => 199800, //200000,
         'claude-haiku-4-5-20251001' => 199800, //200000,
@@ -599,35 +620,24 @@ function aimogen_get_max_input_tokens($model)
         'gemini-2.0-flash-thinking-exp-01-21' => 999000, //1000000,
         'gemini-2.5-pro-exp-03-25' => 999000, //1000000,
         'gemini-2.5-pro' => 999000, //1000000,
-        'gemini-3-pro-preview' => 999000, //1000000,
         'gemini-2.5-flash' => 999000, //1000000,
         'gemini-2.5-flash-lite' => 999000, //1000000,
-        'gemini-2.5-flash-preview-05-20' => 999000, //1000000,
-        'gemini-2.5-pro-preview-06-05' => 999000, //1000000,
         'gemini-2.5-flash-lite-preview-06-17' => 999000, //1000000,
         'gemini-2.5-flash-preview-04-17' => 999000, //1000000,
         'gemma-3-27b-it' => 999000, //1000000,
         'gemini-2.0-pro-exp-02-05' => 999000, //1000000,
         'gemini-3.1-flash-lite-preview' => 999000, //1000000,
+        'gemini-3.5-flash' => 999000, //1000000,
         'gemini-3-flash-preview' => 999000, //1000000,
         'gemini-3.1-pro-preview' => 999000, //1000000,
         'chat-bison-001' => 8192, //8192,
         'text-bison-001' => 8192, //8192,
-        'grok-2-vision-1212' => 32000, //32768,
-        'grok-3' => 128000, //128000,
-        'grok-3-latest' => 128000, //128000,
-        'grok-3-mini' => 128000, //128000,
-        'grok-3-fast' => 128000, //128000,
-        'grok-3-mini-fast' => 128000, //128000,
-        'grok-4-0709' => 250000, //128000,
-        'grok-4-fast-non-reasoning' => 250000, //128000,
-        'grok-4-fast-reasoning' => 250000, //128000,
-        'grok-4-1-fast-non-reasoning' => 250000, //128000,
-        'grok-4-1-fast-reasoning' => 250000, //128000,
-        'grok-code-fast-1' => 250000, //128000, 
-        'grok-2-1212' => 128000, //128000,
-        'grok-2' => 128000, //128000,
-        'grok-2-latest' => 128000, //128000,
+        'grok-4.20-multi-agent-0309' => 250000,
+        'grok-4.20-0309-non-reasoning' => 250000,
+        'grok-4.20-0309-reasoning' => 250000,
+        'grok-4.3' => 250000,
+        'grok-4.5' => 250000,
+        'grok-build-0.1' => 250000,
         'text-embedding-005' => 2048, //2048,
         'gemini-embedding-001' => 2048, //2048,
         'gemini-embedding-2-preview' => 2048, //2048,
@@ -792,19 +802,12 @@ function aimogen_get_nvidia_model_tokens()
 function aimogen_get_xai_model_tokens()
 {
     return array(
-        'grok-2-vision-1212' => 32000,
-        'grok-3' => 128000,
-        'grok-3-latest' => 128000,
-        'grok-3-mini' => 128000, 
-        'grok-3-fast' => 128000, 
-        'grok-3-mini-fast' => 128000, 
-        'grok-4-0709' => 250000, 
-        'grok-4-fast-non-reasoning' => 250000, //128000,
-        'grok-4-fast-reasoning' => 250000, //128000,
-        'grok-code-fast-1' => 250000, //128000, 
-        'grok-2-1212' => 128000,
-        'grok-2' => 128000,
-        'grok-2-latest' => 128000
+        'grok-4.20-multi-agent-0309' => 128000,
+        'grok-4.20-0309-non-reasoning' => 128000,
+        'grok-4.20-0309-reasoning' => 128000,
+        'grok-4.3' => 128000,
+        'grok-4.5' => 250000,
+        'grok-build-0.1' => 128000,
     );
 }
 function aimogen_get_max_input_tokens_perplexity($model)
@@ -6327,7 +6330,7 @@ sentence_ending => .;!;!!',
             'run_after' => '',
             'max_len' => '',
             'ai_image_size' => '512x512',
-            'ai_image_model' => 'gpt-image-1',
+            'ai_image_model' => 'gpt-image-2',
             'back_color' => '#ffffff',
             'form_placeholder' => 'AI Result',
             'form_append' => '',
@@ -7007,7 +7010,7 @@ Previous comments are:
             'custom_css' => '',
             'background' => '#f7f7f9',
             'image_chat_size' => '512x512',
-            'image_chat_model' => 'gpt-image-1',
+            'image_chat_model' => 'gpt-image-2',
             'show_gdpr' => '',
             'gdpr_notice' => 'By using this chatbot, you consent to the collection and use of your data as outlined in our <a href=\'%%privacy_policy_url%%\' target=\'_blank\'>Privacy Policy</a>. Your data will only be used to assist with your inquiry.',
             'gdpr_checkbox' => 'I agree to the terms.',
@@ -7113,7 +7116,7 @@ Previous comments are:
             'god_mode_enable_booking' => '',
             'god_mode_enable_amazon' => '',
             'ai_image_size' => '512x512',
-            'ai_image_model' => 'gpt-image-1',
+            'ai_image_model' => 'gpt-image-2',
             'god_whitelisted_functions' => '',
             'god_preview' => '',
             'god_mode_enable_twitter_post' => '',

@@ -9773,6 +9773,14 @@ function aimogen_is_gpt5_model($model)
     }
     return false;
 }
+function aimogen_some_params_not_supported($model)
+{
+    if($model == 'gpt-4o-mini-search-preview' || $model == 'gpt-4o-search-preview' || $model == 'gpt-5.2-pro-2025-12-11' || $model == 'gpt-5.2-pro' || $model == 'gpt-5.4-pro' || $model == 'gpt-5.5-pro' || $model == 'gpt-5.5' || $model == 'gpt-5.6-luna' || $model == 'gpt-5.6-terra' || $model == 'gpt-5.6-sol')
+    {
+        return true;
+    }
+    return false;
+}
 function aimogen_is_chatgpt_o_mini_model($model)
 {
     if(stristr($model, 'gpt-4o-mini') !== false)
@@ -9883,11 +9891,23 @@ function aimogen_is_chatgpt_5_model($model)
     {
         return true;
     }
-    elseif($model == 'gpt-5.2-pro')
+    elseif($model == 'gpt-5.5')
     {
         return true;
     }
-    elseif($model == 'gpt-5.2-pro-2025-12-11')
+    elseif($model == 'gpt-5.6-sol')
+    {
+        return true;
+    }
+    elseif($model == 'gpt-5.6-luna')
+    {
+        return true;
+    }
+    elseif($model == 'gpt-5.6-terra')
+    {
+        return true;
+    }
+    elseif($model == 'gpt-5.5-pro')
     {
         return true;
     }
@@ -9904,6 +9924,14 @@ function aimogen_is_chatgpt_5_model($model)
         return true;
     }
     elseif($model == 'gpt-5.4-pro')
+    {
+        return true;
+    }
+    elseif($model == 'gpt-5.2-pro')
+    {
+        return true;
+    }
+    elseif($model == 'gpt-5.2-pro-2025-12-11')
     {
         return true;
     }

@@ -5,7 +5,7 @@ Tags: ai, chatbot, openai, claude, content generator
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -205,3 +205,6 @@ WordPress 7.0 compatibility update
 
 = 1.0.6 =
 Security fixes
+
+= 1.0.7 =
+Updated available model list

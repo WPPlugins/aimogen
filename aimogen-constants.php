@@ -5,16 +5,16 @@ if(!defined('AIMOGEN_DEFAULT_BIG_TIMEOUT') && !defined('AIMOGEN_IS_PRO'))
     define('AIMOGEN_MIGRATION_NOTICE_DATE', '3025-12-08');
     define('AIMOGEN_MIGRATION_CUTOFF_DATE', '3026-02-09');
     define('AIMOGEN_DEFAULT_BIG_TIMEOUT', 160);
-    define('AIMOGEN_DEFAULT_MODEL', 'gpt-4.1-mini');
-    define('AIMOGEN_DEFAULT_IMAGE_MODEL', 'gpt-image-1-mini');
+    define('AIMOGEN_DEFAULT_MODEL', 'gpt-5-mini');
+    define('AIMOGEN_DEFAULT_IMAGE_MODEL', 'gpt-image-2');
     define('AIMOGEN_MODELS', array('gpt-3.5-turbo-instruct'));
     define('AIMOGEN_NO_REASONING_MODELS', array('gpt-5-chat-latest'));
-    define('AIMOGEN_MODELS_CHAT', array('gpt-4.1-mini', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.1-chat-latest', 'gpt-5', 'gpt-5-chat-latest', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'gpt-4.1-mini-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1', 'gpt-4.1-2025-04-14', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4o-mini-search-preview', 'gpt-4o-search-preview', 'gpt-3.5-turbo', 'gpt-3.5-turbo-16k', 'gpt-3.5-turbo-1106', 'gpt-3.5-turbo-0125', 'gpt-4', 'gpt-4-0613', 'gpt-4-1106-preview', 'gpt-4-0125-preview', 'gpt-4-turbo-preview', 'gpt-4-turbo-2024-04-09', 'gpt-4-turbo', 'gpt-4o', 'gpt-4o-2024-05-13', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'chatgpt-4o-latest', 'o1-pro', 'o3', 'o3-2025-04-16', 'o3-deep-research', 'o4-mini-deep-research', 'o4-mini', 'o4-mini-2025-04-16', 'o3-mini', 'o3-mini-2025-01-31', 'o1', 'o1-2024-12-17', 'o3-pro', 'o3-pro-2025-06-10'));
-    define('AIMOGEN_MODELS_VISION', array('gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.1-chat-latest', 'gpt-5', 'gpt-5-chat-latest', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'gpt-4-turbo-2024-04-09', 'gpt-4-turbo', 'gpt-4o', 'gpt-4o-2024-05-13', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-2025-04-14', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'gpt-4o-mini-search-preview', 'gpt-4o-search-preview', 'chatgpt-4o-latest', 'o1', 'o1-2024-12-17'));
+    define('AIMOGEN_MODELS_CHAT', array('gpt-4.1-mini', 'gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-5.5', 'gpt-5.5-pro', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.1-chat-latest', 'gpt-5', 'gpt-5-chat-latest', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'gpt-4.1-mini-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1', 'gpt-4.1-2025-04-14', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4o-mini-search-preview', 'gpt-4o-search-preview', 'gpt-3.5-turbo', 'gpt-3.5-turbo-16k', 'gpt-3.5-turbo-1106', 'gpt-3.5-turbo-0125', 'gpt-4', 'gpt-4-0613', 'gpt-4-1106-preview', 'gpt-4-0125-preview', 'gpt-4-turbo-preview', 'gpt-4-turbo-2024-04-09', 'gpt-4-turbo', 'gpt-4o', 'gpt-4o-2024-05-13', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'o1-pro', 'o3', 'o3-2025-04-16', 'o3-deep-research', 'o4-mini-deep-research', 'o4-mini', 'o4-mini-2025-04-16', 'o3-mini', 'o3-mini-2025-01-31', 'o1', 'o1-2024-12-17', 'o3-pro', 'o3-pro-2025-06-10', 'gpt-5-codex', 'gpt-5.3-codex', 'gpt-5.2-codex', 'gpt-5.1-codex', 'gpt-5.1-codex-max', 'gpt-5.1-codex-mini'));
+    define('AIMOGEN_MODELS_VISION', array('gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-5.5', 'gpt-5.5-pro', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.1-chat-latest', 'gpt-5', 'gpt-5-chat-latest', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'gpt-4-turbo-2024-04-09', 'gpt-4-turbo', 'gpt-4o', 'gpt-4o-2024-05-13', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-2025-04-14', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'gpt-4o-mini-search-preview', 'gpt-4o-search-preview', 'o1', 'o1-2024-12-17'));
     define('AIMOGEN_MODELS_OLLAMA_VISION', array('llama3.2-vision', 'llava', 'llava-llama3', 'bakllava', 'moondream', 'llava-phi3', 'hhao/openbmb-minicpm-llama3-v-2_5', 'aiden_lu/minicpm-v2.6', 'minicpm-v', 'xuxx/minicpm2.6', 'benzie/llava-phi-3', 'mskimomadto/chat-gph-vision', 'xiayu/openbmb-minicpm-llama3-v-2_5', '0ssamaak0/xtuner-llava', 'srizon/pixie', 'jyan1/paligemma-mix-224', 'knoopx/llava-phi-2', 'nsheth/llama-3-lumimaid-8b-v0.1-iq-imatrix', 'rohithbojja/llava-med-v1.6', 'anas/video-llava', 'bigbug/minicpm-v2.5', 'qnguyen3/nanollava', 'knoopx/mobile-vlm',
 'nsheth/llava-llama-3-8b-v1_1-int4', 'ManishThota/llava_next_video', 'mannix/llava-phi3', 'dimweb/bunny-llama3-8b-v', 'chatgph/gph-main', 'childof7sins/llava-llama3-f16', 'doreilly/minicpm26', 'zctech/x-ai-vis', 'rohithbojja/llava-med-v1.5', 'leilasultan/florencemed', 'HammerAI/openbmb-minicpm-llama3-v-2_5', 'knoopx/obsidian', 'ih0dl/ardo', 'ManishThota/llava-video-merge', 'ih0dl/octocore.multimodal.v0.1', 'sroecker/moondream', 'doreilly/minicpm26_q5_k_m', 'agurla/moondream', 'sparksammy/samantha-mixed', 'bfhui/smart-pig', 'darkneighbor667/prac04', 'astra/astralm2-7b', 'injoon5/shoe-explainer', 'doreilly/minicpm26_q4_k_m', 'archiea/dobie-em', 'giannisan/penny', 'chevalblanc/gpt-4o-mini', 'highsunz/llava', 'aratan/vision', 'bfhui/better-siri', 'mike/vision', 'pdevine/vision-test', 'rameshrajamani/vision', 'arkohut/minicpm-v', 'abhiraj/uml_reader', 'starsnatched/radiology', 'jmorgan/llava', 'zxf945/minicpm-v', 'sparksammy/micro-sep', 'AnonY0324/bunny-llama-3-8b', 'sparksammy/agsamantha', 'sparksammy/samantha-eggplant', 'darkneighbor667/prac03', 'bigbug/test', 'hhui/fan1.0'));
     define('AIMOGEN_ASSISTANT_MODELS', array('gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-nano', 'gpt-4o', 'gpt-4o-mini'));
-    define('AIMOGEN_RETRIEVAL_MODELS', array('gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.1-chat-latest', 'gpt-5', 'gpt-5-chat-latest', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'gpt-4-1106-preview', 'gpt-4-0125-preview', 'gpt-4-turbo-preview', 'gpt-4-turbo-2024-04-09', 'gpt-4-turbo', 'gpt-4o', 'gpt-4o-2024-05-13', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-2025-04-14', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'gpt-4o-mini-search-preview', 'gpt-4o-search-preview', 'chatgpt-4o-latest', 'o1-pro', 'o3', 'o3-2025-04-16', 'o3-deep-research', 'o4-mini-deep-research', 'o4-mini', 'o4-mini-2025-04-16', 'o3-mini', 'o3-mini-2025-01-31', 'o1', 'o1-2024-12-17', 'o3-pro', 'o3-pro-2025-06-10'));
+    define('AIMOGEN_RETRIEVAL_MODELS', array('gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-5.5', 'gpt-5.5-pro', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.1-chat-latest', 'gpt-5', 'gpt-5-chat-latest', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'gpt-4-1106-preview', 'gpt-4-0125-preview', 'gpt-4-turbo-preview', 'gpt-4-turbo-2024-04-09', 'gpt-4-turbo', 'gpt-4o', 'gpt-4o-2024-05-13', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-2025-04-14', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'gpt-4o-mini-search-preview', 'gpt-4o-search-preview', 'o1-pro', 'o3', 'o3-2025-04-16', 'o3-deep-research', 'o4-mini-deep-research', 'o4-mini', 'o4-mini-2025-04-16', 'o3-mini', 'o3-mini-2025-01-31', 'o1', 'o1-2024-12-17', 'o3-pro', 'o3-pro-2025-06-10'));
     define('AIMOGEN_PERPLEXITY_MODELS', array('sonar', 'sonar-pro', 'sonar-reasoning', 'sonar-reasoning-pro', 'sonar-deep-research'));
     define('AIMOGEN_EDIT_MODELS', array());
     define('AIMOGEN_DEFAULT_VIDEO_MODEL', 'sora-2');
@@ -69,138 +69,73 @@ if(!defined('AIMOGEN_DEFAULT_BIG_TIMEOUT') && !defined('AIMOGEN_IS_PRO'))
             ],
         ),
     ));
-    define('AIMOGEN_REALTIME_MODELS', array('gpt-realtime', 'gpt-realtime-mini', 'gpt-realtime-1.5'));
-    define('AIMOGEN_DEFAULT_REALTIME_MODEL', 'gpt-realtime-1.5');
+    define('AIMOGEN_REALTIME_MODELS', array('gpt-realtime', 'gpt-realtime-mini', 'gpt-realtime-1.5', 'gpt-realtime-2'));
+    define('AIMOGEN_DEFAULT_REALTIME_MODEL', 'gpt-realtime-2');
     define('AIMOGEN_REALTIME_VOICES', array('verse', 'alloy', 'ash', 'ballad', 'coral', 'echo', 'sage', 'shimmer'));
     define('AIMOGEN_DEFAULT_REALTIME_VOICE', 'verse');
     define('AIMOGEN_DEFAULT_MODEL_EMBEDDING', 'text-embedding-3-small');
     define('AIMOGEN_EMBEDDINGS_MODELS', array('text-embedding-3-small', 'text-embedding-3-large', 'text-embedding-ada-002'));
-    define('AIMOGEN_DALLE_IMAGE_MODELS', array('gpt-image-1', 'gpt-image-1-mini', 'gpt-image-1.5', 'chatgpt-image-latest'));
+    define('AIMOGEN_DALLE_IMAGE_MODELS', array('gpt-image-1', 'gpt-image-1-mini', 'gpt-image-1.5', 'chatgpt-image-latest', 'gpt-image-2'));
     define('AIMOGEN_GOOGLE_IMAGE_MODELS', array('imagen-4.0-generate-001', 'gemini-3.1-flash-image-preview', 'gemini-3-pro-image-preview', 'gemini-3-pro-preview', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-pro'));
     define('AIMOGEN_GOOGLE_IMAGE_DEFAULT_MODEL', 'imagen-4.0-generate-001');
     define('AIMOGEN_NVIDIA_MODELS', array(
-        'qwen/qwen3-next-80b-a3b-thinking',
-        'trellis/trellis',
-        'deepseek/deepseek-v3.1',
-        'example/example-llama3b-per-artifact-license',
-        'gptoss/gpt-oss-20b',
-        'gptoss/gpt-oss-120b',
-        'teuken/teuken-7b-instruct-commercial-v0.4',
-        'magpie/magpie-tts-flow',
-        'magpie/magpie-tts-zeroshot',
-        'utter-project/eurollm-9b-instruct',
-        'gotocompany/gemma-2-9b-cpt-sahabatai-instruct',
-        'synthetic/synthetic-manipulation-motion-generation-for-robotics',
-        'cosmos/cosmos-predict1-7b',
-        'google/gemma-3-1b-it',
+        'nvidia/nemotron-3-ultra-550b-a55b',
+        'stepfun-ai/step-3.7-flash',
+        'moonshotai/kimi-k2.6',
+        'mistralai/mistral-medium-3.5-128b',
+        'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
+        'deepseek-ai/deepseek-v4-flash',
+        'deepseek-ai/deepseek-v4-pro',
+        'z-ai/glm-5.1',
+        'mistralai/mistral-small-4-119b-2603',
+        'google/gemma-4-31b-it',
+        'nvidia/nemotron-3-super-120b-a12b',
+        'qwen/qwen3.5-122b-a10b',
+        'qwen/qwen3.5-397b-a17b',
+        'nvidia/nemotron-nano-12b-v2-vl',
+        'qwen/qwen3-coder-480b-a35b-instruct',
+        'bytedance/seed-oss-36b-instruct',
+        'nvidia/nvidia-nemotron-nano-9b-v2',
+        'nvidia/llama-3.3-nemotron-super-49b-v1.5',
+        'sarvamai/sarvam-m',
+        'google/gemma-3n-e2b-it',
+        'mistralai/mistral-nemotron',
+        'nvidia/llama-3.1-nemotron-nano-vl-8b-v1',
+        'nvidia/llama-3.1-nemotron-nano-8b-v1',
+        'nvidia/llama-3.3-nemotron-super-49b-v1',
         'microsoft/phi-4-mini-instruct',
-        'qwen/qwen2.5-7b-instruct',
-        'pdf2podcast/pdf-to-podcast',
-        'qwen/qwen2.5-coder-32b-instruct',
-        'qwen/qwen2.5-coder-7b-instruct',
-        'writer/palmyra-creative-122b',
-        'nvidia/llama-3.3-70b-instruct',
-        'nvidia/nemotron-4-mini-hindi-4b-instruct',
-        'ibm/granite-guardian-3.0-8b',
-        'nvidia/llama-3.1-nemotron-70b-instruct',
-        'zyphra/zamba2-7b-instruct',
-        'nvidia/llama-3.1-nemotron-70b-reward',
         'meta/llama-3.2-3b-instruct',
-        'meta/llama-3.2-1b-instruct',
-        'nvidia/llama-3.1-nemotron-51b-instruct',
-        'qwen/qwen2-7b-instruct',
         'abacusai/dracarys-llama-3.1-70b-instruct',
-        'ai21labs/jamba-1.5-mini-instruct',
-        'ai21labs/jamba-1.5-large-instruct',
         'nvidia/nemotron-mini-4b-instruct',
-        'nvidia/mistral-nemo-minitron-8b-base',
-        'microsoft/phi-3.5-moe-instruct',
-        'microsoft/phi-3.5-mini-instruct',
-        'rakuten/rakutenai-7b-instruct',
-        'rakuten/rakutenai-7b-chat',
-        'writer/palmyra-fin-70b-32k',
-        'google/shieldgemma-9b',
         'google/gemma-2-2b-it',
-        'nvidia/usdsearch',
-        'thudm/chatglm3-6b',
-        'baichuan-inc/baichuan2-13b-chat',
-        'meta/llama-3.1-70b-instruct',
         'meta/llama-3.1-8b-instruct',
-        'nv-mistralai/mistral-nemo-12b-instruct',
-        'microsoft/phi-3-medium-128k-instruct',
-        'google/gemma-2-27b-it',
-        'google/gemma-2-9b-it',
-        'nvidia/llama3-chatqa-1.5-70b',
-        'nvidia/llama3-chatqa-1.5-8b',
-        '01-ai/yi-large',
-        'mistralai/mistral-7b-instruct-v0.3',
-        'stabilityai/stable-diffusion-3-medium',
-        'writer/palmyra-med-70b-32k',
-        'writer/palmyra-med-70b',
-        'upstage/solar-10.7b-instruct',
-        'mediatek/breeze-7b-instruct',
-        'microsoft/phi-3-small-8k-instruct',
-        'microsoft/phi-3-small-128k-instruct',
-        'microsoft/phi-3-medium-4k-instruct',
-        'aisingapore/sea-lion-7b-instruct',
-        'microsoft/phi-3-mini-4k-instruct',
-        'databricks/dbrx-instruct',
-        'microsoft/phi-3-mini-128k-instruct',
-        'mistralai/mixtral-8x22b-instruct-v0.1',
-        'meta/llama3-70b-instruct',
-        'meta/llama3-8b-instruct',
-        'google/codegemma-7b',
-        'google/gemma-7b',
-        'mistralai/mistral-7b-instruct-v0.2',
-        'mistralai/mixtral-8x7b-instruct-v0.1',
-        'bigcode/starcoder2-7b',
-        'bigcode/starcoder2-15b',
-        'deepseek-ai/deepseek-r1',
-        'google/gemma-2b',
-        'google/codegemma-1.1-7b',
-        'google/recurrentgemma-2b',
-        'ibm/granite-34b-code-instruct',
-        'ibm/granite-8b-code-instruct',
-        'meta/codellama-70b',
-        'meta/llama2-70b',
-        'meta/llama3-8b',
-        'meta/llama3-70b',
-        'mistralai/codestral-22b-instruct-v0.1',
-        'mistralai/mathstral-7b-v0.1',
-        'mistralai/mistral-large-2-instruct',
-        'mistralai/mistral-7b-instruct',
-        'mistralai/mixtral-8x7b-instruct',
-        'mistralai/mixtral-8x22b-instruct',
-        'mistralai/mistral-large',
-        'nvidia/nemotron-4-340b-instruct',
-        'nvidia/nemotron-4-340b-reward',
-        'seallms/seallm-7b-v2.5',
-        'snowflake/arctic'
+        'meta/llama-3.1-70b-instruct',
+        'mistralai/mixtral-8x7b-instruct-v0.1'
     ));
-    define('AIMOGEN_XAI_MODELS', array('grok-2-vision-1212', 'grok-2-1212', 'grok-2', 'grok-2-latest', 'grok-3', 'grok-3-latest', 'grok-3-mini', 'grok-3-fast', 'grok-3-mini-fast', 'grok-4-0709', 'grok-4-fast-non-reasoning', 'grok-4-fast-reasoning', 'grok-4-1-fast-non-reasoning', 'grok-4-1-fast-reasoning', 'grok-code-fast-1'));
-    define('AIMOGEN_VISION_XAI_MODELS', array('grok-vision-beta', 'grok-2-vision-1212', 'grok-3', 'grok-3-latest', 'grok-3-mini', 'grok-3-fast', 'grok-3-mini-fast', 'grok-4-0709', 'grok-4-fast-non-reasoning', 'grok-4-fast-reasoning', 'grok-4-1-fast-non-reasoning', 'grok-4-1-fast-reasoning', 'grok-code-fast-1'));
+    define('AIMOGEN_XAI_MODELS', array('grok-4.5', 'grok-4.3', 'grok-4.20-multi-agent-0309', 'grok-4.20-0309-non-reasoning', 'grok-4.20-0309-reasoning', 'grok-build-0.1'));
+    define('AIMOGEN_VISION_XAI_MODELS', array('grok-4.5', 'grok-4.3', 'grok-4.20-multi-agent-0309', 'grok-4.20-0309-non-reasoning', 'grok-4.20-0309-reasoning', 'grok-build-0.1'));
     define('AIMOGEN_GROQ_MODELS', array('llama-3.1-8b-instant', 'llama-3.3-70b-versatile', 'meta-llama/llama-guard-4-12b', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'groq/compound', 'groq/compound-mini', 'canopylabs/orpheus-arabic-saudi','canopylabs/orpheus-v1-english', 'meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-prompt-guard-2-22m', 'meta-llama/llama-prompt-guard-2-86m', 'meta-llama/llama-prompt-guard-2-86m', 'moonshotai/kimi-k2-instruct-0905', 'openai/gpt-oss-safeguard-20b', 'qwen/qwen3-32b'));
     define('AIMOGEN_VISION_GROQ_MODELS', array());
-    define('AIMOGEN_AZURE_MODELS', array('gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.1-chat-latest', 'gpt-5', 'gpt-5-chat-latest', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'o1', 'o1-pro', 'o3', 'o3-2025-04-16', 'o3-deep-research', 'o4-mini-deep-research', 'o4-mini', 'o4-mini-2025-04-16', 'o3-mini', 'o3-pro', 'o3-pro-2025-06-10', 'gpt-3.5-turbo', 'gpt-3.5-turbo-16k', 'gpt-3.5-turbo-1106', 'gpt-4', 'gpt-4-1106-preview', 'gpt-4-0125-preview', 'gpt-4-0613', 'gpt-4-turbo', 'gpt-4-turbo-2024-04-09', 'gpt-4o', 'gpt-4o-2024-05-13', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-2025-04-14', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'gpt-4o-mini-search-preview', 'gpt-4o-search-preview', 'gpt-3.5-turbo-instruct', 'gpt-3.5-turbo-instruct-0914', 'text-embedding-3-large', 'text-embedding-3-small', 'text-embedding-ada-002'));
-    define('AIMOGEN_CLAUDE_MODELS', array('claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-3-haiku-20240307', 'claude-haiku-4-5-20251001', 'claude-sonnet-4-5-20250929', 'claude-opus-4-1-20250805', 'claude-opus-4-20250514', 'claude-sonnet-4-20250514', 'claude-3-7-sonnet-20250219', 'claude-3-5-haiku-20241022'));
-    define('AIMOGEN_CLAUDE_CHAT', array('claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-sonnet-4-5-20250929', 'claude-opus-4-1-20250805', 'claude-opus-4-20250514', 'claude-sonnet-4-20250514', 'claude-haiku-4-5-20251001', 'claude-3-7-sonnet-20250219', 'claude-3-5-haiku-20241022', 'claude-3-haiku-20240307'));
-    define('AIMOGEN_CLAUDE_MODELS_200K', array('claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-sonnet-4-5-20250929', 'claude-opus-4-1-20250805', 'claude-opus-4-20250514', 'claude-sonnet-4-20250514', 'claude-haiku-4-5-20251001', 'claude-3-7-sonnet-20250219', 'claude-3-5-haiku-20241022', 'claude-3-haiku-20240307'));
-    define('AIMOGEN_VISION_CLAUDE_MODELS', array('claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-sonnet-4-5-20250929', 'claude-opus-4-1-20250805', 'claude-opus-4-20250514', 'claude-sonnet-4-20250514', 'claude-haiku-4-5-20251001', 'claude-3-7-sonnet-20250219', 'claude-3-5-haiku-20241022', 'claude-3-haiku-20240307'));
-    define('AIMOGEN_GOOGLE_MODELS', array('gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemini-2.0-flash-thinking-exp-01-21', 'gemini-2.5-flash-preview-04-17', 'gemini-2.5-flash-preview-05-20', 'gemini-2.5-pro-exp-03-25', 'gemini-2.5-pro-preview-06-05', 'gemini-2.5-flash-lite-preview-06-17', 'gemini-2.0-pro-exp-02-05', 'gemini-2.0-flash-exp', 'gemini-2.0-flash', 'gemini-2.0-flash-lite', 'chat-bison-001', 'text-bison-001'));
-    define('AIMOGEN_GOOGLE_VISION_MODELS', array('gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemini-2.0-flash-thinking-exp-01-21', 'gemini-2.5-flash-preview-04-17', 'gemini-2.5-flash-preview-05-20', 'gemini-2.5-pro-exp-03-25', 'gemini-2.5-pro-preview-06-05', 'gemini-2.5-flash-lite-preview-06-17', 'gemini-2.0-pro-exp-02-05', 'gemini-2.0-flash-exp', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'));
-    define('AIMOGEN_GOOGLE_STREAMING_MODELS', array('gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemini-2.0-flash-thinking-exp-01-21', 'gemini-2.5-flash-preview-04-17', 'gemini-2.5-flash-preview-05-20', 'gemini-2.5-pro-exp-03-25', 'gemini-2.5-pro-preview-06-05', 'gemini-2.5-flash-lite-preview-06-17', 'gemini-2.0-pro-exp-02-05', 'gemini-2.0-flash-exp', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'));
+    define('AIMOGEN_AZURE_MODELS', array('gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-5.5', 'gpt-5.5-pro', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.1-chat-latest', 'gpt-5', 'gpt-5-chat-latest', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'o1', 'o1-pro', 'o3', 'o3-2025-04-16', 'o3-deep-research', 'o4-mini-deep-research', 'o4-mini', 'o4-mini-2025-04-16', 'o3-mini', 'o3-pro', 'o3-pro-2025-06-10', 'gpt-3.5-turbo', 'gpt-3.5-turbo-16k', 'gpt-3.5-turbo-1106', 'gpt-4', 'gpt-4-1106-preview', 'gpt-4-0125-preview', 'gpt-4-0613', 'gpt-4-turbo', 'gpt-4-turbo-2024-04-09', 'gpt-4o', 'gpt-4o-2024-05-13', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-2025-04-14', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'gpt-4o-mini-search-preview', 'gpt-4o-search-preview', 'gpt-3.5-turbo-instruct', 'gpt-3.5-turbo-instruct-0914', 'text-embedding-3-large', 'text-embedding-3-small', 'text-embedding-ada-002'));
+    define('AIMOGEN_CLAUDE_MODELS', array('claude-sonnet-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-3-haiku-20240307', 'claude-haiku-4-5-20251001', 'claude-sonnet-4-5-20250929', 'claude-opus-4-1-20250805', 'claude-opus-4-20250514', 'claude-sonnet-4-20250514', 'claude-3-7-sonnet-20250219', 'claude-3-5-haiku-20241022', 'claude-fable-5', 'claude-mythos-5'));
+    define('AIMOGEN_CLAUDE_CHAT', array('claude-sonnet-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-sonnet-4-5-20250929', 'claude-opus-4-1-20250805', 'claude-opus-4-20250514', 'claude-sonnet-4-20250514', 'claude-haiku-4-5-20251001', 'claude-3-7-sonnet-20250219', 'claude-3-5-haiku-20241022', 'claude-3-haiku-20240307', 'claude-fable-5', 'claude-mythos-5'));
+    define('AIMOGEN_CLAUDE_MODELS_200K', array('claude-sonnet-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-sonnet-4-5-20250929', 'claude-opus-4-1-20250805', 'claude-opus-4-20250514', 'claude-sonnet-4-20250514', 'claude-haiku-4-5-20251001', 'claude-3-7-sonnet-20250219', 'claude-3-5-haiku-20241022', 'claude-3-haiku-20240307', 'claude-fable-5', 'claude-mythos-5'));
+    define('AIMOGEN_VISION_CLAUDE_MODELS', array('claude-sonnet-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-sonnet-4-5-20250929', 'claude-opus-4-1-20250805', 'claude-opus-4-20250514', 'claude-sonnet-4-20250514', 'claude-haiku-4-5-20251001', 'claude-3-7-sonnet-20250219', 'claude-3-5-haiku-20241022', 'claude-3-haiku-20240307', 'claude-fable-5', 'claude-mythos-5'));
+    define('AIMOGEN_GOOGLE_MODELS', array('gemini-3.5-flash', 'gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemini-2.0-flash-thinking-exp-01-21', 'gemini-2.5-flash-preview-04-17', 'gemini-2.5-pro-exp-03-25', 'gemini-2.5-flash-lite-preview-06-17', 'gemini-2.0-pro-exp-02-05', 'gemini-2.0-flash-exp', 'gemini-2.0-flash', 'gemini-2.0-flash-lite', 'chat-bison-001', 'text-bison-001'));
+    define('AIMOGEN_GOOGLE_VISION_MODELS', array('gemini-3.5-flash', 'gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemini-2.0-flash-thinking-exp-01-21', 'gemini-2.5-flash-preview-04-17', 'gemini-2.5-pro-exp-03-25', 'gemini-2.5-flash-lite-preview-06-17', 'gemini-2.0-pro-exp-02-05', 'gemini-2.0-flash-exp', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'));
+    define('AIMOGEN_GOOGLE_STREAMING_MODELS', array('gemini-3.5-flash', 'gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemini-2.0-flash-thinking-exp-01-21', 'gemini-2.5-flash-preview-04-17', 'gemini-2.5-pro-exp-03-25', 'gemini-2.5-flash-lite-preview-06-17', 'gemini-2.0-pro-exp-02-05', 'gemini-2.0-flash-exp', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'));
     define('AIMOGEN_STABLE_NEW_MODELS', array('stable-diffusion-ultra', 'stable-diffusion-core', 'stable-diffusion-3-0-large', 'stable-diffusion-3-0-turbo', 'stable-diffusion-3-0-medium', 'sd3.5-large', 'sd3.5-large-turbo', 'sd3.5-medium'));
     define('AIMOGEN_IDEOGRAM_MODELS', array('V_3', 'V_2_TURBO', 'V_2', 'V_1_TURBO', 'V_1'));
     define('AIMOGEN_STABLE_DEFAULT_MODE', 'sd3.5-large-turbo');
     define('AIMOGEN_REPLICATE_DEFAULT_API_VERSION', 'ac732df83cea7fff18b8472768c88ad041fa750ff7682a21affe81863cbe77e4');
     define('AIMOGEN_STABLE_IMAGE_MODELS', array('stable-diffusion-xl-1024-v1-0', 'stable-diffusion-v1-6', 'stable-diffusion-ultra', 'stable-diffusion-core', 'stable-diffusion-3-0-large', 'stable-diffusion-3-0-medium', 'stable-diffusion-3-0-turbo', 'sd3.5-large', 'sd3.5-large-turbo', 'sd3.5-medium'));
     define('AIMOGEN_GOOGLE_EMBEDDINGS_MODELS', array('gemini-embedding-2-preview', 'gemini-embedding-001', 'text-embedding-005'));
-    define('AIMOGEN_BATCH_MODELS', array('gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.1-chat-latest', 'gpt-5', 'gpt-5-chat-latest', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'gpt-3.5-turbo', 'gpt-3.5-turbo-16k', 'gpt-4', 'gpt-4-turbo-preview', 'gpt-4-turbo', 'gpt-3.5-turbo-1106', 'gpt-4-turbo-2024-04-09', 'text-embedding-3-large', 'text-embedding-3-small', 'text-embedding-ada-002', 'gpt-4o', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-2025-04-14', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'gpt-4o-mini-search-preview', 'gpt-4o-search-preview', 'chatgpt-4o-latest', 'o1-pro', 'o3', 'o3-2025-04-16', 'o3-deep-research', 'o4-mini-deep-research', 'o4-mini', 'o4-mini-2025-04-16', 'o3-mini', 'o3-mini-2025-01-31', 'o1', 'o1-2024-12-17', 'o3-pro', 'o3-pro-2025-06-10'));
+    define('AIMOGEN_BATCH_MODELS', array('gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-5.5', 'gpt-5.5-pro', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.1-chat-latest', 'gpt-5', 'gpt-5-chat-latest', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'gpt-3.5-turbo', 'gpt-3.5-turbo-16k', 'gpt-4', 'gpt-4-turbo-preview', 'gpt-4-turbo', 'gpt-3.5-turbo-1106', 'gpt-4-turbo-2024-04-09', 'text-embedding-3-large', 'text-embedding-3-small', 'text-embedding-ada-002', 'gpt-4o', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-2025-04-14', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'gpt-4o-mini-search-preview', 'gpt-4o-search-preview', 'o1-pro', 'o3', 'o3-2025-04-16', 'o3-deep-research', 'o4-mini-deep-research', 'o4-mini', 'o4-mini-2025-04-16', 'o3-mini', 'o3-mini-2025-01-31', 'o1', 'o1-2024-12-17', 'o3-pro', 'o3-pro-2025-06-10'));
     define('AIMOGEN_BATCH_MODELS_NO_EMBEDDING', array('gpt-3.5-turbo', 'gpt-3.5-turbo-16k', 'gpt-4', 'gpt-4-turbo-preview', 'gpt-4-turbo', 'gpt-3.5-turbo-1106', 'gpt-4-turbo-2024-04-09'));
-    define('AIMOGEN_FUNCTION_CALLING_MODELS', array('gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.1-chat-latest', 'gpt-5', 'gpt-5-chat-latest', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'gpt-3.5-turbo', 'gpt-3.5-turbo-0125', 'gpt-3.5-turbo-1106', 'gpt-4', 'gpt-4-turbo-preview', 'gpt-4-0125-preview', 'gpt-4-1106-preview', 'gpt-4-0613', 'gpt-4-turbo-2024-04-09', 'gpt-4-turbo', 'gpt-4o', 'gpt-4o-2024-05-13', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-2025-04-14', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'gpt-4o-mini-search-preview', 'gpt-4o-search-preview', 'o1-pro', 'o3', 'o3-2025-04-16', 'o3-deep-research', 'o4-mini-deep-research', 'o4-mini', 'o4-mini-2025-04-16', 'o3-mini', 'o3-mini-2025-01-31', 'o1', 'o1-2024-12-17', 'o3-pro', 'o3-pro-2025-06-10'));
-    define('AIMOGEN_XAI_FUNCTION_CALLING_MODELS', array('grok-2-vision-1212', 'grok-2-1212', 'grok-2', 'grok-2-latest', 'grok-3', 'grok-3-latest', 'grok-3-mini', 'grok-3-fast', 'grok-3-mini-fast', 'grok-4-0709', 'grok-4-fast-non-reasoning', 'grok-4-fast-reasoning', 'grok-4-1-fast-non-reasoning', 'grok-4-1-fast-reasoning', 'grok-code-fast-1'));
-    define('AIMOGEN_GOOGLE_CHAT_MODELS', array('gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemini-2.0-flash-thinking-exp-01-21', 'gemini-2.5-flash-preview-04-17', 'gemini-2.5-flash-preview-05-20', 'gemini-2.5-pro-exp-03-25', 'gemini-2.5-pro-preview-06-05', 'gemini-2.5-flash-lite-preview-06-17', 'gemini-2.0-pro-exp-02-05', 'gemini-2.0-flash-exp', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'));
-    define('AIMOGEN_GOOGLE_FUNCTION_CALLING_MODELS', array('gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemini-2.0-flash-thinking-exp-01-21', 'gemini-2.5-flash-preview-04-17', 'gemini-2.5-flash-preview-05-20', 'gemini-2.5-pro-exp-03-25', 'gemini-2.5-pro-preview-06-05', 'gemini-2.5-flash-lite-preview-06-17', 'gemini-2.0-pro-exp-02-05', 'gemini-2.0-flash-exp', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'));
+    define('AIMOGEN_FUNCTION_CALLING_MODELS', array('gpt-4.1-mini', 'gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-5.5', 'gpt-5.5-pro', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5-codex', 'gpt-5.3-codex', 'gpt-5.2-codex', 'gpt-5.1-codex', 'gpt-5.1-codex-max', 'gpt-5.1-codex-mini', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.1-chat-latest', 'gpt-5', 'gpt-5-chat-latest', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'gpt-3.5-turbo', 'gpt-3.5-turbo-0125', 'gpt-3.5-turbo-1106', 'gpt-4', 'gpt-4-turbo-preview', 'gpt-4-0125-preview', 'gpt-4-1106-preview', 'gpt-4-0613', 'gpt-4-turbo-2024-04-09', 'gpt-4-turbo', 'gpt-4o', 'gpt-4o-2024-05-13', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-2025-04-14', 'gpt-4.1', 'gpt-4.1-mini-2025-04-14', 'gpt-4o-mini-search-preview', 'gpt-4o-search-preview', 'o1-pro', 'o3', 'o3-2025-04-16', 'o3-deep-research', 'o4-mini-deep-research', 'o4-mini', 'o4-mini-2025-04-16', 'o3-mini', 'o3-mini-2025-01-31', 'o1', 'o1-2024-12-17', 'o3-pro', 'o3-pro-2025-06-10'));
+    define('AIMOGEN_XAI_FUNCTION_CALLING_MODELS', array('grok-4.5', 'grok-4.3', 'grok-4.20-multi-agent-0309', 'grok-4.20-0309-non-reasoning', 'grok-4.20-0309-reasoning', 'grok-build-0.1'));
+    define('AIMOGEN_GOOGLE_CHAT_MODELS', array('gemini-3.5-flash', 'gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemini-2.0-flash-thinking-exp-01-21', 'gemini-2.5-flash-preview-04-17', 'gemini-2.5-pro-exp-03-25', 'gemini-2.5-flash-lite-preview-06-17', 'gemini-2.0-pro-exp-02-05', 'gemini-2.0-flash-exp', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'));
+    define('AIMOGEN_GOOGLE_FUNCTION_CALLING_MODELS', array('gemini-3.5-flash', 'gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemini-2.0-flash-thinking-exp-01-21', 'gemini-2.5-flash-preview-04-17', 'gemini-2.5-pro-exp-03-25', 'gemini-2.5-flash-lite-preview-06-17', 'gemini-2.0-pro-exp-02-05', 'gemini-2.0-flash-exp', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'));
     define('AIMOGEN_GROQ_FUNCTION_CALLING_MODELS', array('llama-3.1-8b-instant', 'llama-3.3-70b-versatile', 'meta-llama/llama-guard-4-12b', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'groq/compound', 'groq/compound-mini', 'canopylabs/orpheus-arabic-saudi','canopylabs/orpheus-v1-english', 'meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-prompt-guard-2-22m', 'meta-llama/llama-prompt-guard-2-86m', 'meta-llama/llama-prompt-guard-2-86m', 'moonshotai/kimi-k2-instruct-0905', 'openai/gpt-oss-safeguard-20b', 'qwen/qwen3-32b'));
     define('AIMOGEN_OLLAMA_FUNCTION_CALLING_MODELS', array('deepseek-r1', 'llama3.3', 'phi4', 'llama3.2', 'llama3.1', 'qwen2.5', 'nemotron-mini', 'mistral-small', 'mistral-nemo', 'mistral', 'mixtral', 'command-r', 'command-r-plus', 'qwen2', 'qwen2.5-coder', 'mistral-large', 'gdisney/mistral-large-uncensored', 'hermes3', 'llama3-groq-tool-use', 'crown/artificium', 'firefunction-v2', 'rolandroland/llama3.1-uncensored', 'mannix/llama3.1-8b-abliterated', 'ajindal/llama3.1-storm', 'mannix/llama3.1-8b-lexi', 'wangshenzhi/llama3.1_8b_chinese_chat', 'incept5/llama3.1-claude', 'sam4096/qwen2tools', 'Yarflam/pouet', 'finalend/hermes-3-llama-3.1', 'ALIENTELLIGENCE/nextjs14', 'allenporter/xlam', 'wangshenzhi/llama3.1_70b_chinese_chat', 'MFDoom/deepseek-coder-v2-tool-calling', 'steamdj/llama3.1-cpu-only', 'gdisney/mistral-nemo-uncensored', 'yantien/llama3.1-uncensored', 'hhao/qwen2.5-coder-tools', 'HammerAI/hermes-3-llama-3.1', 'crown/darkidol', 'finalend/llama-3.1-storm', 'mannix/llama3.1-storm', 'ALIENTELLIGENCE/whiterabbitv2', 'benedict/linkbricks-llama3.1-korean', 'leeplenty/lumimaid-v0.2', 'HammerAI/mistral-nemo-uncensored', 
     'vanilj/llama-3.1-70b-instruct-lorablated-iq2_xs', 'mannix/hermes-3-llama-3.1-8b', 'vanilj/hermes-3-llama-3.1-8b', 'mtaylor91/llama3.2-uncensored', 'kuro/mistral-nemo-minitron-8b-base-q8_0-gguf', 'xiayu/wc-llama-bk-8', 'mannix/llama3-groq-tool-8b', 'sammcj/qwen2.5-coder-7b-instruct', 'rjmalagon/dolphin-2.9.3-mistral-nemo', 'ALIENTELLIGENCE/codewriterv2', 'rjmalagon/lumimaid-v0.2-12b', 'hhao/qwen2.5-tools', 'xe/mimi', 'allenporter/assist-llm', 'imac/mistral-nemo-instruct-2407', 'fingerliu/llama3.1', 'MFDoom/deepseek-v2-tool-calling', 'interstellarninja/llama3.1-8b-tools', 'tomasmcm/undi95-meta-llama-3.1-8b-claude', 'krtkygpta/gemma2_tools', 'vanilj/supernova-medius', 'ALIENTELLIGENCE/sarahv2', 'lucianotonet/llamaclaude', 'kuqoi/qwen2-tools', 'rscr/vikhr_nemo_12b', 'mannix/llama3.1-70b', 'chevalblanc/o1-mini', 'ALIENTELLIGENCE/cybersecuritythreatanalysisv2', 'mike/mistral', 'interstellarninja/hermes-2-pro-llama-3-8b-tools', 'ALIENTELLIGENCE/cyberaisecurityv2', 'krith/meta-llama-3.2-3b-instruct-uncensored', 'krith/meta-llama-3.1-8b-instruct', 'sammcj/deepseek-coder-v2-lite-toolcalling', 'majx13/test', 'Tohur/natsumura-assistant-llama-3.1', 
