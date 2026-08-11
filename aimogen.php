@@ -3,7 +3,7 @@
 Plugin Name: Aimogen - AI Content Writer, Editor, Chat and Automation
 Description: Free plugin for AI content creation, content editing, chatbots and many more extra features powered by OpenAI, Perplexity AI, Groq, NVIDIA and other AI providers
 Author: CodeRevolution
-Version: 1.0.7
+Version: 1.0.8
 Author URI: https://wpbay.com/store/coderevolution/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ defined('ABSPATH') or die();
 
 if(!defined('AIMOGEN_LITE_MAJOR_VERSION'))
 {
-    define('AIMOGEN_LITE_MAJOR_VERSION', '1.0.7');
+    define('AIMOGEN_LITE_MAJOR_VERSION', '1.0.8');
 }
 
 add_filter( 'aimogen-is-installed', '__return_true' );
@@ -26,6 +26,7 @@ require_once (dirname(__FILE__) . "/aimogen-shortcodes-file.php");
 require_once (dirname(__FILE__) . "/aimogen-ajax-actions.php");
 require_once (dirname(__FILE__) . "/aimogen-do-post.php");
 require_once (dirname(__FILE__) . "/aimogen-streaming.php");
+require_once (dirname(__FILE__) . "/api/class-aimogen-integration-api.php");
 
 use \Aimogen\ImageResize;
 function aimogen_get_version() {
@@ -396,8 +397,6 @@ function aimogen_get_max_tokens($model)
         'o3-2025-04-16' => 100000, //100000 for output, 200000 for input ,
         'o4-mini' => 100000, //100000 for output, 200000 for input , 
         'o4-mini-2025-04-16' => 100000, //100000 for output, 200000 for input , 
-        'o4-mini-deep-research' => 100000, //100000 for output, 200000 for input , 
-        'o3-deep-research' => 100000, //100000 for output, 200000 for input , 
         'o3-pro' => 100000, //100000 for output, 200000 for input , 
         'o3-pro-2025-06-10' => 100000, //100000 for output, 200000 for input , 
         'o1' => 100000, //100000 for output, 128000 for input ,
@@ -426,17 +425,11 @@ function aimogen_get_max_tokens($model)
         'gpt-5.4-mini' => 127000, //32768 for output, 1047576 for input
         'gpt-5.4-nano' => 127000, //32768 for output, 1047576 for input
         'gpt-5.4-pro' => 127000, //32768 for output, 1047576 for input
-        'gpt-5-codex' => 127000, //32768 for output, 1047576 for input
         'gpt-5.3-codex' => 127000, //32768 for output, 1047576 for input
-        'gpt-5.2-codex' => 127000, //32768 for output, 1047576 for input
-        'gpt-5.1-codex' => 127000, //32768 for output, 1047576 for input
-        'gpt-5.1-codex-max' => 127000, //32768 for output, 1047576 for input
-        'gpt-5.1-codex-mini' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2-pro' => 127000, //32768 for output, 1047576 for input
         'gpt-5.2-pro-2025-12-11' => 127000, //32768 for output, 1047576 for input
         'gpt-5.1' => 127000, //32768 for output, 1047576 for input
         'gpt-5.1-2025-11-13' => 127000, //32768 for output, 1047576 for input
-        'gpt-5.1-chat-latest' => 16000, //32768 for output, 1047576 for input
         'gpt-5-2025-08-07' => 127000, //32768 for output, 1047576 for input
         'gpt-5-mini' => 127000, //32768 for output, 1047576 for input
         'gpt-5-mini-2025-08-07' => 127000, //32768 for output, 1047576 for input
@@ -444,7 +437,6 @@ function aimogen_get_max_tokens($model)
         'gpt-5-nano-2025-08-07' => 127000, //32768 for output, 1047576 for input
         'gpt-5-pro-2025-10-06' => 250000, //32768 for output, 1047576 for input
         'gpt-5-pro' => 250000, //32768 for output, 1047576 for input
-        'gpt-5-chat-latest' => 16000, //32768 for output, 1047576 for input
         'gpt-3.5-turbo-0125' => 4000, //4096,
         'gpt-3.5-turbo' => 4000, //4096,
         'gpt-4' => 8000, //8192,
@@ -474,6 +466,7 @@ function aimogen_get_max_tokens($model)
         'claude-opus-4-7' => 4000, //4096,
         'claude-opus-4-6' => 4000, //4096,
         'claude-opus-4-8' => 4000, //4096,
+        'claude-opus-5' => 4000, //4096,
         'claude-sonnet-4-6' => 4000, //4096,
         'claude-sonnet-5' => 4000, //4096,
         'claude-opus-4-5-20251101' => 4000, //4096,
@@ -526,8 +519,6 @@ function aimogen_get_max_input_tokens($model)
         'o3-2025-04-16' => 200000, //100000 for output, 200000 for input ,
         'o4-mini' => 200000, //100000 for output, 200000 for input , 
         'o4-mini-2025-04-16' => 200000, //100000 for output, 200000 for input , 
-        'o4-mini-deep-research' => 200000, //100000 for output, 200000 for input , 
-        'o3-deep-research' => 200000, //100000 for output, 200000 for input , 
         'o3-pro' => 200000, //100000 for output, 200000 for input , 
         'o3-pro-2025-06-10' => 200000, //100000 for output, 200000 for input , 
         'o1' => 200000, //200000 for output, 128000 for input ,
@@ -556,17 +547,11 @@ function aimogen_get_max_input_tokens($model)
         'gpt-5.4-mini' => 390000, //32768 for output, 1047576 for input
         'gpt-5.4-nano' => 390000, //32768 for output, 1047576 for input
         'gpt-5.4-pro' => 1000000, //32768 for output, 1047576 for input
-        'gpt-5-codex' => 390000, //32768 for output, 1047576 for input
         'gpt-5.3-codex' => 390000, //32768 for output, 1047576 for input
-        'gpt-5.2-codex' => 390000, //32768 for output, 1047576 for input
-        'gpt-5.1-codex' => 390000, //32768 for output, 1047576 for input
-        'gpt-5.1-codex-max' => 390000, //32768 for output, 1047576 for input
-        'gpt-5.1-codex-mini' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2-pro' => 390000, //32768 for output, 1047576 for input
         'gpt-5.2-pro-2025-12-11' => 390000, //32768 for output, 1047576 for input
         'gpt-5.1' => 390000, //32768 for output, 1047576 for input
         'gpt-5.1-2025-11-13' => 390000, //32768 for output, 1047576 for input
-        'gpt-5.1-chat-latest' => 120000, //32768 for output, 1047576 for input
         'gpt-5-2025-08-07' => 390000, //32768 for output, 1047576 for input
         'gpt-5-mini' => 390000, //32768 for output, 1047576 for input
         'gpt-5-mini-2025-08-07' => 390000, //32768 for output, 1047576 for input
@@ -574,7 +559,6 @@ function aimogen_get_max_input_tokens($model)
         'gpt-5-nano-2025-08-07' => 390000, //32768 for output, 1047576 for input
         'gpt-5-pro-2025-10-06' => 390000, //32768 for output, 1047576 for input
         'gpt-5-pro' => 390000, //32768 for output, 1047576 for input
-        'gpt-5-chat-latest' => 120000, //32768 for output, 1047576 for input
         'gpt-3.5-turbo-0125' => 16385, //16385,
         'gpt-3.5-turbo' => 16385, //16385,
         'gpt-4' => 8192, //8192,
@@ -604,6 +588,7 @@ function aimogen_get_max_input_tokens($model)
         'claude-opus-4-7' => 199800, //200000,
         'claude-opus-4-6' => 199800, //200000,
         'claude-opus-4-8' => 199800, //200000,
+        'claude-opus-5' => 199800, //200000,
         'claude-sonnet-4-6' => 199800, //200000,
         'claude-sonnet-5' => 199800, //200000,
         'claude-opus-4-5-20251101' => 199800, //200000,

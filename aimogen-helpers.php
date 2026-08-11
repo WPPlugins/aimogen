@@ -9867,19 +9867,11 @@ function aimogen_is_chatgpt_5_model($model)
     {
         return true;
     }
-    elseif($model == 'gpt-5-chat-latest')
-    {
-        return true;
-    }
     elseif($model == 'gpt-5.1-2025-11-13')
     {
         return true;
     }
     elseif($model == 'gpt-5.1')
-    {
-        return true;
-    }
-    elseif($model == 'gpt-5.1-chat-latest')
     {
         return true;
     }

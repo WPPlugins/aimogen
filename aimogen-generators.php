@@ -8021,7 +8021,7 @@ function aimogen_generate_text_local_claude_chat($token, $model, $aicontent, $te
     {
         $base_params['stream'] = true;
     }
-    if($model == 'claude-opus-4-1-20250805' || $model == 'claude-sonnet-4-5-20250929' || $model == 'claude-opus-4-5-20251101' || $model == 'claude-opus-4-6' || $model == 'claude-opus-4-7' || $model == 'claude-opus-4-8' || $model == 'claude-sonnet-4-6')
+    if($model == 'claude-opus-4-1-20250805' || $model == 'claude-sonnet-4-5-20250929' || $model == 'claude-opus-4-5-20251101' || $model == 'claude-opus-4-6' || $model == 'claude-opus-4-7' || $model == 'claude-opus-4-8' || $model == 'claude-opus-5' || $model == 'claude-sonnet-4-6')
     {
         if(isset($base_params['temperature']) && isset($base_params['top_p']))
         {
