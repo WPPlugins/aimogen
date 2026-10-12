@@ -1,6 +1,10 @@
 <?php
 function aimogen_openai_save_assistant($token, $model, $name, $description = null, $temperature = '', $topp = '', $instructions = null, $tools = [], $file_ids = [], $metadata = null, &$vector_store_id = '') 
 {
+    if(defined('AIMOGEN_ASSISTANTS_API_RETIRED') && AIMOGEN_ASSISTANTS_API_RETIRED)
+    {
+        return false;
+    }
     if (empty($metadata)) 
     {
         $metadata = new stdClass();
@@ -109,7 +113,7 @@ function aimogen_openai_save_assistant($token, $model, $name, $description = nul
         }
         else
         {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
         $url = $api_endpoint . '/v1/assistants';
     }
@@ -337,7 +341,7 @@ function aimogen_openai_modify_assistant($token, $assistant_id, $model = null, $
         }
         else
         {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
         $url = $api_endpoint . "/v1/assistants/" . $assistant_id;
     }
@@ -518,6 +522,10 @@ function aimogen_openai_modify_assistant($token, $assistant_id, $model = null, $
 }
 function aimogen_openai_duplicate_assistant($token, $assistant_id, &$vector_store_id = '') 
 {
+    if(defined('AIMOGEN_ASSISTANTS_API_RETIRED') && AIMOGEN_ASSISTANTS_API_RETIRED)
+    {
+        return false;
+    }
     $existingAssistant = aimogen_openai_retrieve_assistant($token, $assistant_id);
     if (empty($existingAssistant) || $existingAssistant['id'] != $assistant_id) {
         throw new Exception('Failed to retrieve the assistant to duplicate');
@@ -590,7 +598,7 @@ function aimogen_openai_delete_assistant($token, $assistant_id)
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint . '/v1/assistants/' . $assistant_id;
@@ -703,7 +711,7 @@ function aimogen_openai_list_assistants($token, $limit = 100, $order = 'desc')
             ) {
                 $api_endpoint = trim($settings['custom_endpoint'], ' /');
             } else {
-                $api_endpoint = 'https://api.openai.com';
+                $api_endpoint = aimogen_get_openai_api_base_url();
             }
 
             $url = $api_endpoint . '/v1/assistants?limit=' . $limit . '&order=' . $order;
@@ -840,7 +848,7 @@ function aimogen_openai_list_vector_store_files($token, $vector_store_id, $limit
             ) {
                 $api_endpoint = trim($settings['custom_endpoint'], ' /');
             } else {
-                $api_endpoint = 'https://api.openai.com';
+                $api_endpoint = aimogen_get_openai_api_base_url();
             }
 
             $url = $api_endpoint . '/v1/vector_stores/' . $vector_store_id .
@@ -967,7 +975,7 @@ function aimogen_openai_retrieve_assistant($token, $assistant_id)
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint . '/v1/assistants/' . $assistant_id;
@@ -1073,7 +1081,7 @@ function aimogen_openai_create_vector_store($token, $name, $files = [])
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint . "/v1/vector_stores";
@@ -1189,7 +1197,7 @@ function aimogen_openai_list_vector_stores($token, $limit = 100, $order = 'desc'
             ) {
                 $api_endpoint = trim($settings['custom_endpoint'], ' /');
             } else {
-                $api_endpoint = 'https://api.openai.com';
+                $api_endpoint = aimogen_get_openai_api_base_url();
             }
 
             $url = $api_endpoint . '/v1/vector_stores?limit=' . $limit . '&order=' . $order;
@@ -1316,7 +1324,7 @@ function aimogen_openai_modify_vector_store($token, $vector_store_id, $name)
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint . "/v1/vector_stores/" . $vector_store_id;
@@ -1427,7 +1435,7 @@ function aimogen_openai_delete_vector_store($token, $vector_store_id)
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint . '/v1/vector_stores/' . $vector_store_id;
@@ -1538,7 +1546,7 @@ function aimogen_openai_delete_vector_store_file($token, $vector_store_id, $file
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint .
@@ -1650,7 +1658,7 @@ function aimogen_openai_create_vector_store_file($token, $vector_store_id, $file
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint .
@@ -1767,7 +1775,7 @@ function aimogen_openai_create_assistant_file($token, $assistant_id, $file_id)
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint .
@@ -1877,7 +1885,7 @@ function aimogen_openai_modify_thread($token, $thread_id, $vector_store_id = '')
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint . '/v1/threads/' . $thread_id;
@@ -1991,7 +1999,7 @@ function aimogen_openai_create_thread($token, $messages = array(), $vector_store
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint . '/v1/threads';
@@ -2167,7 +2175,7 @@ function aimogen_openai_create_thread_and_run($token, $assistant_id, $thread = n
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint . '/v1/threads/runs';
@@ -2318,7 +2326,7 @@ function aimogen_openai_create_message($token, $thread_id, $role, $content, $met
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint . '/v1/threads/' . $thread_id . '/messages';
@@ -2452,7 +2460,7 @@ function aimogen_openai_submit_tool_outputs_to_run($token, $thread_id, $run_id, 
         ) {
             $api_endpoint = trim($settings['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint . '/v1/threads/' . $thread_id . '/runs/' . $run_id . '/submit_tool_outputs';
@@ -2559,7 +2567,7 @@ function aimogen_openai_submit_tool_outputs_to_stream_run($token, $thread_id, $r
         }
         else
         {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
         $url = $api_endpoint . "/v1/threads/" . $thread_id . "/runs/" . $run_id . "/submit_tool_outputs";
     }
@@ -2732,7 +2740,7 @@ function aimogen_openai_retrieve_run($token, $thread_id, $run_id)
             $api_endpoint = trim($s['custom_endpoint'], ' /');
 
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint . '/v1/threads/' . $thread_id . '/runs/' . $run_id;
@@ -2892,7 +2900,7 @@ function aimogen_openai_create_run($token, $thread_id, $assistant_id, $model = n
             $api_endpoint = trim($s['custom_endpoint'], ' /');
 
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint . '/v1/threads/' . $thread_id . '/runs';
@@ -3083,7 +3091,7 @@ function aimogen_openai_create_stream_run($token, $thread_id, $assistant_id, $mo
         }
         else
         {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
         $url = $api_endpoint . "/v1/threads/" . $thread_id . "/runs";
     }
@@ -3279,7 +3287,7 @@ function aimogen_openai_create_stream_run($token, $thread_id, $assistant_id, $mo
 
             $api_endpoint = trim($s['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint .
@@ -3383,7 +3391,7 @@ function aimogen_openai_retrieve_message($token, $thread_id, $message_id)
 
             $api_endpoint = trim($s['custom_endpoint'], ' /');
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint .
@@ -3492,7 +3500,7 @@ function aimogen_openai_list_messages($token, $thread_id, $limit = 20, $order = 
             $api_endpoint = trim($s['custom_endpoint'], ' /');
 
         } else {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url();
         }
 
         $url = $api_endpoint .

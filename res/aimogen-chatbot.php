@@ -1248,7 +1248,7 @@ if($aimogen_personas->have_posts()){
                 <a class="button button-small" href="<?php echo esc_url(get_edit_post_link($aimogen_persona->ID));?>"><?php echo esc_html__("Edit", 'aimogen');?></a>
                 <button class="button button-small aimogen_duplicate_persona" id="aimogen_duplicate_persona_<?php echo esc_html($aimogen_persona->ID);?>" data-id="<?php echo esc_html($aimogen_persona->ID);?>"><?php echo esc_html__("Duplicate", 'aimogen');?></button>
                 <button class="button button-small button-link-delete aimogen_delete_persona" id="aimogen_delete_persona_<?php echo esc_html($aimogen_persona->ID);?>" delete-id="<?php echo esc_html($aimogen_persona->ID);?>"><?php echo esc_html__("Delete", 'aimogen');?></button>
-                <button class="button button-small aimogen_convert_persona" id="aimogen_convert_persona_<?php echo esc_html($aimogen_persona->ID);?>" data-id="<?php echo esc_html($aimogen_persona->ID);?>"><?php echo esc_html__("Convert to AI Assistant", 'aimogen');?></button>
+                <button class="button button-small aimogen_convert_persona" id="aimogen_convert_persona_<?php echo esc_html($aimogen_persona->ID);?>" data-id="<?php echo esc_html($aimogen_persona->ID);?>" disabled aria-disabled="true" title="<?php echo esc_attr__('Converting would create a new Assistant, which is disabled.', 'aimogen'); ?>"><?php echo esc_html__("Convert to Assistant Disabled", 'aimogen');?></button>
                 </div>
             </td>
             </tr>

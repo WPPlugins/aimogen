@@ -4336,6 +4336,11 @@ function aimogen_assistants()
     if ( ! current_user_can('edit_posts') ) {
         wp_send_json_error( array( 'message' => 'Unauthorized' ), 403 );
     }
+    if(defined('AIMOGEN_ASSISTANTS_API_RETIRED') && AIMOGEN_ASSISTANTS_API_RETIRED)
+    {
+        $aimogen_result['msg'] = 'New AI Assistant creation is disabled because OpenAI retired the Assistants API. Existing Assistant selections automatically use the default model.';
+        wp_send_json($aimogen_result);
+    }
     $token = '';
     $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
     if (isset($aimogen_Main_Settings['app_id']) && trim($aimogen_Main_Settings['app_id']) != '') 
@@ -7124,6 +7129,14 @@ function aimogen_create_thread()
 {
     $aimogen_result = array('status' => 'error', 'msg' => 'Something went wrong with assistant thread creation');
 	check_ajax_referer('openai-ajax-nonce', 'nonce');
+    if(defined('AIMOGEN_ASSISTANTS_API_RETIRED') && AIMOGEN_ASSISTANTS_API_RETIRED)
+    {
+        $aimogen_result['status'] = 'success';
+        $aimogen_result['data'] = '';
+        $aimogen_result['msg'] = 'Assistants API thread creation skipped; the default model will be used.';
+        wp_send_json($aimogen_result);
+        wp_die();
+    }
     $assistant_id = isset($_POST['assistantid']) ? sanitize_text_field( wp_unslash($_POST['assistantid'])) : '';
     $file_data = isset($_POST['file_data']) ? sanitize_text_field( wp_unslash($_POST['file_data'])) : '';
     if(empty($assistant_id))

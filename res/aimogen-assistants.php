@@ -97,6 +97,7 @@ return;
     }
 ?>
 <div class="wp-header-end"></div>
+<h1 class="cr_red"><?php echo esc_html__("OpenAI retired the Assistants API on 26th August 2026. New Assistant creation is disabled, and existing Assistant selections automatically use Aimogen's default model.", 'aimogen');?></h1>
 <div class="aimogen-admin-shell">
 <div class="aimogen-admin-hero">
       <div class="aimogen-admin-identity">
@@ -243,8 +244,8 @@ $aimogenMaxFileSize = wp_max_upload_size();
         <button href="#" id="aimogen_sync_assistants" class="page-title-action button-primary"><?php
         echo esc_html__("Import Assistants From OpenAI", 'aimogen');
         ?></button>
-        <button id="aimogen_manage_assistants" class="page-title-action button-primary"><?php
-        echo esc_html__("Add New Assistant", 'aimogen');
+        <button id="aimogen_manage_assistants" class="page-title-action button-primary" disabled aria-disabled="true" title="<?php echo esc_attr__('OpenAI retired the Assistants API. New Assistant creation is disabled.', 'aimogen'); ?>"><?php
+        echo esc_html__("Assistant Creation Disabled", 'aimogen');
         ?></button>
         <button id="aimogen_backup_assistants" class="page-title-action button-primary"><?php
         echo esc_html__("Backup/Restore Assistants", 'aimogen');
@@ -368,7 +369,7 @@ $date_url = add_query_arg(
                 }
                 ?>
                 <button class="button button-small aimogen_sync_assistant" id="aimogen_sync_assistant_<?php echo esc_html($aimogen_assistant->ID);?>" sync-id="<?php echo esc_html($aimogen_assistant->ID);?>"><?php echo esc_html__("Sync", 'aimogen');?></button>
-                <button class="button button-small aimogen_duplicate_assistant" id="aimogen_duplicate_assistant_<?php echo esc_html($aimogen_assistant->ID);?>" dup-id="<?php echo esc_html($aimogen_assistant->ID);?>"><?php echo esc_html__("Duplicate", 'aimogen');?></button>
+                <button class="button button-small aimogen_duplicate_assistant" id="aimogen_duplicate_assistant_<?php echo esc_html($aimogen_assistant->ID);?>" dup-id="<?php echo esc_html($aimogen_assistant->ID);?>" disabled aria-disabled="true" title="<?php echo esc_attr__('Duplicating would create a new Assistant, which is disabled.', 'aimogen'); ?>"><?php echo esc_html__("Duplicate Disabled", 'aimogen');?></button>
                 <button class="button button-small aimogen_edit_assistant" id="aimogen_edit_assistant_<?php echo esc_html($aimogen_assistant->ID);?>" edit-id="<?php echo esc_html($aimogen_assistant->ID);?>"><?php echo esc_html__("Edit", 'aimogen');?></button>
                 <button class="button button-small button-link-delete aimogen_delete_assistant" id="aimogen_delete_assistant_<?php echo esc_html($aimogen_assistant->ID);?>" delete-id="<?php echo esc_html($aimogen_assistant->ID);?>"><?php echo esc_html__("Delete", 'aimogen');?></button>
                 <button class="button button-small aimogen_convert_assistant" id="aimogen_convert_assistant_<?php echo esc_html($aimogen_assistant->ID);?>" conv-id="<?php echo esc_html($aimogen_assistant->ID);?>"><?php echo esc_html__("Convert To Persona", 'aimogen');?></button>
@@ -463,7 +464,7 @@ $aimogenMaxFileSize = wp_max_upload_size();
         </tr>
         <tr>
             <td colspan="2">
-                <button class="button button-primary aimogen_block_input" id="aimogen_assistant_button"><?php echo esc_html__("Import Assistants From File", 'aimogen');?></button><br>
+                <button class="button button-primary aimogen_block_input" id="aimogen_assistant_button" disabled aria-disabled="true" title="<?php echo esc_attr__('Restoring Assistants would call the retired Assistants API.', 'aimogen'); ?>"><?php echo esc_html__("Assistant Restore Disabled", 'aimogen');?></button><br>
                 <p class="cr_center"><?php
         echo esc_html__("Maximum upload file size", 'aimogen');
         ?>: <?php echo esc_html(size_format($aimogenMaxFileSize));?>
@@ -506,7 +507,7 @@ $aimogenMaxFileSize = wp_max_upload_size();
         <tbody>
         <tr>
             <td colspan="2">
-                <button class="button button-primary aimogen_block_input" id="aimogen_assistant_default_button"><?php echo esc_html__("Import Default Assistants", 'aimogen');?></button><br>
+                <button class="button button-primary aimogen_block_input" id="aimogen_assistant_default_button" disabled aria-disabled="true" title="<?php echo esc_attr__('Importing defaults would create new Assistants, which is disabled.', 'aimogen'); ?>"><?php echo esc_html__("Default Assistant Import Disabled", 'aimogen');?></button><br>
             </td>
         </tr>
         </tbody>

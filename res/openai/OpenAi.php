@@ -35,6 +35,13 @@ class OpenAi
             "Content-Type" => $this->contentTypes["application/json"],
             "Authorization" => "Bearer $OPENAI_API_KEY",
         ];
+
+        if (function_exists('\\aimogen_get_openai_api_base_url')) {
+            $openaiApiBaseUrl = \aimogen_get_openai_api_base_url();
+            if ($openaiApiBaseUrl !== Url::ORIGIN) {
+                $this->customUrl = $openaiApiBaseUrl;
+            }
+        }
     }
 
     /**

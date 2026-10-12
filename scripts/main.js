@@ -679,6 +679,7 @@ jQuery(document).ready(function () {
             jQuery(".azurehide").show();
             jQuery(".openhide").hide();
             jQuery(".customhide").hide();
+            jQuery(".openai-processing-region-row").hide();
             jQuery("#apilinks").html("<a href='https://portal.azure.com/?microsoft_azure_marketplace_ItemHideKey=microsoft_openai_tip#home' target='_blank'>Azure</a>");
         }
         else
@@ -688,6 +689,7 @@ jQuery(document).ready(function () {
                 jQuery(".azurehide").hide();
                 jQuery(".openhide").hide();
                 jQuery(".customhide").show();
+                jQuery(".openai-processing-region-row").hide();
                 jQuery("#apilinks").html("OpenAI Compatible");
             }
             else
@@ -695,6 +697,7 @@ jQuery(document).ready(function () {
                 jQuery(".azurehide").hide();
                 jQuery(".openhide").show();
                 jQuery(".customhide").hide();
+                jQuery(".openai-processing-region-row").show();
                 jQuery("#apilinks").html("<a href='https://platform.openai.com/api-keys' target='_blank'>OpenAI</a>&nbsp;/&nbsp;<a href='https://aiomaticapi.com/api-keys/' target='_blank'>AimogenAPI</a>");
             }
         }
@@ -704,6 +707,7 @@ jQuery(document).ready(function () {
         jQuery(".azurehide").show();
         jQuery(".openhide").hide();
         jQuery(".customhide").hide();
+        jQuery(".openai-processing-region-row").hide();
         jQuery("#apilinks").html("<a href='https://portal.azure.com/?microsoft_azure_marketplace_ItemHideKey=microsoft_openai_tip#home' target='_blank'>Azure</a>");
     }
     else
@@ -713,6 +717,7 @@ jQuery(document).ready(function () {
             jQuery(".azurehide").hide();
             jQuery(".openhide").hide();
             jQuery(".customhide").show();
+            jQuery(".openai-processing-region-row").hide();
             jQuery("#apilinks").html("OpenAI Compatible");
         }
         else
@@ -720,6 +725,7 @@ jQuery(document).ready(function () {
             jQuery(".azurehide").hide();
             jQuery(".openhide").show();
             jQuery(".customhide").hide();
+            jQuery(".openai-processing-region-row").show();
             jQuery("#apilinks").html("<a href='https://platform.openai.com/api-keys' target='_blank'>OpenAI</a>&nbsp;/&nbsp;<a href='https://aiomaticapi.com/api-keys/' target='_blank'>AimogenAPI</a>");
         }
     }

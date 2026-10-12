@@ -1,5 +1,101 @@
 <?php
 defined('ABSPATH') or die();
+
+function aimogen_is_openai_astra_model($model)
+{
+    return is_string($model) && preg_match('/(^|\/)gpt-6-astra(?:$|[\s:\/-])/i', $model) === 1;
+}
+
+function aimogen_normalize_astra_reasoning_effort($reasoning)
+{
+    $reasoning = is_string($reasoning) ? strtolower(trim($reasoning)) : '';
+    if($reasoning === '' || $reasoning === 'none' || $reasoning === 'minimal')
+    {
+        return 'low';
+    }
+    return $reasoning;
+}
+
+function aimogen_filter_astra_openai_request_options(array $opts)
+{
+    foreach(array('temperature', 'top_p', 'logprobs', 'top_logprobs') as $key)
+    {
+        unset($opts[$key]);
+    }
+    if(isset($opts['reasoning']) && is_array($opts['reasoning']))
+    {
+        $opts['reasoning']['effort'] = aimogen_normalize_astra_reasoning_effort($opts['reasoning']['effort'] ?? '');
+    }
+    elseif(array_key_exists('reasoning.effort', $opts))
+    {
+        $opts['reasoning.effort'] = aimogen_normalize_astra_reasoning_effort($opts['reasoning.effort']);
+    }
+    return $opts;
+}
+
+function aimogen_get_astra_long_context_price_multiplier($input_tokens)
+{
+    return ((float) $input_tokens > 272000) ? 1.5 : 1.0;
+}
+
+function aimogen_is_non_retryable_astra_error($error)
+{
+    return is_string($error) && stripos($error, 'misalignment_policy_violation') !== false;
+}
+
+/**
+ * Return the configured OpenAI processing region.
+ *
+ * Regional processing is opt-in. Missing, invalid, Azure, and custom-provider
+ * settings all retain the legacy global OpenAI endpoint behavior.
+ *
+ * @param array|false|null $settings Optional Aimogen main settings.
+ * @return string One of: default, us, eu.
+ */
+function aimogen_get_openai_processing_region($settings = null)
+{
+    if (!is_array($settings)) {
+        $settings = get_option('aimogen_Main_Settings', array());
+    }
+
+    if (!is_array($settings)) {
+        $settings = array();
+    }
+
+    if (isset($settings['api_selector']) && $settings['api_selector'] !== '' && $settings['api_selector'] !== 'openai') {
+        return 'default';
+    }
+
+    $region = isset($settings['openai_processing_region']) ? trim($settings['openai_processing_region']) : 'default';
+
+    if (!in_array($region, array('default', 'us', 'eu'), true)) {
+        return 'default';
+    }
+
+    return $region;
+}
+
+/**
+ * Resolve the base URL for direct OpenAI API requests.
+ *
+ * @param array|false|null $settings Optional Aimogen main settings.
+ * @return string OpenAI API origin without the /v1 suffix.
+ */
+function aimogen_get_openai_api_base_url($settings = null)
+{
+    $region = aimogen_get_openai_processing_region($settings);
+
+    if ($region === 'us') {
+        return 'https://us.api.openai.com';
+    }
+
+    if ($region === 'eu') {
+        return 'https://eu.api.openai.com';
+    }
+
+    return 'https://api.openai.com';
+}
+
 require_once (dirname(__FILE__) . "/aimogen-generators.php");
 $aimogen_language_by_locale = array(
 'af_NA' => "Afrikaans (Namibia)",
@@ -9516,7 +9612,7 @@ function aimogen_is_perplexity_model($model)
 }
 function aimogen_is_google_chat_model($model)
 {
-    $modellist = AIMOGEN_GOOGLE_CHAT_MODELS;
+    $modellist = array_merge(array('gemini-3.8-flash'), AIMOGEN_GOOGLE_CHAT_MODELS);
     if(in_array($model, $modellist))
     {
         return true;
@@ -9683,7 +9779,7 @@ function aimogen_is_huggingface_model($model)
 }
 function aimogen_is_google_model($model)
 {
-    if(in_array($model, AIMOGEN_GOOGLE_MODELS))
+    if($model === 'gemini-3.8-flash' || in_array($model, AIMOGEN_GOOGLE_MODELS))
     {
         return true;
     }
@@ -9775,7 +9871,7 @@ function aimogen_is_gpt5_model($model)
 }
 function aimogen_some_params_not_supported($model)
 {
-    if($model == 'gpt-4o-mini-search-preview' || $model == 'gpt-4o-search-preview' || $model == 'gpt-5.2-pro-2025-12-11' || $model == 'gpt-5.2-pro' || $model == 'gpt-5.4-pro' || $model == 'gpt-5.5-pro' || $model == 'gpt-5.5' || $model == 'gpt-5.6-luna' || $model == 'gpt-5.6-terra' || $model == 'gpt-5.6-sol')
+    if($model == 'gpt-4o-mini-search-preview' || $model == 'gpt-4o-search-preview' || $model == 'gpt-5.2-pro-2025-12-11' || $model == 'gpt-5.2-pro' || $model == 'gpt-5.4-pro' || $model == 'gpt-5.5-pro' || $model == 'gpt-5.5' || $model == 'gpt-5.6-luna' || $model == 'gpt-5.6-terra' || $model == 'gpt-5.6-sol' || $model == 'gpt-6-astra')
     {
         return true;
     }
@@ -9891,6 +9987,10 @@ function aimogen_is_chatgpt_5_model($model)
     {
         return true;
     }
+    elseif($model == 'gpt-6-astra')
+    {
+        return true;
+    }
     elseif($model == 'gpt-5.6-luna')
     {
         return true;
@@ -9980,7 +10080,7 @@ function aimogen_get_all_models_claude($reverse = false)
 }
 function aimogen_get_all_models($reverse = false)
 {
-    $all_models = array();
+    $all_models = array('gpt-6-astra');
     $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
     if(!function_exists('is_plugin_active'))
     {
@@ -10043,7 +10143,7 @@ function aimogen_get_all_models($reverse = false)
     }
     if(isset($aimogen_Main_Settings['app_id_google']) && !empty(trim($aimogen_Main_Settings['app_id_google'])))
     {
-        $all_models = array_merge(AIMOGEN_GOOGLE_MODELS, $all_models);
+        $all_models = array_merge(array('gemini-3.8-flash'), AIMOGEN_GOOGLE_MODELS, $all_models);
     }
     if(isset($aimogen_Main_Settings['custom_models']) && !empty(trim($aimogen_Main_Settings['custom_models'])) && isset($aimogen_Main_Settings['api_selector']) && $aimogen_Main_Settings['api_selector'] == 'custom')
     {
@@ -10183,6 +10283,7 @@ function aimogen_list_models_google(&$error)
 function aimogen_get_all_vision_models()
 {
     $all_models = AIMOGEN_MODELS_VISION;
+    array_unshift($all_models, 'gpt-6-astra');
     $all_models = array_merge($all_models, AIMOGEN_MODELS_OLLAMA_VISION);
     $openrouter = aimogen_get_openrouter_models();
     if($openrouter !== false)
@@ -10196,16 +10297,17 @@ function aimogen_get_all_vision_models()
     $all_models = array_merge($all_models, aimogen_get_vision_groq_models());
     $all_models = array_merge($all_models, aimogen_get_vision_xai_models());
     $all_models = array_merge($all_models, AIMOGEN_VISION_CLAUDE_MODELS);
-    $all_models = array_merge($all_models, AIMOGEN_GOOGLE_VISION_MODELS);
+    $all_models = array_merge(array('gemini-3.8-flash'), $all_models, AIMOGEN_GOOGLE_VISION_MODELS);
     return $all_models;
 }
 function aimogen_get_all_models_function()
 {
     $all_models = AIMOGEN_FUNCTION_CALLING_MODELS;
+    array_unshift($all_models, 'gpt-6-astra');
     $all_models = array_merge($all_models, AIMOGEN_OLLAMA_FUNCTION_CALLING_MODELS);
     $all_models = array_merge($all_models, AIMOGEN_GROQ_FUNCTION_CALLING_MODELS);
     $all_models = array_merge($all_models, AIMOGEN_XAI_FUNCTION_CALLING_MODELS);
-    $all_models = array_merge($all_models, AIMOGEN_GOOGLE_FUNCTION_CALLING_MODELS);
+    $all_models = array_merge($all_models, array('gemini-3.8-flash'), AIMOGEN_GOOGLE_FUNCTION_CALLING_MODELS);
     return $all_models;
 }
 function aimogen_getPlaylistIdFromUrl($url) 

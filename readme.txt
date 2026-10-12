@@ -5,7 +5,7 @@ Tags: ai, chatbot, openai, claude, content generator
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,4 +210,9 @@ Security fixes
 Updated available model list
 
 = 1.0.8 =
-Added a connector API which allows other products to use Aimogen
+Updates and fixes for detected issues
+
+= 1.0.9 =
+Added support for Anthropic Claude Fable 5.1
+Added support for Google gemini-3.8-flash
+Added support for OpenAI gpt-6-astra

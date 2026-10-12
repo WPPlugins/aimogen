@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aimogen Free &ndash; Documentation</title>
+<meta name="description" content="User documentation for the Aimogen Free WordPress plugin: installation, setup, AI providers, models, content creation, content editing, chatbot, assistants, shortcodes and troubleshooting.">
+<style>
+  :root {
+    --text: #1f2328;
+    --muted: #57606a;
+    --line: #d8dee4;
+    --bg: #ffffff;
+    --soft: #f6f8fa;
+    --accent: #0b5cad;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.page-head { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 8px; line-height: 1.25; }
+  h2 { font-size: 1.5rem; margin: 44px 0 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.15rem; margin: 26px 0 8px; }
+  h4 { font-size: 1rem; margin: 20px 0 6px; }
+  p, ul, ol, table { margin: 0 0 14px; }
+  ul, ol { padding-left: 24px; }
+  li { margin-bottom: 5px; }
+  a { color: var(--accent); }
+  code {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 14px;
+    overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; font-size: 0.88em; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; font-size: 0.95rem; }
+  th { background: var(--soft); }
+  .table-scroll { overflow-x: auto; margin-bottom: 14px; }
+  .note {
+    background: var(--soft);
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    margin: 0 0 16px;
+  }
+  .note p:last-child { margin-bottom: 0; }
+  nav.toc {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px 20px;
+  }
+  nav.toc h2 { border: 0; margin: 0 0 8px; padding: 0; font-size: 1.15rem; }
+  nav.toc ol { margin-bottom: 0; }
+  .muted { color: var(--muted); }
+  .path { white-space: nowrap; }
+  footer.page-foot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="page-head">
+  <h1>Aimogen Free &ndash; Documentation</h1>
+  <p class="muted">User manual for the free version of the Aimogen WordPress plugin (AI content writer, content editor, chatbot and AI assistants).</p>
+</header>
+
+<nav class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#overview">Aimogen Overview</a></li>
+    <li><a href="#installation">Installation</a></li>
+    <li><a href="#setup">Initial Setup</a></li>
+    <li><a href="#providers">AI Providers</a></li>
+    <li><a href="#models">Models</a></li>
+    <li><a href="#features">Main Aimogen Features</a>
+      <ul>
+        <li><a href="#content-creator">AI Content Creator</a></li>
+        <li><a href="#content-editor">AI Content Editor</a></li>
+        <li><a href="#writer">AI Writer in the Classic Editor</a></li>
+        <li><a href="#assistants">AI Assistants</a></li>
+        <li><a href="#logs">Logs &amp; Info</a></li>
+      </ul>
+    </li>
+    <li><a href="#chatbot">Chatbot</a></li>
+    <li><a href="#shortcodes">Shortcodes</a></li>
+    <li><a href="#prompts">Prompt Configuration and Placeholders</a></li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#free-vs-pro">Free vs Aimogen Pro</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#videos">Video Tutorials</a></li>
+    <li><a href="#links">Useful Links</a></li>
+  </ol>
+</nav>
+
+<h2 id="overview">1. Aimogen Overview</h2>
+
+<p>Aimogen is a WordPress plugin that connects your site to AI providers such as OpenAI, Anthropic, Google, Groq, OpenRouter and others, using your own API keys. Everything happens inside the WordPress admin area &ndash; there is no separate dashboard and no external account tied to the plugin itself.</p>
+
+<p>With Aimogen Free you can:</p>
+
+<ul>
+  <li>Generate a complete post &ndash; title, headings, body content, excerpt and custom fields &ndash; from a single topic.</li>
+  <li>Rewrite and edit existing post titles and post content with AI instructions you define, either one post at a time, automatically on publish, or in bulk over an existing set of posts.</li>
+  <li>Use AI writing tools directly inside the Classic Editor toolbar (summarize, rewrite, fix grammar, translate, continue text, generate an image, and more).</li>
+  <li>Add an AI chatbot to your site through a shortcode or by injecting it globally, with configurable personas, appearance and display rules.</li>
+  <li>Create OpenAI AI Assistants with their own instructions and uploaded knowledge files, and use them for content editing or as the chatbot brain.</li>
+</ul>
+
+<p>Aimogen was previously named <strong>Aiomatic</strong>. Older tutorials, knowledge base articles and support pages may still use the Aiomatic name; the concepts and screens described there generally still apply.</p>
+
+<h2 id="installation">2. Installation</h2>
+
+<h3>Install from the WordPress admin</h3>
+
+<ol>
+  <li>In your WordPress dashboard, go to <strong>Plugins &rarr; Add New</strong>.</li>
+  <li>Search for <strong>Aimogen</strong>.</li>
+  <li>Click <strong>Install Now</strong>, then <strong>Activate</strong>.</li>
+</ol>
+
+<h3>Install manually</h3>
+
+<ol>
+  <li>Download the plugin from the <a href="https://wordpress.org/plugins/aimogen/" target="_blank" rel="noopener">official plugin page</a>.</li>
+  <li>Upload the plugin folder to <code class="path">/wp-content/plugins/aimogen/</code>, or use <strong>Plugins &rarr; Add New &rarr; Upload Plugin</strong>.</li>
+  <li>Activate the plugin from the <strong>Plugins</strong> menu.</li>
+</ol>
+
+<h3>Where the settings appear</h3>
+
+<p>After activation a top-level <strong>Aimogen</strong> menu appears in the WordPress admin sidebar, containing:</p>
+
+<ul>
+  <li><strong>Settings</strong> &ndash; API keys and general plugin behaviour</li>
+  <li><strong>AI Content Creator</strong> &ndash; generate a new post from a topic</li>
+  <li><strong>AI Content Editor</strong> &ndash; rewrite and edit existing content</li>
+  <li><strong>AI Chatbot</strong> &ndash; configure the chatbot</li>
+  <li><strong>AI Assistants</strong> &ndash; manage OpenAI assistants and their files</li>
+  <li><strong>Logs &amp; Info</strong> &ndash; activity logs and system information</li>
+</ul>
+
+<p>All Aimogen admin screens require the <code>manage_options</code> capability, so by default only administrators can see them.</p>
+
+<h3>Requirements</h3>
+
+<div class="table-scroll">
+<table>
+  <tr><th>Requirement</th><th>Value</th></tr>
+  <tr><td>WordPress</td><td>5.0 or newer</td></tr>
+  <tr><td>PHP</td><td>7.0 or newer</td></tr>
+  <tr><td>Outgoing HTTP requests</td><td>Your server must be able to reach the AI provider APIs</td></tr>
+  <tr><td>AI provider account</td><td>At least one API key of your own</td></tr>
+</table>
+</div>
+
+<p>Requests to AI providers use a generous timeout (160 seconds for the larger calls), so your server should allow PHP execution to run at least that long for the heavier generation features.</p>
+
+<h2 id="setup">3. Initial Setup</h2>
+
+<p>Aimogen does nothing until it has an API key. The minimum setup is:</p>
+
+<ol>
+  <li>Go to <strong>Aimogen &rarr; Settings</strong> and open the <strong>API Keys</strong> tab.</li>
+  <li>Leave <strong>Main API Service Provider Selector</strong> on <em>OpenAI / AimogenAPI</em> unless you use Microsoft Azure or a custom OpenAI-compatible endpoint.</li>
+  <li>Paste your key into the <strong>OpenAI / AimogenAPI API Keys</strong> field. This field is marked as required &ndash; several features check it before they will run. You can paste more than one key, one per line.</li>
+  <li>Optionally add keys for other providers further down the same tab (Anthropic Claude, Google AI Studio, Groq, xAI, Perplexity, NVIDIA, OpenRouter, HuggingFace, Ollama).</li>
+  <li>Click <strong>Save Settings</strong>.</li>
+  <li>Test it: open <strong>Aimogen &rarr; AI Content Creator</strong>, type a topic such as <em>“benefits of morning walks”</em> and click <strong>Generate Title</strong>. If a title comes back, the connection works.</li>
+</ol>
+
+<div class="note">
+  <p><strong>Model selection comes after the keys.</strong> Model dropdowns throughout the plugin are built from the keys you have saved. If you add an Anthropic key but do not save, no Claude models will appear in the lists.</p>
+</div>
+
+<h2 id="providers">4. AI Providers</h2>
+
+<p>All provider API keys are entered in one place: <strong>Aimogen &rarr; Settings &rarr; API Keys</strong>. Each provider has its own field, and each field accepts multiple keys, one per line. When several keys are present for a provider, Aimogen picks one per request, which helps spread usage across keys.</p>
+
+<h3>Main API service</h3>
+
+<p>The <strong>Main API Service Provider Selector</strong> at the top of the tab decides how the primary (OpenAI-style) endpoint is reached:</p>
+
+<ul>
+  <li><strong>OpenAI / AimogenAPI</strong> &ndash; the default. Uses the standard OpenAI API endpoint with the key from the <em>OpenAI / AimogenAPI API Keys</em> field.</li>
+  <li><strong>Microsoft Azure</strong> &ndash; reveals extra fields for the Azure endpoint URL, API versions (separate versions for text, embeddings, images, assistants and batch) and per-model deployment names.</li>
+  <li><strong>Custom OpenAI Compatible API</strong> &ndash; reveals a base URL field plus an <strong>Additional AI Model List</strong> box where you type the model names your endpoint offers, one per line. Those names then show up in the model dropdowns.</li>
+</ul>
+
+<h3>Additional providers</h3>
+
+<div class="table-scroll">
+<table>
+  <tr>
+    <th>Provider</th>
+    <th>Field in the API Keys tab</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td>OpenAI / AimogenAPI</td>
+    <td>OpenAI / AimogenAPI API Keys</td>
+    <td>Required for AI Assistants, for image generation in the Classic Editor toolbar, and treated as the plugin's main key. An optional <em>OpenAI Organization ID</em> field is available below it.</td>
+  </tr>
+  <tr>
+    <td>Anthropic Claude</td>
+    <td>Anthropic Claude API Keys</td>
+    <td>Adds the Claude models to the model dropdowns.</td>
+  </tr>
+  <tr>
+    <td>Google AI Studio</td>
+    <td>Google AI Studio AI API Keys</td>
+    <td>Adds the Gemini and Gemma models.</td>
+  </tr>
+  <tr>
+    <td>Groq</td>
+    <td>Groq AI API Keys</td>
+    <td>Adds the Groq-hosted open models.</td>
+  </tr>
+  <tr>
+    <td>xAI</td>
+    <td>xAI API Keys</td>
+    <td>Adds the Grok models.</td>
+  </tr>
+  <tr>
+    <td>Perplexity</td>
+    <td>Perplexity AI API Keys</td>
+    <td>Adds the Sonar models.</td>
+  </tr>
+  <tr>
+    <td>NVIDIA</td>
+    <td>Nvidia AI API Keys</td>
+    <td>Adds the models hosted on NVIDIA's build platform.</td>
+  </tr>
+  <tr>
+    <td>OpenRouter</td>
+    <td>OpenRouter AI API Keys</td>
+    <td>The model list is fetched live from OpenRouter, so it reflects whatever OpenRouter currently offers.</td>
+  </tr>
+  <tr>
+    <td>HuggingFace</td>
+    <td>HuggingFace AI API Keys</td>
+    <td>Uses the model list stored for your account.</td>
+  </tr>
+  <tr>
+    <td>Ollama</td>
+    <td>Server URL (One Per Line)</td>
+    <td>No API key &ndash; you enter the URL of your own Ollama server. Its installed models are read from that server, so it must be reachable from your WordPress host.</td>
+  </tr>
+</table>
+</div>
+
+<p>The API Keys tab also contains an <strong>Alternative AI Image Generator API Settings</strong> group with fields for Stability.AI, GoAPI.AI (Midjourney), Replicate and Ideogram. These fields store keys for image services used by the wider Aimogen feature set; the image generation available in Aimogen Free (the Classic Editor image action) uses the OpenAI image endpoint.</p>
+
+<h3>API costs</h3>
+
+<div class="note">
+  <p>Aimogen does not sell AI usage. Every request is billed by the provider whose key you entered &ndash; OpenAI, Anthropic, Google, Groq, OpenRouter, xAI, Perplexity, NVIDIA and so on. You get your keys directly from those providers and you pay them directly, according to their own current pricing and terms. The plugin has no control over those prices and no share in them. Review your provider's usage dashboard regularly, especially if you enable automatic or bulk editing.</p>
+</div>
+
+<h2 id="models">5. Models</h2>
+
+<p>Aimogen does not ask you to choose a provider per feature. Instead, each feature has a <strong>model</strong> dropdown, and the provider is derived from the model you pick. The model list is assembled from every provider whose key (or server URL) you have saved, so the same dropdown can contain OpenAI, Claude, Gemini, Groq, Grok, Sonar, OpenRouter, HuggingFace, Ollama and your own custom model names side by side.</p>
+
+<p>Entries in the dropdowns are annotated to help you choose:</p>
+
+<ul>
+  <li><code>[Vision]</code> &ndash; the model can also process images.</li>
+  <li><code>[Tools]</code> &ndash; the model supports function/tool calling.</li>
+  <li><code>(OpenAI)</code>, <code>(Anthropic)</code>, <code>(Google)</code>, <code>(Groq)</code>, <code>(xAI)</code>, <code>(PerplexityAI)</code>, <code>(Nvidia)</code>, <code>(OpenRouter)</code>, <code>(HuggingFace)</code>, <code>(Ollama)</code>, <code>(OpenAI Compatible)</code> &ndash; which service the request will be sent to.</li>
+</ul>
+
+<p>Model groups currently bundled with the plugin include the OpenAI GPT and o-series models, Anthropic Claude models, Google Gemini and Gemma models, xAI Grok models, Groq-hosted open models (Llama, Qwen, Kimi, GPT-OSS and others), Perplexity Sonar models, and NVIDIA-hosted models. The plugin default model is <code>gpt-5-mini</code>.</p>
+
+<div class="note">
+  <p><strong>Model availability changes.</strong> Providers add, rename and retire models on their own schedule, and your account may not have access to every model in a list. If a model returns an error, pick a different one. OpenRouter and Ollama model lists are read live, so they always match what those services expose to you. Newer bundled model names arrive with plugin updates.</p>
+</div>
+
+<h2 id="features">6. Main Aimogen Features</h2>
+
+<h3 id="content-creator">6.1 AI Content Creator</h3>
+
+<p><strong>Where:</strong> Aimogen &rarr; AI Content Creator</p>
+
+<p>This screen turns a topic into a full WordPress post. You enter a topic in the sidebar and either generate one piece at a time or click <strong>Generate All</strong> to run the whole chain.</p>
+
+<h4>How to use it</h4>
+
+<ol>
+  <li>Type your subject in the <strong>Topic</strong> box.</li>
+  <li>Click <strong>Generate Title</strong> to get a title only, or <strong>Generate All</strong> to produce title, headings, content and excerpt in sequence.</li>
+  <li>Review and edit the generated fields directly on the page.</li>
+  <li>Click <strong>Publish</strong>. The post is created as a draft and a dialog offers to open it in the editor or to keep generating.</li>
+</ol>
+
+<h4>Post options</h4>
+
+<p>Before publishing you can set the post type (any public type on your site), status, sticky flag, author, publish date, categories, tags and a featured image chosen from your existing media library.</p>
+
+<h4>Content options</h4>
+
+<ul>
+  <li><strong>Language</strong> &ndash; the output language, chosen from a long list of supported languages.</li>
+  <li><strong>Writing Style</strong> and <strong>Writing Tone</strong> &ndash; free text fields with suggestion lists (Informative, Academic, Persuasive, Casual and many more). You may type your own value.</li>
+  <li><strong>Sections</strong> and <strong>Paragraphs</strong> &ndash; how many headings the article should have and how many paragraphs go under each heading.</li>
+  <li><strong>Excerpt</strong> &ndash; whether to generate a post excerpt.</li>
+  <li><strong>Custom Fields</strong> &ndash; generate the value of a named custom field and attach it to the post.</li>
+</ul>
+
+<h4>AI options</h4>
+
+<ul>
+  <li><strong>Model</strong> &ndash; which AI model performs the generation.</li>
+  <li><strong>Assistant</strong> &ndash; optionally use one of your AI Assistants instead of a plain model.</li>
+  <li><strong>Temperature</strong> and <strong>Max tokens</strong> &ndash; see <a href="#settings">Settings</a> for what these do.</li>
+</ul>
+
+<h4>Prompts and templates</h4>
+
+<p>Each stage (title, sections, content, excerpt, custom fields) has its own editable prompt with placeholders &ndash; see <a href="#prompts">Prompt Configuration</a>. Once you have a setup you like, use the template buttons at the bottom to <strong>save</strong>, <strong>load</strong>, <strong>delete</strong>, <strong>import</strong> or <strong>export</strong> it. Templates are stored per WordPress user account, so each editor keeps their own.</p>
+
+<h4>Limitations</h4>
+
+<ul>
+  <li>The screen generates one post at a time. Bulk post generation is not part of the free version.</li>
+  <li>The featured image is picked from the media library; it is not generated on this screen.</li>
+</ul>
+
+<h3 id="content-editor">6.2 AI Content Editor</h3>
+
+<p><strong>Where:</strong> Aimogen &rarr; AI Content Editor</p>
+
+<p>This screen rewrites content that already exists on your site. It has three tabs.</p>
+
+<h4>Editing Template Manager</h4>
+
+<p>This is where you define <em>what</em> the AI should do. The settings here are used by both of the other tabs.</p>
+
+<ul>
+  <li><strong>Enable AI Content Rewriting</strong> &ndash; the master switch. Nothing else runs while this is disabled.</li>
+  <li><strong>Enable Post Title Editing</strong> plus an instruction box for the title, and an option to <strong>rewrite the post URL</strong> to match the new title.</li>
+  <li><strong>Enable Post Content Editing</strong> plus an instruction box for the body.</li>
+  <li><strong>AI Model To Use For Post Content Editing</strong> and <strong>&hellip; For Post Title Editing</strong> &ndash; these can be different models, which is useful when titles are cheap and bodies are expensive.</li>
+  <li><strong>AI Assistant Name</strong> &ndash; use an assistant instead of a model. Assistants are OpenAI-only.</li>
+</ul>
+
+<p>Write the instruction as a command, not as a template &ndash; the post content is appended automatically at processing time, so you should not add <code>%%post_content%%</code> yourself. Example: <em>“Rewrite the following article so it is easier to read, keep all HTML tags intact and do not change any headings.”</em></p>
+
+<h4>Automatic Content Editing</h4>
+
+<p>Runs the editing template automatically when a post reaches a chosen state.</p>
+
+<ul>
+  <li><strong>Automatically Process Posts When They Are</strong> &ndash; Published, Drafted or Pending.</li>
+  <li><strong>Delay Article Editing By (Seconds)</strong> &ndash; a pause before processing, which helps when the block editor saves a post in several steps.</li>
+  <li><strong>Use Async Posting Method</strong> &ndash; process in the background instead of blocking the save.</li>
+  <li>A legacy settings group lets you restrict automatic editing by post type (posts, pages, custom post types), category, tag, author ID, custom field value, featured image state and SEO description state.</li>
+</ul>
+
+<h4>Existing Content Editing</h4>
+
+<p>Applies the editing template to posts already on your site, either on demand or on a schedule.</p>
+
+<ul>
+  <li><strong>Manually Run Post Editing Now</strong> &ndash; choose <em>Simulate Post Editing</em> first. Simulation shows you which posts would be affected without changing anything.</li>
+  <li><strong>Automatic Editing Of Existing Posts</strong> &ndash; disabled, or on a WordPress cron schedule from hourly up to monthly, with intervals down to every 10 minutes. An optional secret word can be used to trigger a run by URL.</li>
+  <li><strong>Bulk AI Editing Settings</strong> &ndash; maximum posts per run, delay between requests in milliseconds, and <strong>Don't Process Same Post Twice</strong> with an optional custom field name used to mark processed posts.</li>
+  <li><strong>Which Posts Should Bulk AI Editing Affect</strong> &ndash; a full query builder: author IDs or names, category and tag slugs, post IDs, post/page names, post parent, post type, post status, meta key and value, search terms, year/month/day, featured image state, ordering and offset.</li>
+</ul>
+
+<p>Edited posts are marked with a custom field, and the posts list gets an extra sortable <strong>Aimogen Edited</strong> column showing <em>Yes</em> or <em>No</em>.</p>
+
+<div class="note">
+  <p><strong>Always simulate first.</strong> Bulk editing overwrites live content and every processed post costs API credit. Start with a small <em>Maximum Number Of Posts To Process</em>, keep a backup, and check the result on a handful of posts before widening the query.</p>
+</div>
+
+<h3 id="writer">6.3 AI Writer in the Classic Editor</h3>
+
+<p><strong>Where:</strong> the Classic Editor toolbar, when editing a post or page</p>
+
+<p>When you edit content with the Classic Editor (TinyMCE), Aimogen adds a toolbar button with a menu of ready-made AI actions. Select some text in the editor, open the menu and pick an action; the result is inserted into the post, and a spinner shows while the request runs.</p>
+
+<p>The bundled actions include: write a paragraph on this, continue this text, generate ideas, write an article about this, turn this into an ad, explain this to a 5 year old, find a matching quote, generate a subtitle, generate a TL;DR, generate a call to action, summarize, expand, make a bulleted list, rewrite, paraphrase, fix grammar, generate a question, convert to passive voice, convert to active voice, write a conclusion, write a counterargument, translate to Spanish, generate an image idea, execute this as a prompt, and generate an image of this.</p>
+
+<p>Two of these actions produce an image rather than text (<em>generate an image of this</em>). Image generation goes through the OpenAI image endpoint using the key in the <strong>OpenAI / AimogenAPI API Keys</strong> field, so that key must be present even if you normally use another provider for text.</p>
+
+<h4>Limitations</h4>
+
+<ul>
+  <li>The toolbar button is a Classic Editor (TinyMCE) integration. It is not added to the block editor, and it is not registered on posts that already contain Gutenberg blocks.</li>
+  <li>The action list is fixed in the free version; there is no screen for adding your own toolbar actions.</li>
+</ul>
+
+<h3 id="assistants">6.4 AI Assistants</h3>
+
+<p><strong>Where:</strong> Aimogen &rarr; AI Assistants</p>
+
+<p>An AI Assistant is a reusable AI configuration stored on OpenAI's side: its own model, instructions, temperature, and optionally its own knowledge files. Once created, an assistant can be selected in the AI Content Creator, in the AI Content Editor and as the chatbot's brain, instead of picking a raw model.</p>
+
+<h4>Creating an assistant</h4>
+
+<ol>
+  <li>Open the <strong>Manage Assistants</strong> tab and click <strong>Add New Assistant</strong>.</li>
+  <li>Fill in the name, model, description, context prompt (the instructions) and optional first message.</li>
+  <li>Set <strong>Model Temperature</strong> and <strong>Model Top_p</strong> if you want to depart from the defaults.</li>
+  <li>Optionally enable <strong>Code Interpreter</strong> or <strong>File Search</strong>, attach assistant files and define assistant functions.</li>
+  <li>Save. The assistant is created on OpenAI and stored locally with both a local ID and an OpenAI ID.</li>
+</ol>
+
+<h4>Managing assistants and files</h4>
+
+<ul>
+  <li><strong>Import Assistants From OpenAI</strong> pulls in assistants you created elsewhere; <strong>Sync</strong> and <strong>Check On OpenAI</strong> reconcile the two sides.</li>
+  <li><strong>Backup/Restore Assistants</strong> exports and imports assistants as a JSON file, with an option to overwrite existing entries.</li>
+  <li><strong>Import Default Assistants</strong> creates the set of assistants bundled with the plugin.</li>
+  <li>Assistants can be duplicated, deleted, or converted to a chatbot persona.</li>
+  <li>The <strong>Manage Assistant Files</strong> tab uploads knowledge files to OpenAI and lists them with purpose, creation date and status. The maximum size is your server's upload limit, which the page displays.</li>
+</ul>
+
+<h4>Limitations</h4>
+
+<p>Assistants are an OpenAI API feature. The screen states this explicitly: it is not supported with the Azure or Claude APIs, and it expects a single OpenAI API key to be present in the settings.</p>
+
+<h3 id="logs">6.5 Logs &amp; Info</h3>
+
+<p><strong>Where:</strong> Aimogen &rarr; Logs &amp; Info</p>
+
+<ul>
+  <li><strong>Activity Logs</strong> &ndash; what the plugin recorded during its last operations, with a <strong>Delete Logs</strong> button. Logging must be switched on in Settings for entries to appear.</li>
+  <li><strong>System Info</strong> &ndash; WordPress version, multisite state, memory limits, debug mode, PHP version and time limit, max upload size, MySQL version, cURL, GD, DOMDocument and the list of active plugins. This is the page to copy from when you open a support ticket.</li>
+</ul>
+
+<h2 id="chatbot">7. Chatbot</h2>
+
+<p><strong>Where:</strong> Aimogen &rarr; AI Chatbot</p>
+
+<p>The chatbot adds a conversational AI interface to your site. It can be placed on specific pages with a shortcode or injected into every page automatically.</p>
+
+<h3>Configuring the bot</h3>
+
+<p>The <strong>Bot Configuration</strong> tab holds the essentials:</p>
+
+<ul>
+  <li><strong>Bot Assistant Name</strong> &ndash; optionally drive the chatbot with one of your AI Assistants. Selecting an assistant disables the model and persona fields, because the assistant supplies those. Assistants require the OpenAI API.</li>
+  <li><strong>Bot Model</strong> &ndash; the model used when no assistant is selected. The dropdown lists every model available from your saved keys, annotated with <code>[Vision]</code>, <code>[Tools]</code> and the provider name.</li>
+  <li><strong>Bot Name</strong> and <strong>User Name</strong> &ndash; prepended to each message so the model knows who is speaking.</li>
+  <li><strong>Bot Description</strong> and <strong>Bot Context</strong> &ndash; the context is the system prompt. Describe the bot's role, language, tone and boundaries here. It is sent with every conversation and is never shown to visitors. Placeholders are supported &ndash; see <a href="#prompts">Prompt Configuration</a>.</li>
+  <li><strong>Bot Initial Messages</strong> &ndash; one greeting per line; one is used to open the conversation.</li>
+  <li><strong>Bot Avatar Image</strong> and <strong>User Avatar Image</strong>, with an option to use the logged-in user's own avatar.</li>
+  <li><strong>Enable File Uploads To The Bot</strong> &ndash; lets visitors upload files, answered using AI Assistants file search.</li>
+</ul>
+
+<h3>Personas</h3>
+
+<p>The <strong>Bot Persona Manager</strong> tab stores alternative bot characters, each with its own name, role, context prompt, first message, model and avatar. Visitors can be offered a persona selector, and personas can be duplicated, deleted, backed up to JSON, restored from JSON, or converted into AI Assistants. <strong>Import Default Personas</strong> creates the set bundled with the plugin.</p>
+
+<h3>Displaying the chatbot</h3>
+
+<p>There are two ways to show it:</p>
+
+<ol>
+  <li><strong>Shortcode</strong> &ndash; place <code>[aimogen-chat-form]</code> in any page, post or widget. This embeds the chatbot at that spot.</li>
+  <li><strong>Global injection</strong> &ndash; in the <strong>Global Chatbots</strong> tab, set <strong>Inject Chatbot Globally To Your Site</strong> to the front end, the admin area, or both. You also choose the chatbot location on screen, its width, and the icon that opens it (a bundled icon, your own image URL, or custom HTML).</li>
+</ol>
+
+<h3>Display rules</h3>
+
+<p>The advanced display settings let you decide precisely where a globally injected chatbot appears. You can allow or block by: URL list, WordPress content (specific posts, pages or types), time of day and days of the week, site language, user role, device type, operating system, browser, and IP address or IP range.</p>
+
+<h3>Appearance</h3>
+
+<p>The <strong>User Interface</strong> and <strong>Styling</strong> tabs cover the input placeholder, submit button text or image, full-width buttons, compliance text under the form, header and footer text, and whether to show the header, the chat-log download button and the clear-chat button. Colours are configurable for the form background, input background, border, text and placeholder, user and AI bubbles and fonts, persona name and role, and the submit button. Sizes are configurable for font, form width and height, minimum height, avatars and bubbles, plus bubble alignment. You can also add custom CSS, pick a chatbot theme, and save your current colours as a named theme for reuse.</p>
+
+<h3>Response behaviour and consent</h3>
+
+<ul>
+  <li><strong>Enable Chatbot Instant Responses</strong> &ndash; choose <em>Response Streaming</em> (recommended; text appears as it is generated), <em>Instant Response</em> (the full answer arrives at once), or <em>Typewriter Effect</em> (the complete answer is received first, then revealed gradually). Note that some models, such as the GPT-5-Pro family, do not support streaming; the page warns you when your selection conflicts.</li>
+  <li><strong>GDPR settings</strong> &ndash; require consent before the chatbot can be used, with your own privacy notice, checkbox label and button text.</li>
+</ul>
+
+<p>A live <strong>Chatbot Preview</strong> at the bottom of the screen shows your current configuration without leaving the admin area.</p>
+
+<h3>Limitations</h3>
+
+<ul>
+  <li>Text-to-speech, voice input, internet access for the bot, embeddings/knowledge-base answers, conversation persistence, per-user token caps and predefined prompt templates are not configurable in Aimogen Free. Buttons tied to those features stay hidden even if you switch them on in the styling options.</li>
+  <li>The chatbot requires an API key to be saved; the screen refuses to work without one.</li>
+</ul>
+
+<h2 id="shortcodes">8. Shortcodes</h2>
+
+<p>Aimogen Free registers one shortcode.</p>
+
+<h3><code>[aimogen-chat-form]</code></h3>
+
+<p>Renders the AI chatbot. With no attributes it uses everything configured under <strong>Aimogen &rarr; AI Chatbot</strong>:</p>
+
+<pre><code>[aimogen-chat-form]</code></pre>
+
+<p>Attributes override the saved settings for that one instance, which is useful when a specific page needs a different bot. For example, a compact bot with its own model and greeting:</p>
+
+<pre><code>[aimogen-chat-form model="gpt-5-mini" ai_name="Support Bot" ai_first_message="Hi! How can I help?" width="100%" height="500px"]</code></pre>
+
+<p>A bot driven by one of your AI Assistants, shown as a floating window:</p>
+
+<pre><code>[aimogen-chat-form assistant_id="asst_your_assistant_id" show_in_window="on" window_location="bottom-right"]</code></pre>
+
+<p>Useful attributes available in the free version:</p>
+
+<div class="table-scroll">
+<table>
+  <tr><th>Attribute</th><th>Purpose</th></tr>
+  <tr><td><code>model</code></td><td>Model to use for this chatbot instance.</td></tr>
+  <tr><td><code>assistant_id</code></td><td>Use a specific AI Assistant instead of a model.</td></tr>
+  <tr><td><code>ai_persona</code></td><td>Use a specific saved persona.</td></tr>
+  <tr><td><code>ai_name</code>, <code>ai_avatar</code>, <code>user_avatar</code></td><td>Displayed bot name and avatars.</td></tr>
+  <tr><td><code>ai_first_message</code></td><td>Opening message shown to the visitor.</td></tr>
+  <tr><td><code>temperature</code>, <code>top_p</code>, <code>presence_penalty</code>, <code>frequency_penalty</code></td><td>Model sampling parameters.</td></tr>
+  <tr><td><code>show_in_window</code>, <code>window_location</code></td><td>Show as a floating window and where to anchor it.</td></tr>
+  <tr><td><code>width</code>, <code>height</code>, <code>minheight</code>, <code>font_size</code></td><td>Size of the chat form.</td></tr>
+  <tr><td><code>background</code>, <code>general_background</code>, <code>user_font_color</code>, <code>user_background_color</code>, <code>ai_font_color</code>, <code>ai_background_color</code>, <code>submit_color</code>, <code>submit_text_color</code>, <code>input_border_color</code>, <code>input_text_color</code>, <code>input_placeholder_color</code></td><td>Colour overrides.</td></tr>
+  <tr><td><code>bubble_width</code>, <code>bubble_alignment</code>, <code>bubble_user_alignment</code>, <code>show_user_avatar</code>, <code>show_ai_avatar</code></td><td>Conversation layout.</td></tr>
+  <tr><td><code>placeholder</code>, <code>submit</code>, <code>submit_image</code>, <code>submit_full</code></td><td>Input field and submit button.</td></tr>
+  <tr><td><code>show_header</code>, <code>show_clear</code>, <code>show_dltxt</code>, <code>custom_header</code>, <code>custom_footer</code>, <code>custom_css</code>, <code>no_padding</code></td><td>Chrome around the conversation.</td></tr>
+  <tr><td><code>instant_response</code>, <code>disable_streaming</code></td><td>How the answer is delivered.</td></tr>
+  <tr><td><code>compliance</code></td><td>Compliance text under the form.</td></tr>
+</table>
+</div>
+
+<div class="note">
+  <p>The shortcode also accepts attributes belonging to features that are not active in the free version &ndash; among them <code>enable_vision</code>, <code>internet_access</code>, <code>embeddings</code>, <code>embeddings_namespace</code>, <code>persistent</code>, <code>prompt_templates</code>, <code>prompt_editable</code>, <code>user_token_cap_per_day</code>, <code>bot_workflow</code>, <code>store_data</code>, <code>chatbot_text_speech</code>, <code>response_delay</code>, <code>send_message_sound</code>, <code>receive_message_sound</code>, <code>enable_god_mode</code>, <code>disable_filters</code>, <code>mcp_servers</code>, <code>additional_bots</code>, <code>chat_preppend_text</code>, <code>user_message_preppend</code> and <code>ai_message_preppend</code>. Setting them in Aimogen Free has no effect; they are ignored rather than producing an error.</p>
+  <p>Note that <code>chat_preppend_text</code>, <code>user_message_preppend</code> and <code>ai_message_preppend</code> are ignored only as shortcode attributes &ndash; the equivalent Bot Context, User Name and Bot Name fields on the AI Chatbot screen work normally and apply to every instance.</p>
+</div>
+
+<h2 id="prompts">9. Prompt Configuration and Placeholders</h2>
+
+<p>Wherever Aimogen lets you write a prompt, you can insert placeholders written as <code>%%name%%</code>. They are replaced with real values just before the request is sent.</p>
+
+<h3>AI Content Creator prompts</h3>
+
+<p>Each generation stage has its own prompt and its own set of placeholders:</p>
+
+<div class="table-scroll">
+<table>
+  <tr><th>Prompt</th><th>Available placeholders</th></tr>
+  <tr><td>Title</td><td><code>%%topic%%</code>, <code>%%language%%</code>, <code>%%writing_style%%</code>, <code>%%writing_tone%%</code></td></tr>
+  <tr><td>Sections</td><td><code>%%title%%</code>, <code>%%language%%</code>, <code>%%writing_style%%</code>, <code>%%writing_tone%%</code>, <code>%%sections_count%%</code></td></tr>
+  <tr><td>Content</td><td><code>%%title%%</code>, <code>%%language%%</code>, <code>%%writing_style%%</code>, <code>%%writing_tone%%</code>, <code>%%sections%%</code>, <code>%%paragraphs_per_section%%</code></td></tr>
+  <tr><td>Excerpt</td><td><code>%%title%%</code>, <code>%%language%%</code>, <code>%%writing_style%%</code>, <code>%%writing_tone%%</code>, <code>%%sections%%</code></td></tr>
+  <tr><td>Custom Fields</td><td><code>%%meta_title%%</code>, <code>%%title%%</code>, <code>%%language%%</code>, <code>%%writing_style%%</code>, <code>%%writing_tone%%</code>, <code>%%sections%%</code></td></tr>
+</table>
+</div>
+
+<p>The shipped defaults show the intended pattern &ndash; for example the title prompt:</p>
+
+<pre><code>Write a title for an article about "%%topic%%" in %%language%%.
+Style: %%writing_style%%. Tone: %%writing_tone%%.
+Must be between 40 and 60 characters.</code></pre>
+
+<p>and the excerpt prompt:</p>
+
+<pre><code>Write an excerpt for an article about "%%title%%" in %%language%%.
+Style: %%writing_style%%. Tone: %%writing_tone%%.
+Must be between 150 and 250 characters.</code></pre>
+
+<h3>Content editor and chatbot placeholders</h3>
+
+<p>The AI Content Editor instructions and the chatbot's context, bot name and user name fields support a larger set:</p>
+
+<ul>
+  <li><strong>Post data:</strong> <code>%%post_title%%</code>, <code>%%post_content%%</code>, <code>%%post_content_plain_text%%</code>, <code>%%post_excerpt%%</code>, <code>%%post_cats%%</code>, <code>%%post_tags%%</code>, <code>%%featured_image%%</code>, <code>%%post_link%%</code></li>
+  <li><strong>Site and context:</strong> <code>%%blog_title%%</code>, <code>%%author_name%%</code>, <code>%%current_date_time%%</code>, <code>%%random_sentence%%</code>, <code>%%random_sentence2%%</code></li>
+  <li><strong>Visitor data (chatbot only):</strong> <code>%%user_name%%</code>, <code>%%user_email%%</code>, <code>%%user_display_name%%</code>, <code>%%user_role%%</code>, <code>%%user_id%%</code>, <code>%%user_firstname%%</code>, <code>%%user_lastname%%</code>, <code>%%user_url%%</code>, <code>%%user_description%%</code>, <code>%%user_language%%</code></li>
+  <li><strong>Custom fields:</strong> <code>%%!custom_field_slug!%%</code> for post meta and <code>%%~custom_field_slug~%%</code> for user meta. For example, a post meta field named <code>post_data</code> is inserted with <code>%%!post_data!%%</code>.</li>
+  <li><strong>Related questions:</strong> <code>%%related_questions_KEYWORD%%</code> inserts a list of “people also ask” questions for the keyword you name.</li>
+</ul>
+
+<div class="note">
+  <p>In the AI Content Editor's content instruction, do <strong>not</strong> add <code>%%post_content%%</code> yourself &ndash; the post content is appended automatically when the request is built, and adding it manually sends the article twice.</p>
+</div>
+
+<h3>Classic Editor writer prompts</h3>
+
+<p>The toolbar actions use <code>%%selected_text%%</code>, which is replaced with whatever you highlighted in the editor before choosing the action.</p>
+
+<h3>Writing good prompts</h3>
+
+<ul>
+  <li>Say what the output should be, not what it should be about &ndash; “Rewrite the text below in plain English, keep all HTML markup” beats “make it better”.</li>
+  <li>State the constraints you care about: length, language, formatting, what must not change.</li>
+  <li>Keep prompts within the model's context window. Very large prompts combined with a long article can exceed the limit and fail.</li>
+</ul>
+
+<h2 id="settings">10. Settings</h2>
+
+<p><strong>Where:</strong> Aimogen &rarr; Settings</p>
+
+<p>The Settings screen has three tabs: <strong>Welcome</strong> (a short getting-started summary), <strong>API Keys</strong> and <strong>General Settings</strong>.</p>
+
+<h3>API Keys tab</h3>
+
+<div class="table-scroll">
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr>
+    <td>Main API Service Provider Selector</td>
+    <td>Chooses how the primary OpenAI-style endpoint is reached: the standard OpenAI/AimogenAPI endpoint, Microsoft Azure, or a custom OpenAI-compatible URL. Selecting Azure or Custom reveals the extra fields those options need.</td>
+  </tr>
+  <tr>
+    <td>OpenAI / AimogenAPI API Keys</td>
+    <td>The plugin's main key field, marked as required. Several features check it before running. Multiple keys can be entered, one per line.</td>
+  </tr>
+  <tr>
+    <td>Use Multiple API Keys When Creating The Same Post</td>
+    <td>Decides whether one key is used for all requests that build a single post, or whether a key is picked fresh for every request. Rotating keys spreads the load and reduces the chance of hitting one key's rate limit mid-post; keeping one key makes usage easier to attribute.</td>
+  </tr>
+  <tr>
+    <td>OpenAI Organization ID</td>
+    <td>Optional. Needed only if your OpenAI account belongs to several organizations and you want usage billed to a specific one.</td>
+  </tr>
+  <tr>
+    <td>Additional AI Model List</td>
+    <td>Only shown for the Custom OpenAI Compatible option. The model names you type here, one per line, become selectable in every model dropdown.</td>
+  </tr>
+  <tr>
+    <td>Azure endpoint, API versions and deployment names</td>
+    <td>Only shown for the Azure option. Azure exposes models as named deployments, so each model you intend to use needs its deployment name entered, and each API family (text, embeddings, images, assistants, batch) has its own version selector.</td>
+  </tr>
+  <tr>
+    <td>Provider key fields (Claude, Google, Groq, xAI, Perplexity, NVIDIA, OpenRouter, HuggingFace) and the Ollama Server URL</td>
+    <td>Adding a key here makes that provider's models appear in the model dropdowns. Removing the key removes them again.</td>
+  </tr>
+  <tr>
+    <td>Alternative AI Image Generator API Settings</td>
+    <td>Key fields for Stability.AI, GoAPI.AI (Midjourney), Replicate and Ideogram.</td>
+  </tr>
+</table>
+</div>
+
+<h3>General Settings tab</h3>
+
+<div class="table-scroll">
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr>
+    <td>Enable Logging for Rules</td>
+    <td>Records what the plugin did during each operation. Leave it on while you are setting things up &ndash; without it, the Activity Logs page has nothing to show and failures are much harder to diagnose.</td>
+  </tr>
+  <tr>
+    <td>Enable Detailed Logging for Rules</td>
+    <td>Adds far more detail to each entry. Useful when reproducing a specific failure or preparing a support ticket, but it grows the log quickly, so switch it off once you are done.</td>
+  </tr>
+  <tr>
+    <td>Automatically Clear Logs After</td>
+    <td>Clears stored logs on a schedule &ndash; disabled, monthly, weekly, daily, twice a day or hourly. Worth enabling on busy sites so log data does not accumulate indefinitely.</td>
+  </tr>
+</table>
+</div>
+
+<h3>Per-feature AI parameters</h3>
+
+<p>These appear on the generation screens rather than in Settings:</p>
+
+<div class="table-scroll">
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr>
+    <td>Temperature</td>
+    <td>Influences how varied the generated response can be. Lower values generally produce more predictable, repeatable output; higher values allow more variation and unexpected phrasing. The plugin describes higher values as the model taking more risks, on a scale between 0 and 1.</td>
+  </tr>
+  <tr>
+    <td>Max tokens</td>
+    <td>Caps how much text the model may produce in one response. Raising it allows longer output but costs more; the usable range depends on the model, since each model has its own maximum. The AI Content Creator starts at 4000, and the plugin's internal fallback is 2048.</td>
+  </tr>
+  <tr>
+    <td>Top_p</td>
+    <td>An alternative way of controlling variety, by limiting the model to the most likely words. Available on AI Assistants. Adjust either temperature or top_p, not both at once.</td>
+  </tr>
+  <tr>
+    <td>Model</td>
+    <td>Determines both quality and which provider is billed. Smaller models are cheaper and faster; larger ones handle long or complex articles better.</td>
+  </tr>
+</table>
+</div>
+
+<h2 id="free-vs-pro">11. Free vs Aimogen Pro</h2>
+
+<p>Aimogen Free includes the core functionality described in this documentation: the AI Content Creator, the AI Content Editor with automatic and bulk editing, the Classic Editor AI writer, AI Assistants, the chatbot with personas, and connections to all the AI providers listed above.</p>
+
+<p>Additional automation, advanced AI tools and other premium functionality may be available in <a href="https://wpbay.com/product/aimogen-pro/" target="_blank" rel="noopener">Aimogen Pro</a>. The free plugin itself points to bulk AI post creation, an advanced AI content editor, AI embeddings, AI model training, AI image generation and detailed API usage statistics as premium additions.</p>
+
+<p>Some chatbot options are also inactive in the free version &ndash; conversation persistence, embeddings-based answers, internet access, per-user token caps, prompt templates, text-to-speech and voice input. Their shortcode attributes are accepted but ignored, as noted in the <a href="#shortcodes">Shortcodes</a> section.</p>
+
+<p>If you install Aimogen Pro, the free plugin stands down: its menus and editor integrations are not registered, so the two do not conflict.</p>
+
+<h2 id="troubleshooting">12. Troubleshooting</h2>
+
+<p>Before anything else, turn on <strong>Enable Logging for Rules</strong> in Settings and check <strong>Aimogen &rarr; Logs &amp; Info &rarr; Activity Logs</strong> after reproducing the problem. Most issues are explained there.</p>
+
+<h3>Common API status codes</h3>
+
+<div class="table-scroll">
+<table>
+  <tr><th>Code</th><th>Meaning</th><th>What to do</th></tr>
+  <tr>
+    <td>401</td>
+    <td>Invalid API credentials</td>
+    <td>Re-copy the key from the provider's dashboard. Check for trailing spaces, a truncated paste, a revoked key, or a key pasted into the wrong provider's field.</td>
+  </tr>
+  <tr>
+    <td>429</td>
+    <td>Rate limit or quota issue</td>
+    <td>Either you are sending requests too quickly, or your account has run out of credit. Aimogen detects rate limits and retries; if the cause is an exhausted quota, add credit at the provider. For bulk editing, raise <em>Delay Between Requests</em> and lower <em>Maximum Number Of Posts To Process</em>.</td>
+  </tr>
+  <tr>
+    <td>500 / 503</td>
+    <td>Provider or server problem</td>
+    <td>Usually temporary on the provider's side. Check the provider's status page and retry later.</td>
+  </tr>
+  <tr>
+    <td>400</td>
+    <td>Bad request</td>
+    <td>Often a model that does not exist for your account, or a prompt plus content that exceeds the model's context window. Try a different model or shorter input.</td>
+  </tr>
+</table>
+</div>
+
+<h3>Specific problems</h3>
+
+<h4>“You must add an API key into the plugin's Settings menu”</h4>
+<p>The screen you opened requires the <strong>OpenAI / AimogenAPI API Keys</strong> field to be filled in and saved. Even if you plan to use another provider for text, this field is the plugin's main key and gates several features.</p>
+
+<h4>No response from the AI</h4>
+<p>Check that your server can make outgoing HTTPS requests &ndash; some shared hosts and firewalls block them. Then confirm the selected model is one your account can actually use, and look at the activity log for the underlying error message.</p>
+
+<h4>The model I want is not in the dropdown</h4>
+<p>Model lists are built from the keys you have saved. Add that provider's key in the API Keys tab and save; the models appear afterwards. For OpenRouter and Ollama the list is fetched live, so the service must be reachable. For a custom OpenAI-compatible endpoint you must type the model names into <strong>Additional AI Model List</strong> yourself.</p>
+
+<h4>Model unavailable or access denied</h4>
+<p>Providers restrict newer models by account tier, region or verification status. Select a widely available model to confirm the connection works, then move up.</p>
+
+<h4>Generation times out</h4>
+<p>Long articles with large models can take a long time. Aimogen allows up to 160 seconds for the larger calls, but your host may cut PHP off sooner. Reduce the number of sections and paragraphs, lower max tokens, choose a faster model, or ask your host to raise <code>max_execution_time</code>. For automatic editing, try the <strong>Use Async Posting Method</strong> option.</p>
+
+<h4>Chatbot does not appear</h4>
+<p>Work through this list:</p>
+<ul>
+  <li>Is an API key saved?</li>
+  <li>If you used the shortcode, is <code>[aimogen-chat-form]</code> present in published content and rendered by your theme? Some page builders need the shortcode inside a dedicated shortcode/text block.</li>
+  <li>If you rely on global injection, is <strong>Inject Chatbot Globally To Your Site</strong> enabled for the front end? Global injection needs your theme to call <code>wp_footer()</code>.</li>
+  <li>Do the display rules exclude the current visit? URL, content, schedule, language, user role, device, operating system, browser and IP restrictions all apply.</li>
+</ul>
+
+<h4>Chatbot answers arrive all at once instead of streaming</h4>
+<p>Some models do not support streaming &ndash; the settings page warns about the GPT-5-Pro family specifically. Server-side output buffering, caching plugins and some CDNs can also break streaming. Switch <strong>Enable Chatbot Instant Responses</strong> to <em>Instant Response</em> or <em>Typewriter Effect</em> if streaming will not work in your setup.</p>
+
+<h4>AI toolbar button missing in the editor</h4>
+<p>The writer toolbar is a Classic Editor (TinyMCE) integration. It is not added to the block editor, and it is not registered on posts that already contain Gutenberg blocks. Use the Classic Editor for those actions.</p>
+
+<h4>Plugin or theme conflicts</h4>
+<p>If something behaves oddly, deactivate other plugins one at a time and retest, then switch temporarily to a default theme. Caching, minification and security plugins are the usual culprits, especially around the chatbot's admin-ajax requests. Copy your details from <strong>Logs &amp; Info &rarr; System Info</strong> when reporting the problem.</p>
+
+<h2 id="faq">13. FAQ</h2>
+
+<h3>Is Aimogen free?</h3>
+<p>Yes. Aimogen is available free from the WordPress plugin directory and includes everything described in this documentation.</p>
+
+<h3>Do I need my own AI API key?</h3>
+<p>Yes. Aimogen connects to AI providers using keys that you create and control. Without at least one key, the generation features will not run.</p>
+
+<h3>Are AI API costs included?</h3>
+<p>No. Whatever OpenAI, Anthropic, Google, Groq, OpenRouter, xAI, Perplexity, NVIDIA or any other provider charges for your usage is billed by them, separately from the plugin. Aimogen has no control over those prices.</p>
+
+<h3>Which AI providers are supported?</h3>
+<p>OpenAI (and AimogenAPI), Microsoft Azure OpenAI, any custom OpenAI-compatible endpoint, Anthropic Claude, Google AI Studio, Groq, xAI, Perplexity, NVIDIA, OpenRouter, HuggingFace and self-hosted Ollama servers. Image services (Stability.AI, GoAPI.AI/Midjourney, Replicate, Ideogram) have their own key fields.</p>
+
+<h3>Does it work with the block editor?</h3>
+<p>The Aimogen admin screens work regardless of which editor you use, and generated posts open normally in the block editor. The in-editor AI toolbar itself is a Classic Editor integration.</p>
+
+<h3>Can I use it in languages other than English?</h3>
+<p>Yes. The AI Content Creator has a language selector covering a very wide range of languages, and you can specify a language in any prompt or in the chatbot context.</p>
+
+<h3>What happened to Aiomatic?</h3>
+<p>Aimogen is the current name. Older tutorials, videos and knowledge base articles may still use the Aiomatic name, and the support desk is still listed under it, but they refer to the same product line.</p>
+
+<h3>Can I upgrade to Aimogen Pro?</h3>
+<p>Yes. Aimogen Pro is available at <a href="https://wpbay.com/product/aimogen-pro/" target="_blank" rel="noopener">wpbay.com/product/aimogen-pro/</a>. When Pro is active, the free plugin steps aside automatically so the two do not conflict.</p>
+
+<h3>Where can I get support?</h3>
+<p>Through the <a href="https://coderevolution.ro/support/tickets/aiomatic-support/" target="_blank" rel="noopener">CodeRevolution support desk</a>. Include the details from <strong>Aimogen &rarr; Logs &amp; Info &rarr; System Info</strong> and, if relevant, the activity log for the failing operation.</p>
+
+<h2 id="videos">14. Video Tutorials</h2>
+
+<p>These YouTube playlists walk through setup and the main features:</p>
+
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=US3FeW_C7zw&amp;list=PLEiGTaa0iBIhsRSgl5czLEDAhawr_SHx2" target="_blank" rel="noopener">Tutorial playlist 1</a></li>
+  <li><a href="https://www.youtube.com/watch?v=_Ft1czw-VPU&amp;list=PLEiGTaa0iBIhRvgICiyvwBXH-dMBM4VAt" target="_blank" rel="noopener">Tutorial playlist 2</a></li>
+</ul>
+
+<p>Some of the older videos still use the previous <strong>Aiomatic</strong> name and show earlier versions of the interface. The workflows they demonstrate generally still apply to Aimogen, even where menu labels or screen layouts have changed.</p>
+
+<h2 id="links">15. Useful Links</h2>
+
+<ul>
+  <li><strong>Aimogen Free (plugin page):</strong> <a href="https://wordpress.org/plugins/aimogen/" target="_blank" rel="noopener">https://wordpress.org/plugins/aimogen/</a></li>
+  <li><strong>Aimogen Pro:</strong> <a href="https://wpbay.com/product/aimogen-pro/" target="_blank" rel="noopener">https://wpbay.com/product/aimogen-pro/</a></li>
+  <li><strong>Knowledge Base:</strong> <a href="https://coderevolution.ro/knowledge-base/" target="_blank" rel="noopener">https://coderevolution.ro/knowledge-base/</a></li>
+  <li><strong>Support:</strong> <a href="https://coderevolution.ro/support/tickets/aiomatic-support/" target="_blank" rel="noopener">https://coderevolution.ro/support/tickets/aiomatic-support/</a></li>
+  <li><strong>Video tutorials:</strong> <a href="https://www.youtube.com/watch?v=US3FeW_C7zw&amp;list=PLEiGTaa0iBIhsRSgl5czLEDAhawr_SHx2" target="_blank" rel="noopener">Playlist 1</a> &middot; <a href="https://www.youtube.com/watch?v=_Ft1czw-VPU&amp;list=PLEiGTaa0iBIhRvgICiyvwBXH-dMBM4VAt" target="_blank" rel="noopener">Playlist 2</a></li>
+</ul>
+
+<footer class="page-foot">
+  <p>Aimogen Free documentation. AI-generated content should always be reviewed before publishing. You are responsible for complying with the terms and pricing of the AI providers you connect.</p>
+</footer>
+
+</div>
+</body>
+</html>

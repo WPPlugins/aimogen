@@ -181,6 +181,11 @@ function aimogen_admin_settings()
             } else {
                 $custom_endpoint = '';
             }
+            if (isset($aimogen_Main_Settings['openai_processing_region']) && in_array($aimogen_Main_Settings['openai_processing_region'], array('default', 'us', 'eu'), true)) {
+                $openai_processing_region = $aimogen_Main_Settings['openai_processing_region'];
+            } else {
+                $openai_processing_region = 'default';
+            }
             if (isset($aimogen_Main_Settings['openai_organization'])) {
                 $openai_organization = $aimogen_Main_Settings['openai_organization'];
             } else {
@@ -336,6 +341,28 @@ function aimogen_admin_settings()
                                  ?>><?php echo esc_html__("Custom OpenAI Compatible API", 'aimogen');?></option>                        
                            </select>
                         </div>
+                     </td>
+                  </tr>
+                  <tr class="openai-processing-region-row">
+                     <th>
+                        <div>
+                           <div class="bws_help_box bws_help_box_right dashicons dashicons-editor-help cr_align_middle">
+                              <div class="bws_hidden_help_text cr_min_260px">
+                                 <?php echo esc_html__("Select an OpenAI regional processing endpoint for this plugin's requests. This does not use a location API or automatically detect the visitor's location.", 'aimogen');?>
+                              </div>
+                           </div>
+                           <b><?php echo esc_html__("OpenAI Processing Region:", 'aimogen');?></b>
+                        </div>
+                     </th>
+                     <td>
+                        <select id="openai_processing_region" name="aimogen_Main_Settings[openai_processing_region]" class="cr_width_full">
+                           <option value="default"<?php selected($openai_processing_region, 'default');?>><?php echo esc_html__("Default (standard OpenAI endpoint)", 'aimogen');?></option>
+                           <option value="us"<?php selected($openai_processing_region, 'us');?>><?php echo esc_html__("United States (us.api.openai.com)", 'aimogen');?></option>
+                           <option value="eu"<?php selected($openai_processing_region, 'eu');?>><?php echo esc_html__("Europe - EEA and Switzerland (eu.api.openai.com)", 'aimogen');?></option>
+                        </select>
+                        <p class="description">
+                           <?php echo esc_html__("Default preserves the existing behavior. US/EU processing requires an eligible Global-geography OpenAI project and supported services/models; EU access also requires approved data controls such as Modified Abuse Monitoring or Zero Data Retention. Regional pricing can apply. In the EU region, Aimogen will not send store=true to Chat Completions.", 'aimogen');?>
+                        </p>
                      </td>
                   </tr>
                   <tr class="customhide aimogen-title-holder"><td colspan="2"><h2><?php echo esc_html__("Custom OpenAI Compatible API Settings", 'aimogen');?></h2></td></tr>

@@ -3,7 +3,7 @@
 Plugin Name: Aimogen - AI Content Writer, Editor, Chat and Automation
 Description: Free plugin for AI content creation, content editing, chatbots and many more extra features powered by OpenAI, Perplexity AI, Groq, NVIDIA and other AI providers
 Author: CodeRevolution
-Version: 1.0.8
+Version: 1.0.9
 Author URI: https://wpbay.com/store/coderevolution/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ defined('ABSPATH') or die();
 
 if(!defined('AIMOGEN_LITE_MAJOR_VERSION'))
 {
-    define('AIMOGEN_LITE_MAJOR_VERSION', '1.0.8');
+    define('AIMOGEN_LITE_MAJOR_VERSION', '1.0.9');
 }
 
 add_filter( 'aimogen-is-installed', '__return_true' );
@@ -421,6 +421,7 @@ function aimogen_get_max_tokens($model)
         'gpt-5.6-luna' => 127000, //32768 for output, 1047576 for input
         'gpt-5.6-terra' => 127000, //32768 for output, 1047576 for input
         'gpt-5.6-sol' => 127000, //32768 for output, 1047576 for input
+        'gpt-6-astra' => 128000, //128000 for output, 1050000 for input
         'gpt-5.4' => 127000, //32768 for output, 1047576 for input
         'gpt-5.4-mini' => 127000, //32768 for output, 1047576 for input
         'gpt-5.4-nano' => 127000, //32768 for output, 1047576 for input
@@ -462,6 +463,7 @@ function aimogen_get_max_tokens($model)
         'claude-3-5-haiku-20241022' => 4000, //4096,
         'claude-3-haiku-20240307' => 4000, //4096,
         'claude-fable-5' => 120000, //120000,
+        'claude-fable-5-1' => 120000, //120000,
         'claude-mythos-5' => 120000, //120000,
         'claude-opus-4-7' => 4000, //4096,
         'claude-opus-4-6' => 4000, //4096,
@@ -478,6 +480,7 @@ function aimogen_get_max_tokens($model)
         'claude-sonnet-4-5-20250929' => 8000, //8192,
         //google api limits https://cloud.google.com/vertex-ai/docs/generative-ai/learn/models#foundation_models
         'gemini-2.0-flash-exp' => 8000, //8191,
+        'gemini-3.8-flash' => 65000, //65536,
         'gemini-2.0-flash' => 8000, //8191,
         'gemini-2.0-flash-lite' => 8000, //8191,
         'chat-bison-001' => 1000, //1024,
@@ -543,6 +546,7 @@ function aimogen_get_max_input_tokens($model)
         'gpt-5.6-luna' => 1000000, //32768 for output, 1047576 for input
         'gpt-5.6-terra' => 1000000, //32768 for output, 1047576 for input
         'gpt-5.6-sol' => 1000000, //32768 for output, 1047576 for input
+        'gpt-6-astra' => 1050000, //128000 for output, 1050000 for input
         'gpt-5.4' => 1000000, //32768 for output, 1047576 for input
         'gpt-5.4-mini' => 390000, //32768 for output, 1047576 for input
         'gpt-5.4-nano' => 390000, //32768 for output, 1047576 for input
@@ -584,6 +588,7 @@ function aimogen_get_max_input_tokens($model)
         'claude-3-5-haiku-20241022' => 199800, //200000,
         'claude-3-haiku-20240307' => 199800, //200000,
         'claude-fable-5' => 999000, //1000000,
+        'claude-fable-5-1' => 999000, //1000000,
         'claude-mythos-5' => 999000, //1000000,
         'claude-opus-4-7' => 199800, //200000,
         'claude-opus-4-6' => 199800, //200000,
@@ -600,6 +605,7 @@ function aimogen_get_max_input_tokens($model)
         'claude-sonnet-4-5-20250929' => 199800, //200000,
         //google api limits https://cloud.google.com/vertex-ai/docs/generative-ai/learn/models#foundation_models
         'gemini-2.0-flash-exp' => 999000, //1000000,
+        'gemini-3.8-flash' => 999000, //1048576,
         'gemini-2.0-flash' => 999000, //1000000,
         'gemini-2.0-flash-lite' => 999000, //1000000,
         'gemini-2.0-flash-thinking-exp-01-21' => 999000, //1000000,
@@ -1499,7 +1505,7 @@ function aimogen_register_my_custom_menu_page()
                 add_action( 'load-' . $chatbot, 'aimogen_load_playground' );
                 add_action( 'load-' . $chatbot, 'aimogen_load_live_preview' );
             }
-            if($skip_assistant == false)
+            if($skip_assistant == false && !(defined('AIMOGEN_ASSISTANTS_API_RETIRED') && AIMOGEN_ASSISTANTS_API_RETIRED))
             {
                 $assistants = add_submenu_page($base_slug, esc_html__('AI Assistants', 'aimogen'), esc_html__('AI Assistants', 'aimogen'), 'manage_options', 'aimogen_assistants_panel', 'aimogen_assistants_panel');
                 add_action( 'load-' . $assistants, 'aimogen_load_all_main_js' );
@@ -3235,7 +3241,7 @@ function aimogen_get_models($token, $retry_count, &$error)
         }
         else
         {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url($aimogen_Main_Settings);
         }
         $api_call = wp_remote_get(
             $api_endpoint . '/v1/models',
@@ -3509,7 +3515,7 @@ function aimogen_edit_text($token, $model, $instruction, $aicontent, $temperatur
         }
         else
         {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url($aimogen_Main_Settings);
         }
         $api_call = wp_remote_post(
             $api_endpoint . '/v1/edits',
@@ -7474,7 +7480,10 @@ function aimogen_sanitize_main_settings($input) {
 
     $output = [];
     foreach ($input as $key => $value) {
-        if (is_array($value)) {
+        if ($key === 'openai_processing_region') {
+            $value = aimogen_sanitize_text_field($value);
+            $output[$key] = in_array($value, array('default', 'us', 'eu'), true) ? $value : 'default';
+        } elseif (is_array($value)) {
             $output[$key] = array_map('aimogen_sanitize_text_field', $value);
         } else {
             $output[$key] = aimogen_sanitize_text_field($value);

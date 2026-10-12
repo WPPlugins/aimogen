@@ -14,6 +14,22 @@ function aimogen_generate_text(&$token, $model, $aicontent, $available_tokens, $
         $model = AIMOGEN_DEFAULT_MODEL;
     }
     $assistant_id = apply_filters('aimogen_assistant_id_custom_logic', $assistant_id, $aicontent, $model);
+    if(defined('AIMOGEN_ASSISTANTS_API_RETIRED') && AIMOGEN_ASSISTANTS_API_RETIRED && !empty(trim((string) $assistant_id)))
+    {
+        $retired_assistant_id = $assistant_id;
+        $assistant_id = '';
+        $model = AIMOGEN_DEFAULT_MODEL;
+        if(function_exists('aimogen_reliability_recalculate_available_tokens'))
+        {
+            $available_tokens = aimogen_reliability_recalculate_available_tokens($model, $aicontent, $available_tokens);
+        }
+        $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
+        if(isset($aimogen_Main_Settings['enable_detailed_logging']) && $aimogen_Main_Settings['enable_detailed_logging'] == 'on')
+        {
+            aimogen_log_to_file('OpenAI Assistants API is retired. Falling back assistant ' . $retired_assistant_id . ' to the default model ' . $model . '.');
+        }
+        do_action('aimogen_assistant_fallback_to_default_model', $retired_assistant_id, $model, $aicontent);
+    }
     $aicontent = apply_filters('aimogen_modify_ai_query', $aicontent, $model, $assistant_id);
     $retry_count = apply_filters('aimogen_retry_count', $retry_count, $aicontent, $model, $assistant_id);
     $is_allowed = apply_filters('aimogen_is_ai_query_allowed', true, $aicontent);
@@ -955,7 +971,7 @@ function aimogen_generate_text_completion($token, $model, $aicontent, $available
     }
     elseif (aimogen_is_google_model($model)) 
     {
-        if(in_array($model, AIMOGEN_GOOGLE_MODELS) === false)
+        if(aimogen_is_google_model($model) === false)
         {
             $error = 'This model is not currently supported by Google API: ' . $model;
             return false;
@@ -1434,7 +1450,7 @@ function aimogen_generate_text_completion($token, $model, $aicontent, $available
         }
         else
         {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url($aimogen_Main_Settings);
         }
         $api_call = wp_remote_post(
             $api_endpoint . '/v1/completions',
@@ -1680,6 +1696,7 @@ function aimogen_generate_text_completion($token, $model, $aicontent, $available
 }
 function aimogen_generate_response_api($token, $model, $input, $available_tokens = null, $temperature = 1.0, $top_p = 1.0, $stream = false, $instructions = null, $max_output_tokens = null, $store_data = false, $functions = false, $query = null, $retry_count = 0, $enabled_mcp_servers = '', &$error = '') {
     $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
+    $is_astra_model = function_exists('aimogen_is_openai_astra_model') && aimogen_is_openai_astra_model($model);
     if(is_array($input))
     {
         foreach($input as $inputvar => $za_val)
@@ -1743,6 +1760,10 @@ function aimogen_generate_response_api($token, $model, $input, $available_tokens
         'truncation' => 'auto',
         'parallel_tool_calls' => false
     ];
+    if($is_astra_model)
+    {
+        $base_params = aimogen_filter_astra_openai_request_options($base_params);
+    }
     if ($stream === true && function_exists('curl_init') && extension_loaded("curl")) {
         $base_params['stream'] = true;
     }
@@ -1757,7 +1778,7 @@ function aimogen_generate_response_api($token, $model, $input, $available_tokens
         if (isset($aimogen_Main_Settings['api_selector']) && trim($aimogen_Main_Settings['api_selector']) == 'custom' && isset($aimogen_Main_Settings['custom_endpoint']) && trim($aimogen_Main_Settings['custom_endpoint'], ' /') != '') 
         {//don't store results for custom endpoints
         }
-        else
+        elseif (aimogen_get_openai_processing_region($aimogen_Main_Settings) !== 'eu')
         {
             $base_params['store'] = true;
         }
@@ -1858,6 +1879,16 @@ function aimogen_generate_response_api($token, $model, $input, $available_tokens
             $base_params['tools'][] = array('type' => 'web_search');
         }   
     }
+    if($is_astra_model)
+    {
+        $reasoning_effort = isset($aimogen_Main_Settings['api_reasoning']) ? trim($aimogen_Main_Settings['api_reasoning']) : '';
+        $base_params['reasoning'] = array('effort' => aimogen_normalize_astra_reasoning_effort($reasoning_effort));
+        if(isset($aimogen_Main_Settings['api_verbosity']) && $aimogen_Main_Settings['api_verbosity'] != '')
+        {
+            $base_params['text'] = array('verbosity' => trim($aimogen_Main_Settings['api_verbosity']));
+        }
+        $base_params = aimogen_filter_astra_openai_request_options($base_params);
+    }
     try {
         $send_json = aimogen_safe_json_encode($base_params);
     } catch (Exception $e) {
@@ -1879,8 +1910,16 @@ function aimogen_generate_response_api($token, $model, $input, $available_tokens
         add_action('http_api_curl', 'aimogen_filterCurlForStream');
     }
     add_action('http_api_curl', 'aimogen_add_proxy');
+    if (isset($aimogen_Main_Settings['api_selector']) && trim($aimogen_Main_Settings['api_selector']) == 'custom' && isset($aimogen_Main_Settings['custom_endpoint']) && trim($aimogen_Main_Settings['custom_endpoint'], ' /') != '')
+    {
+        $api_endpoint = trim($aimogen_Main_Settings['custom_endpoint'], ' /');
+    }
+    else
+    {
+        $api_endpoint = aimogen_get_openai_api_base_url($aimogen_Main_Settings);
+    }
     $api_call = wp_remote_post(
-        'https://api.openai.com/v1/responses',
+        $api_endpoint . '/v1/responses',
         array(
             'headers' => $xh,
             'body' => $send_json,
@@ -1894,6 +1933,11 @@ function aimogen_generate_response_api($token, $model, $input, $available_tokens
         remove_action('http_api_curl', 'aimogen_filterCurlForStream');
     }
     if (is_wp_error($api_call)) {
+        if($is_astra_model && aimogen_is_non_retryable_astra_error($api_call->get_error_message()))
+        {
+            $error = 'Administrator review required: Astra stopped this conversation with a non-retryable misalignment policy violation. Preserve the request, response, and tool-call IDs for review.';
+            return false;
+        }
         if (isset($aimogen_Main_Settings['max_retry']) && is_numeric($aimogen_Main_Settings['max_retry']) && intval($aimogen_Main_Settings['max_retry']) > $retry_count) {
             $token = aimogen_try_new_key(trim($aimogen_Main_Settings['app_id']), $token);
             aimogen_log_to_file('Retrying (' . (intval($retry_count) + 1) . ') API call after initial failure: ' . json_encode($api_call));
@@ -1920,6 +1964,11 @@ function aimogen_generate_response_api($token, $model, $input, $available_tokens
         }
         if (isset($result->error)) {
             $error_data = $result->error;
+            if($is_astra_model && ((isset($error_data->code) && aimogen_is_non_retryable_astra_error((string) $error_data->code)) || (isset($error_data->message) && aimogen_is_non_retryable_astra_error((string) $error_data->message))))
+            {
+                $error = 'Administrator review required: Astra stopped this conversation with a non-retryable misalignment policy violation. Preserve the request, response, and tool-call IDs for review.';
+                return false;
+            }
             if ($error_data->type == 'insufficient_quota') {
                 $error = 'Error: You exceeded your OpenAI quota limit for this API key. Please check details here: https://platform.openai.com/docs/guides/rate-limits';
                 return false;
@@ -1970,6 +2019,29 @@ function aimogen_generate_response_api($token, $model, $input, $available_tokens
 }
 function aimogen_generate_text_assistant($token, $assistant_id, $local_assistant_id, $role, $content, &$thread_id, $no_internet = false, $no_embeddings = false, $env = '', $retry_count = 0, $embedding_namespace = '', $stream = false, $function_result = '', $vision_file = '', $file_data = '') 
 {
+    if(defined('AIMOGEN_ASSISTANTS_API_RETIRED') && AIMOGEN_ASSISTANTS_API_RETIRED)
+    {
+        $finish_reason = '';
+        $fallback_error = '';
+        $available_tokens = defined('AIMOGEN_DEFAULT_MAX_TOKENS') ? AIMOGEN_DEFAULT_MAX_TOKENS : 2048;
+        do_action('aimogen_assistant_fallback_to_default_model', $assistant_id, AIMOGEN_DEFAULT_MODEL, $content);
+        $response_text = aimogen_generate_text($token, AIMOGEN_DEFAULT_MODEL, $content, $available_tokens, 1, 1, 0, 0, true, $env, $retry_count, $finish_reason, $fallback_error, $no_internet, $no_embeddings, $stream, $vision_file, $content, $role, '', $thread_id, $embedding_namespace, $function_result, $file_data, false, false, array(), '');
+        if($response_text === false)
+        {
+            return false;
+        }
+        return array(
+            'content' => array(
+                array(
+                    'type' => 'text',
+                    'text' => array(
+                        'value' => $response_text,
+                        'annotations' => array()
+                    )
+                )
+            )
+        );
+    }
     $error = '';
     $aicontent = '';
     try
@@ -3216,7 +3288,7 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
     }
     elseif (aimogen_is_google_model($model)) 
     {
-        if(in_array($model, AIMOGEN_GOOGLE_MODELS) === false)
+        if(aimogen_is_google_model($model) === false)
         {
             $error = 'This model is not currently supported by Google API: ' . $model;
             return false;
@@ -3640,13 +3712,13 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
     else
     {
         //using the new Responses API o1-pro supported only in responses
-        if(( aimogen_is_o1_pro_model($model) || (isset($aimogen_Main_Settings['responses_api']) && $aimogen_Main_Settings['responses_api'] == 'on')) && (!isset($aimogen_Main_Settings['api_selector']) || trim($aimogen_Main_Settings['api_selector']) == 'openai') )
+        if(( aimogen_is_o1_pro_model($model) || aimogen_is_openai_astra_model($model) || (isset($aimogen_Main_Settings['responses_api']) && $aimogen_Main_Settings['responses_api'] == 'on')) && (!isset($aimogen_Main_Settings['api_selector']) || trim($aimogen_Main_Settings['api_selector']) == 'openai' || aimogen_is_openai_astra_model($model)) )
         {
             $instructions = null;
             $result = aimogen_generate_response_api($token, $model, $aicontent, null, $temperature, $top_p, $stream, $instructions, null, $store_data, $functions, $query, 0, $enabled_mcp_servers, $error);
             if($result === false)
             {
-                if (isset($aimogen_Main_Settings['max_retry']) && $aimogen_Main_Settings['max_retry'] != '' && is_numeric($aimogen_Main_Settings['max_retry']) && intval($aimogen_Main_Settings['max_retry']) > $retry_count)
+                if (!aimogen_is_non_retryable_astra_error($error) && isset($aimogen_Main_Settings['max_retry']) && $aimogen_Main_Settings['max_retry'] != '' && is_numeric($aimogen_Main_Settings['max_retry']) && intval($aimogen_Main_Settings['max_retry']) > $retry_count)
                 {
                     $token = aimogen_try_new_key(trim($aimogen_Main_Settings['app_id']), $token);
                     aimogen_log_to_file('Retrying (' . (intval($retry_count) + 1) . ') responses API call');
@@ -3852,7 +3924,7 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
             if (isset($aimogen_Main_Settings['api_selector']) && trim($aimogen_Main_Settings['api_selector']) == 'custom' && isset($aimogen_Main_Settings['custom_endpoint']) && trim($aimogen_Main_Settings['custom_endpoint'], ' /') != '') 
             {//don't store results for custom endpoints
             }
-            else
+            elseif (aimogen_get_openai_processing_region($aimogen_Main_Settings) !== 'eu')
             {
                 $base_params['store'] = true;
             }
@@ -3890,7 +3962,7 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
         }
         else
         {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url($aimogen_Main_Settings);
         }
         $api_call = wp_remote_post(
             $api_endpoint . '/v1/chat/completions',
@@ -6115,7 +6187,8 @@ function aimogen_create_openai_video( $prompt, $model = 'sora-2', $size = '1280x
             }
         }
 
-        $response = wp_remote_post( 'https://api.openai.com/v1/videos', [
+        $api_endpoint = aimogen_get_openai_api_base_url();
+        $response = wp_remote_post( $api_endpoint . '/v1/videos', [
             'headers' => [
                 'Authorization' => 'Bearer ' . $token,
                 'Content-Type'  => 'application/json',
@@ -6199,9 +6272,10 @@ function aimogen_check_openai_video_status( $video_ids)
         }
 
         $videos = [];
+        $api_endpoint = aimogen_get_openai_api_base_url();
         foreach ( $video_ids as $video_id ) 
         {
-            $response = wp_remote_get( 'https://api.openai.com/v1/videos/' . $video_id, [
+            $response = wp_remote_get( $api_endpoint . '/v1/videos/' . $video_id, [
                 'headers' => [
                     'Authorization' => 'Bearer ' . $token
                 ],
@@ -6293,7 +6367,8 @@ function aimogen_download_and_save_video( $video_id, $api_key, $ai_metadata = []
 {
     try 
     {
-        $response = wp_remote_get( 'https://api.openai.com/v1/videos/' . $video_id . '/content', [
+        $api_endpoint = aimogen_get_openai_api_base_url();
+        $response = wp_remote_get( $api_endpoint . '/v1/videos/' . $video_id . '/content', [
             'headers' => [
                 'Authorization' => 'Bearer ' . $api_key
             ],
@@ -6373,7 +6448,8 @@ function aimogen_download_video( $video_id, $api_key )
             throw new Exception( 'A video_id is required' );
         }
         $temp_file = wp_tempnam( $video_id . '.mp4' );
-        $response = wp_remote_get( 'https://api.openai.com/v1/videos/' . $video_id . '/content', [
+        $api_endpoint = aimogen_get_openai_api_base_url();
+        $response = wp_remote_get( $api_endpoint . '/v1/videos/' . $video_id . '/content', [
             'headers' => [
                 'Authorization' => 'Bearer ' . $api_key
             ],
@@ -6404,7 +6480,8 @@ function aimogen_delete_video( $video_id, $api_key )
         if ( empty( $video_id ) ) {
             throw new Exception( 'A video_id is required' );
         }
-        $response = wp_remote_request( 'https://api.openai.com/v1/videos/' . $video_id, [
+        $api_endpoint = aimogen_get_openai_api_base_url();
+        $response = wp_remote_request( $api_endpoint . '/v1/videos/' . $video_id, [
             'method' => 'DELETE',
             'headers' => [
                 'Authorization' => 'Bearer ' . $api_key
@@ -6435,7 +6512,8 @@ function aimogen_save_video_to_library( $video_id, $filename, $api_key )
         if ( empty( $video_id ) ) {
             throw new Exception( 'video_id is required' );
         }
-        $response = wp_remote_get( 'https://api.openai.com/v1/videos/' . $video_id . '/content', [
+        $api_endpoint = aimogen_get_openai_api_base_url();
+        $response = wp_remote_get( $api_endpoint . '/v1/videos/' . $video_id . '/content', [
             'headers' => [
                 'Authorization' => 'Bearer ' . $api_key
             ],
@@ -9196,7 +9274,7 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
         }
         else
         {
-            $api_endpoint = 'https://api.openai.com';
+            $api_endpoint = aimogen_get_openai_api_base_url($aimogen_Main_Settings);
         }
         $api_call = wp_remote_post(
             $api_endpoint . '/v1/images/generations',
