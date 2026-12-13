@@ -3,7 +3,7 @@
 Plugin Name: Aimogen - AI Content Writer, Editor, Chat and Automation
 Description: Free plugin for AI content creation, content editing, chatbots and many more extra features powered by OpenAI, Perplexity AI, Groq, NVIDIA and other AI providers
 Author: CodeRevolution
-Version: 1.0.9
+Version: 1.1.0
 Author URI: https://wpbay.com/store/coderevolution/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ defined('ABSPATH') or die();
 
 if(!defined('AIMOGEN_LITE_MAJOR_VERSION'))
 {
-    define('AIMOGEN_LITE_MAJOR_VERSION', '1.0.9');
+    define('AIMOGEN_LITE_MAJOR_VERSION', '1.1.0');
 }
 
 add_filter( 'aimogen-is-installed', '__return_true' );
@@ -27,6 +27,13 @@ require_once (dirname(__FILE__) . "/aimogen-ajax-actions.php");
 require_once (dirname(__FILE__) . "/aimogen-do-post.php");
 require_once (dirname(__FILE__) . "/aimogen-streaming.php");
 require_once (dirname(__FILE__) . "/api/class-aimogen-integration-api.php");
+// Lite modules: each one stands down when Aimogen Pro is active (Pro ships the full versions).
+require_once (dirname(__FILE__) . "/aimogen-lite-common.php");
+require_once (dirname(__FILE__) . "/aimogen-lite-visibility.php");
+require_once (dirname(__FILE__) . "/aimogen-lite-in-short.php");
+require_once (dirname(__FILE__) . "/aimogen-lite-editor.php");
+require_once (dirname(__FILE__) . "/aimogen-lite-transcripts.php");
+require_once (dirname(__FILE__) . "/aimogen-lite-wpai.php");
 
 use \Aimogen\ImageResize;
 function aimogen_get_version() {
@@ -422,6 +429,13 @@ function aimogen_get_max_tokens($model)
         'gpt-5.6-terra' => 127000, //32768 for output, 1047576 for input
         'gpt-5.6-sol' => 127000, //32768 for output, 1047576 for input
         'gpt-6-astra' => 128000, //128000 for output, 1050000 for input
+        'gpt-6.3-astra' => 128000, //128000 for output, 1050000 context
+        'gpt-6.2-astra' => 128000,
+        'gpt-6.2-sol' => 128000,
+        'gpt-6.1-sol' => 127000,
+        'gpt-6.1-terra' => 127000,
+        'gpt-6-sol' => 127000,
+        'gpt-6-luna' => 127000,
         'gpt-5.4' => 127000, //32768 for output, 1047576 for input
         'gpt-5.4-mini' => 127000, //32768 for output, 1047576 for input
         'gpt-5.4-nano' => 127000, //32768 for output, 1047576 for input
@@ -465,6 +479,12 @@ function aimogen_get_max_tokens($model)
         'claude-fable-5' => 120000, //120000,
         'claude-fable-5-1' => 120000, //120000,
         'claude-mythos-5' => 120000, //120000,
+        'claude-fable-5-2' => 120000, //120000,
+        'claude-mythos-5-1' => 120000, //120000,
+        'claude-mythos-5-2' => 120000, //120000,
+        'claude-opus-5-5' => 4000, //4096,
+        'claude-sonnet-5-5' => 4000, //4096,
+        'claude-haiku-5-5' => 4000, //4096,
         'claude-opus-4-7' => 4000, //4096,
         'claude-opus-4-6' => 4000, //4096,
         'claude-opus-4-8' => 4000, //4096,
@@ -481,6 +501,10 @@ function aimogen_get_max_tokens($model)
         //google api limits https://cloud.google.com/vertex-ai/docs/generative-ai/learn/models#foundation_models
         'gemini-2.0-flash-exp' => 8000, //8191,
         'gemini-3.8-flash' => 65000, //65536,
+        'gemini-3.7-flash' => 65000, //65536,
+        'gemini-3.6-flash' => 65000, //65536,
+        'gemini-3.5-flash-lite' => 65000, //65536,
+        'gemini-3.1-flash-lite' => 65000, //65536,
         'gemini-2.0-flash' => 8000, //8191,
         'gemini-2.0-flash-lite' => 8000, //8191,
         'chat-bison-001' => 1000, //1024,
@@ -490,9 +514,12 @@ function aimogen_get_max_tokens($model)
         'grok-4.20-0309-reasoning' => 8000,
         'grok-4.3' => 8000,
         'grok-4.5' => 8000,
+        'grok-4.6' => 8000,
+        'grok-4.7' => 8000,
         'grok-build-0.1' => 8000,
         'text-embedding-005' => 2048, //2048,
         'gemini-embedding-001' => 2048, //2048,
+        'gemini-embedding-2' => 2048, //2048,
         'gemini-embedding-2-preview' => 2048, //2048,
     );
     $model_tokens = array_merge($model_tokens, aimogen_get_perplexity_model_tokens());
@@ -547,6 +574,13 @@ function aimogen_get_max_input_tokens($model)
         'gpt-5.6-terra' => 1000000, //32768 for output, 1047576 for input
         'gpt-5.6-sol' => 1000000, //32768 for output, 1047576 for input
         'gpt-6-astra' => 1050000, //128000 for output, 1050000 for input
+        'gpt-6.3-astra' => 922000, //922000 max input, 1050000 context
+        'gpt-6.2-astra' => 922000,
+        'gpt-6.2-sol' => 922000,
+        'gpt-6.1-sol' => 1000000,
+        'gpt-6.1-terra' => 1000000,
+        'gpt-6-sol' => 1000000,
+        'gpt-6-luna' => 1000000,
         'gpt-5.4' => 1000000, //32768 for output, 1047576 for input
         'gpt-5.4-mini' => 390000, //32768 for output, 1047576 for input
         'gpt-5.4-nano' => 390000, //32768 for output, 1047576 for input
@@ -590,6 +624,12 @@ function aimogen_get_max_input_tokens($model)
         'claude-fable-5' => 999000, //1000000,
         'claude-fable-5-1' => 999000, //1000000,
         'claude-mythos-5' => 999000, //1000000,
+        'claude-fable-5-2' => 999000, //1000000,
+        'claude-mythos-5-1' => 999000, //1000000,
+        'claude-mythos-5-2' => 999000, //1000000,
+        'claude-opus-5-5' => 199800, //200000,
+        'claude-sonnet-5-5' => 199800, //200000,
+        'claude-haiku-5-5' => 199800, //200000,
         'claude-opus-4-7' => 199800, //200000,
         'claude-opus-4-6' => 199800, //200000,
         'claude-opus-4-8' => 199800, //200000,
@@ -606,6 +646,10 @@ function aimogen_get_max_input_tokens($model)
         //google api limits https://cloud.google.com/vertex-ai/docs/generative-ai/learn/models#foundation_models
         'gemini-2.0-flash-exp' => 999000, //1000000,
         'gemini-3.8-flash' => 999000, //1048576,
+        'gemini-3.7-flash' => 999000, //1048576,
+        'gemini-3.6-flash' => 999000, //1048576,
+        'gemini-3.5-flash-lite' => 999000, //1048576,
+        'gemini-3.1-flash-lite' => 999000, //1048576,
         'gemini-2.0-flash' => 999000, //1000000,
         'gemini-2.0-flash-lite' => 999000, //1000000,
         'gemini-2.0-flash-thinking-exp-01-21' => 999000, //1000000,
@@ -628,9 +672,12 @@ function aimogen_get_max_input_tokens($model)
         'grok-4.20-0309-reasoning' => 250000,
         'grok-4.3' => 250000,
         'grok-4.5' => 250000,
+        'grok-4.6' => 250000,
+        'grok-4.7' => 250000,
         'grok-build-0.1' => 250000,
         'text-embedding-005' => 2048, //2048,
         'gemini-embedding-001' => 2048, //2048,
+        'gemini-embedding-2' => 2048, //2048,
         'gemini-embedding-2-preview' => 2048, //2048,
     );
     $model_tokens = array_merge($model_tokens, aimogen_get_perplexity_model_tokens());
@@ -798,6 +845,8 @@ function aimogen_get_xai_model_tokens()
         'grok-4.20-0309-reasoning' => 128000,
         'grok-4.3' => 128000,
         'grok-4.5' => 250000,
+        'grok-4.6' => 250000,
+        'grok-4.7' => 250000,
         'grok-build-0.1' => 128000,
     );
 }
@@ -6321,7 +6370,7 @@ sentence_ending => .;!;!!',
             'run_after' => '',
             'max_len' => '',
             'ai_image_size' => '512x512',
-            'ai_image_model' => 'gpt-image-2',
+            'ai_image_model' => 'gpt-image-2.6-sunburst',
             'back_color' => '#ffffff',
             'form_placeholder' => 'AI Result',
             'form_append' => '',
@@ -7001,7 +7050,7 @@ Previous comments are:
             'custom_css' => '',
             'background' => '#f7f7f9',
             'image_chat_size' => '512x512',
-            'image_chat_model' => 'gpt-image-2',
+            'image_chat_model' => 'gpt-image-2.6-sunburst',
             'show_gdpr' => '',
             'gdpr_notice' => 'By using this chatbot, you consent to the collection and use of your data as outlined in our <a href=\'%%privacy_policy_url%%\' target=\'_blank\'>Privacy Policy</a>. Your data will only be used to assist with your inquiry.',
             'gdpr_checkbox' => 'I agree to the terms.',
@@ -7107,7 +7156,7 @@ Previous comments are:
             'god_mode_enable_booking' => '',
             'god_mode_enable_amazon' => '',
             'ai_image_size' => '512x512',
-            'ai_image_model' => 'gpt-image-2',
+            'ai_image_model' => 'gpt-image-2.6-sunburst',
             'god_whitelisted_functions' => '',
             'god_preview' => '',
             'god_mode_enable_twitter_post' => '',

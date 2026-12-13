@@ -1,0 +1,101 @@
+/* Aimogen AI Tools (free): editor sidebar and classic editor box. */
+.aimogen-lite-editor__panel {
+    padding: 0 16px 16px;
+}
+#aimogen-lite-editor-classic .aimogen-lite-editor__panel {
+    padding: 0;
+}
+.aimogen-lite-editor__section {
+    padding: 12px 0;
+    border-top: 1px solid #e0e0e0;
+}
+.aimogen-lite-editor__heading {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.aimogen-lite-editor__hint {
+    margin: 0 0 8px;
+    color: #50575e;
+    font-size: 12px;
+}
+.aimogen-lite-editor__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+.aimogen-lite-editor__select,
+.aimogen-lite-editor__language,
+.aimogen-lite-editor__preview {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.aimogen-lite-editor__preview {
+    margin: 0 0 6px;
+}
+.aimogen-lite-editor__section .spinner {
+    float: none;
+    margin: 6px 0 0;
+}
+.aimogen-lite-editor__error {
+    overflow-wrap: anywhere;
+    margin: 6px 0 0;
+    color: #b32d2e;
+    font-size: 12px;
+}
+.aimogen-lite-editor__error:empty {
+    display: none;
+}
+.aimogen-lite-editor__result:not(:empty) {
+    margin-top: 8px;
+}
+.aimogen-lite-editor__titles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.aimogen-lite-editor__titles li {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin: 0 0 6px;
+    padding: 6px 8px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+}
+.aimogen-lite-editor__titles li span {
+    flex: 1;
+}
+.aimogen-lite-editor__label {
+    margin: 8px 0 2px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #50575e;
+}
+.aimogen-lite-editor__before,
+.aimogen-lite-editor__after {
+    max-height: 220px;
+    overflow: auto;
+    padding: 6px 8px;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    font-size: 13px;
+}
+.aimogen-lite-editor__before {
+    background: #fcf0f1;
+}
+.aimogen-lite-editor__after {
+    margin-bottom: 6px;
+    background: #edfaef;
+}
+.aimogen-lite-editor__thumb {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 6px;
+    border-radius: 4px;
+}

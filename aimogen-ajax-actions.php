@@ -2835,12 +2835,12 @@ function aimogen_load_template_advanced() {
 'link_list5' => '',
 'link_nofollow5' => 0,
 'link_post_types5' => '',
-'image_model1a' => 'gpt-image-1',
-'image_model1b' => 'gpt-image-1',
-'image_model2' => 'gpt-image-1',
-'image_model3' => 'gpt-image-1',
-'image_model4' => 'gpt-image-1',
-'image_model6' => 'gpt-image-1',
+'image_model1a' => 'gpt-image-2.6-sunburst',
+'image_model1b' => 'gpt-image-2.6-sunburst',
+'image_model2' => 'gpt-image-2.6-sunburst',
+'image_model3' => 'gpt-image-2.6-sunburst',
+'image_model4' => 'gpt-image-2.6-sunburst',
+'image_model6' => 'gpt-image-2.6-sunburst',
             );
         }
         else
@@ -3185,14 +3185,8 @@ function aimogen_chat_submit()
     {
         $store_data = 'off';
     }
-    if(isset($_POST['user_id']))
-    {
-        $user_id = sanitize_text_field( wp_unslash($_POST['user_id']));
-    }
-    else
-    {
-        $user_id = '';
-    }
+    // Never trust a client-supplied user_id (used for token caps and vector memory namespace).
+    $user_id = aimogen_get_request_chat_user_id();
     if(isset($_POST['pdf_data']))
     {
         $embedding_namespace = sanitize_text_field( wp_unslash($_POST['pdf_data']));
@@ -6352,7 +6346,7 @@ function aimogen_imager() {
     {
         $image_size = $aimogen_Main_Settings['assistant_image_size'];
     }
-    $image_model = 'gpt-image-2';
+    $image_model = 'gpt-image-2.6-sunburst';
 	if (isset($aimogen_Main_Settings['assistant_image_model']) && trim($aimogen_Main_Settings['assistant_image_model']) != '') 
     {
         $image_model = $aimogen_Main_Settings['assistant_image_model'];
@@ -6603,12 +6597,8 @@ function aimogen_image_chat_submit()
     {
         $user_token_cap_per_day = intval($user_token_cap_per_day);
     }
-	$raw_user_id = '';
-    if ( isset( $_POST['user_id'] ) ) {
-        $raw_user_id = wp_unslash( $_POST['user_id'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-    }
-
-    $user_id = sanitize_text_field( $raw_user_id );
+    // Never trust a client-supplied user_id (used for token caps).
+    $user_id = aimogen_get_request_chat_user_id();
 
 	$input_text = sanitize_text_field( wp_unslash($_POST['input_text']));
     $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
@@ -6652,7 +6642,7 @@ function aimogen_image_chat_submit()
     {
         $image_size = $aimogen_Chatbot_Settings['image_chat_size'];
     }
-    $image_chat_model = 'gpt-image-2';
+    $image_chat_model = 'gpt-image-2.6-sunburst';
 	if (isset($aimogen_Chatbot_Settings['image_chat_model']) && trim($aimogen_Chatbot_Settings['image_chat_model']) != '') 
     {
         $image_chat_model = $aimogen_Chatbot_Settings['image_chat_model'];
@@ -6707,13 +6697,10 @@ function aimogen_user_meta_save()
         wp_send_json($aimogen_result);
 	    wp_die();
     }
-    if(!isset($_POST['user_id']))
-    {
-        $aimogen_result = array('status' => 'error', 'msg' => 'Failed to save persistent conversation, no user_id');
-        wp_send_json($aimogen_result);
-	    wp_die();
-    }
-	$user_id = sanitize_text_field( wp_unslash($_POST['user_id']));
+    // Never trust a client-supplied user_id: resolve the owner server-side.
+    // Logged-in users write to their own user meta; guests may only write to the
+    // transient bound to their existing (validated) guest cookie.
+    $user_id = aimogen_get_request_chat_user_id();
     if(!isset($_POST['persistent']))
     {
         $aimogen_result = array('status' => 'error', 'msg' => 'Failed to save persistent conversation, no persistentid');
@@ -6928,13 +6915,9 @@ function aimogen_record_user_usage()
 	    wp_die();
     }
 	$input_text = sanitize_text_field( wp_unslash($_POST['input_text']));
-    if(!isset($_POST['user_id']))
-    {
-        $aimogen_result = array('status' => 'error', 'msg' => 'Failed to save persistent conversation, no user_id');
-        wp_send_json($aimogen_result);
-	    wp_die();
-    }
-	$user_id = sanitize_text_field( wp_unslash($_POST['user_id']));
+    // Never trust a client-supplied user_id: token usage is only tracked for the
+    // logged-in user (stored in user meta).
+    $user_id = get_current_user_id();
     if(!isset($_POST['user_token_cap_per_day']))
     {
         $aimogen_result = array('status' => 'error', 'msg' => 'Failed to save persistent conversation, no user_token_cap_per_day');

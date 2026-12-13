@@ -94,14 +94,8 @@ if(!class_exists('Aimogen_lite_Streaming'))
                         {
                             $file_data = '';
                         }
-                        if(isset($_REQUEST['user_id']))
-                        {
-                            $user_id = sanitize_text_field( wp_unslash($_REQUEST['user_id']));
-                        }
-                        else
-                        {
-                            $user_id = '';
-                        }
+                        // Never trust a client-supplied user_id (used for token caps and vector memory namespace).
+                        $user_id = aimogen_get_request_chat_user_id();
                         $forced_functions = array();
                         if(isset($_REQUEST['enable_god_mode']))
                         {
@@ -656,14 +650,8 @@ if(!class_exists('Aimogen_lite_Claude_Streaming'))
                         {
                             $user_token_cap_per_day = '';
                         }
-                        if(isset($_REQUEST['user_id']))
-                        {
-                            $user_id = sanitize_text_field( wp_unslash($_REQUEST['user_id']));
-                        }
-                        else
-                        {
-                            $user_id = '';
-                        }
+                        // Never trust a client-supplied user_id (used for token caps and vector memory namespace).
+                        $user_id = aimogen_get_request_chat_user_id();
                         if(isset($_REQUEST['file_data']))
                         {
                             $file_data = sanitize_text_field( wp_unslash($_REQUEST['file_data']));

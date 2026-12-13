@@ -9,7 +9,7 @@ use Exception;
 class OpenRouter
 {
     private $engine = "davinci";
-    private $model = "gpt-3.5-turbo-instruct";
+    private $model = "gpt-6.1-terra";
     private $chatModel = "gpt-4.1-mini";
     private $headers;
     private $headers2;

@@ -3,7 +3,8 @@ defined('ABSPATH') or die();
 
 function aimogen_is_openai_astra_model($model)
 {
-    return is_string($model) && preg_match('/(^|\/)gpt-6-astra(?:$|[\s:\/-])/i', $model) === 1;
+    // Matches gpt-6-astra and its point releases (gpt-6.2-astra, gpt-6.3-astra, ...).
+    return is_string($model) && preg_match('/(^|\/)gpt-6(?:\.\d+)?-astra(?:$|[\s:\/-])/i', $model) === 1;
 }
 
 function aimogen_normalize_astra_reasoning_effort($reasoning)
@@ -42,6 +43,121 @@ function aimogen_is_non_retryable_astra_error($error)
 {
     return is_string($error) && stripos($error, 'misalignment_policy_violation') !== false;
 }
+
+/**
+ * Models the providers have already shut down, mapped to the replacement each provider recommends
+ * (the same schedule Aimogen Pro uses). They were removed from the model lists; saved settings,
+ * shortcodes and forms that still name one are sent to the replacement instead of failing.
+ * Models that are only scheduled to retire stay in the lists until their date.
+ *
+ * Values: array(replacement, provider[, retirement date]). OpenAI entries are skipped while Azure
+ * is the selected backend, because Azure deployments follow Microsoft's own retirement schedule.
+ * An entry with a date (Y-m-d, UTC) is redirected only from that day on.
+ */
+function aimogen_free_retired_model_map()
+{
+    return array(
+        // OpenAI
+        'gpt-3.5-turbo-instruct'              => array('gpt-5.6-terra', 'openai'),
+        'gpt-3.5-turbo-instruct-0914'         => array('gpt-5.6-terra', 'openai'),
+        'gpt-3.5-turbo-1106'                  => array('gpt-5.6-terra', 'openai'),
+        'gpt-3.5-turbo-16k'                   => array('gpt-5.6-terra', 'openai'),
+        'gpt-3.5-turbo'                       => array('gpt-5.6-terra', 'openai'),
+        'gpt-3.5-turbo-0125'                  => array('gpt-5.6-terra', 'openai'),
+        'gpt-4'                               => array('gpt-5.6-sol', 'openai'),
+        'gpt-4-0613'                          => array('gpt-5.6-sol', 'openai'),
+        'gpt-4-1106-preview'                  => array('gpt-5.6-sol', 'openai'),
+        'gpt-4-0125-preview'                  => array('gpt-5.6-sol', 'openai'),
+        'gpt-4-turbo-preview'                 => array('gpt-5.6-sol', 'openai'),
+        'gpt-4-turbo'                         => array('gpt-5.6-sol', 'openai'),
+        'gpt-4-turbo-2024-04-09'              => array('gpt-5.6-sol', 'openai'),
+        'gpt-4.1-nano'                        => array('gpt-5.6-luna', 'openai'),
+        'gpt-4.1-nano-2025-04-14'             => array('gpt-5.6-luna', 'openai'),
+        'gpt-4o-2024-05-13'                   => array('gpt-5.6-sol', 'openai'),
+        'gpt-4o-search-preview'               => array('gpt-5.6-terra', 'openai'),
+        'gpt-4o-mini-search-preview'          => array('gpt-5.6-terra', 'openai'),
+        'o1'                                  => array('gpt-5.6-sol', 'openai'),
+        'o1-2024-12-17'                       => array('gpt-5.6-sol', 'openai'),
+        'o1-pro'                              => array('gpt-5.6-sol', 'openai'),
+        'o3-mini'                             => array('gpt-5.6-sol', 'openai'),
+        'o3-mini-2025-01-31'                  => array('gpt-5.6-sol', 'openai'),
+        'o4-mini'                             => array('gpt-5.6-terra', 'openai'),
+        'o4-mini-2025-04-16'                  => array('gpt-5.6-terra', 'openai'),
+        'gpt-5'                               => array('gpt-6.2-sol', 'openai'),
+        'gpt-5-2025-08-07'                    => array('gpt-6.2-sol', 'openai'),
+        'gpt-5-mini'                          => array('gpt-6.1-terra', 'openai'),
+        'gpt-5-mini-2025-08-07'               => array('gpt-6.1-terra', 'openai'),
+        'gpt-5-nano'                          => array('gpt-6-luna', 'openai'),
+        'gpt-5-nano-2025-08-07'               => array('gpt-6-luna', 'openai'),
+        'gpt-5-pro'                           => array('gpt-6.2-sol', 'openai'),
+        'gpt-5-pro-2025-10-06'                => array('gpt-6.2-sol', 'openai'),
+        'o3'                                  => array('gpt-6.2-sol', 'openai'),
+        'o3-2025-04-16'                       => array('gpt-6.2-sol', 'openai'),
+        'o3-pro'                              => array('gpt-6.2-sol', 'openai'),
+        'o3-pro-2025-06-10'                   => array('gpt-6.2-sol', 'openai'),
+        'gpt-image-1'                         => array('gpt-image-2.5-sunburst', 'openai'),
+        'gpt-image-1-mini'                    => array('gpt-image-2.6-sunburst', 'openai'),
+        'gpt-image-1.5'                       => array('gpt-image-2.6-sunburst', 'openai'),
+        'chatgpt-image-latest'                => array('gpt-image-2.6-sunburst', 'openai'),
+        'gpt-image-2'                         => array('gpt-image-2.6-sunburst', 'openai', '2027-02-10'),
+        // Anthropic
+        'claude-sonnet-4-5-20250929'          => array('claude-sonnet-5-5', ''),
+        'claude-opus-4-1-20250805'            => array('claude-opus-4-8', ''),
+        'claude-opus-4-20250514'              => array('claude-opus-4-8', ''),
+        'claude-sonnet-4-20250514'            => array('claude-sonnet-5-5', ''),
+        'claude-3-haiku-20240307'             => array('claude-haiku-4-5-20251001', ''),
+        'claude-3-7-sonnet-20250219'          => array('claude-sonnet-5-5', ''),
+        'claude-3-5-haiku-20241022'           => array('claude-haiku-4-5-20251001', ''),
+        // Google (no longer served at all)
+        'gemini-2.5-pro-exp-03-25'            => array('gemini-3.8-flash', ''),
+        'gemini-2.5-flash-preview-04-17'      => array('gemini-3.6-flash', ''),
+        'gemini-2.5-flash-lite-preview-06-17' => array('gemini-2.5-flash-lite', ''),
+        'gemini-2.0-pro-exp-02-05'            => array('gemini-3.8-flash', ''),
+        'gemini-2.0-flash-thinking-exp-01-21' => array('gemini-3.8-flash', ''),
+        'gemini-2.0-flash-exp'                => array('gemini-3.8-flash', ''),
+        'gemini-2.0-flash'                    => array('gemini-3.8-flash', ''),
+        'gemini-2.0-flash-lite'               => array('gemini-2.5-flash-lite', ''),
+        'gemma-3-27b-it'                      => array('gemini-2.5-flash-lite', ''),
+        'chat-bison-001'                      => array('gemini-3.8-flash', ''),
+        'text-bison-001'                      => array('gemini-3.8-flash', ''),
+        'gemini-3.1-flash-lite-preview'       => array('gemini-3.1-flash-lite', ''),
+        // Groq
+        'llama-3.1-8b-instant'                => array('openai/gpt-oss-20b', ''),
+        'llama-3.3-70b-versatile'             => array('openai/gpt-oss-120b', ''),
+        'canopylabs/orpheus-arabic-saudi'     => array('openai/gpt-oss-20b', ''),
+        'canopylabs/orpheus-v1-english'       => array('openai/gpt-oss-20b', ''),
+        'meta-llama/llama-prompt-guard-2-22m' => array('openai/gpt-oss-20b', ''),
+        'meta-llama/llama-prompt-guard-2-86m' => array('openai/gpt-oss-20b', ''),
+        // xAI and Perplexity
+        'grok-build-0.1'                      => array('grok-4.7', ''),
+        'sonar-reasoning'                     => array('sonar-reasoning-pro', ''),
+    );
+}
+
+/** The model to request: the provider's replacement for a shut-down model, otherwise the model unchanged. */
+function aimogen_free_resolve_retired_model($model)
+{
+    if(!is_string($model) || $model === '')
+    {
+        return $model;
+    }
+    $map = aimogen_free_retired_model_map();
+    $key = trim($model);
+    if(!isset($map[$key]))
+    {
+        return $model;
+    }
+    if(!empty($map[$key][2]) && gmdate('Y-m-d') < $map[$key][2])
+    {
+        return $model; // Still served until its retirement date.
+    }
+    if($map[$key][1] === 'openai' && function_exists('aimogen_check_if_azure') && aimogen_check_if_azure(get_option('aimogen_Main_Settings', false)))
+    {
+        return $model;
+    }
+    return $map[$key][0];
+}
+add_filter('aimogen_model_selection', 'aimogen_free_resolve_retired_model');
 
 /**
  * Return the configured OpenAI processing region.
@@ -96,6 +212,18 @@ function aimogen_get_openai_api_base_url($settings = null)
     return 'https://api.openai.com';
 }
 
+if (!function_exists('aimogen_translate_stability'))
+{
+    /**
+     * Image prompts are translated to English only in Aimogen Pro. The free version has no
+     * translation module, so prompts are sent as written (without this, every image and
+     * Stability call failed with a fatal "undefined function" error).
+     */
+    function aimogen_translate_stability($text)
+    {
+        return $text;
+    }
+}
 require_once (dirname(__FILE__) . "/aimogen-generators.php");
 $aimogen_language_by_locale = array(
 'af_NA' => "Afrikaans (Namibia)",
@@ -5637,12 +5765,35 @@ function aimogen_removeUrlParameter($url, $paramKey) {
 
     return $updatedUrl;
 }
+/**
+ * Resolve the chat owner for the current request, server-side only.
+ * Returns the logged-in user ID, or the guest UUID from an existing valid
+ * aimogen_guest_id cookie, or 0. Never generates a cookie (safe to call after
+ * output has started, e.g. while streaming). Request parameters such as
+ * $_POST['user_id'] must never be used for this.
+ */
+function aimogen_get_request_chat_user_id() {
+    $user_id = get_current_user_id();
+    if ( $user_id == 0 && ! empty( $_COOKIE['aimogen_guest_id'] ) ) {
+        $guest_id = sanitize_text_field( wp_unslash( $_COOKIE['aimogen_guest_id'] ) );
+        if ( wp_is_uuid( $guest_id, 4 ) ) {
+            return $guest_id;
+        }
+    }
+    return $user_id;
+}
 function aimogen_get_guest_id() {
 
     if ( ! empty( $_COOKIE['aimogen_guest_id'] ) ) {
-        return sanitize_text_field(
+        $cookie_guest_id = sanitize_text_field(
             wp_unslash( $_COOKIE['aimogen_guest_id'] )
         );
+        // Only accept IDs in the format we generate. A numeric value would be
+        // treated as a real WP user ID by callers (is_numeric checks), letting a
+        // guest read or write another user's data via a forged cookie.
+        if ( wp_is_uuid( $cookie_guest_id, 4 ) ) {
+            return $cookie_guest_id;
+        }
     }
 
     $guest_id = wp_generate_uuid4();
@@ -9803,7 +9954,7 @@ function aimogen_is_claude_3_model($model)
 }
 function aimogen_is_new_token_window_model($model)
 {
-    if(aimogen_is_chatgpt_turbo_model($model) || aimogen_is_chatgpt35_16k_context_model($model) || aimogen_is_chatgpt_o_model($model) || aimogen_is_o1_model($model))
+    if(aimogen_is_chatgpt_turbo_model($model) || aimogen_is_chatgpt35_16k_context_model($model) || aimogen_is_chatgpt_o_model($model) || aimogen_is_o1_model($model) || $model === 'gpt-6.3-astra' || $model === 'gpt-6.2-astra' || $model === 'gpt-6.2-sol')
     {
         return true;
     }
@@ -9871,7 +10022,7 @@ function aimogen_is_gpt5_model($model)
 }
 function aimogen_some_params_not_supported($model)
 {
-    if($model == 'gpt-4o-mini-search-preview' || $model == 'gpt-4o-search-preview' || $model == 'gpt-5.2-pro-2025-12-11' || $model == 'gpt-5.2-pro' || $model == 'gpt-5.4-pro' || $model == 'gpt-5.5-pro' || $model == 'gpt-5.5' || $model == 'gpt-5.6-luna' || $model == 'gpt-5.6-terra' || $model == 'gpt-5.6-sol' || $model == 'gpt-6-astra')
+    if($model == 'gpt-4o-mini-search-preview' || $model == 'gpt-4o-search-preview' || $model == 'gpt-5.2-pro-2025-12-11' || $model == 'gpt-5.2-pro' || $model == 'gpt-5.4-pro' || $model == 'gpt-5.5-pro' || $model == 'gpt-5.5' || $model == 'gpt-5.6-luna' || $model == 'gpt-5.6-terra' || $model == 'gpt-5.6-sol' || $model == 'gpt-6-astra' || $model == 'gpt-6-luna' || $model == 'gpt-6-sol' || $model == 'gpt-6.1-sol' || $model == 'gpt-6.1-terra' || $model == 'gpt-6.2-astra' || $model == 'gpt-6.2-sol' || $model == 'gpt-6.3-astra')
     {
         return true;
     }
@@ -9988,6 +10139,10 @@ function aimogen_is_chatgpt_5_model($model)
         return true;
     }
     elseif($model == 'gpt-6-astra')
+    {
+        return true;
+    }
+    elseif($model == 'gpt-6-sol' || $model == 'gpt-6.1-sol' || $model == 'gpt-6.2-sol' || $model == 'gpt-6.1-terra' || $model == 'gpt-6-luna')
     {
         return true;
     }

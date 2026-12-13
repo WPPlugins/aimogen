@@ -1,0 +1,48 @@
+/* Aimogen "In Short" summary box (front end). Inherits the theme's font and colors. */
+.aimogen-in-short {
+    --aimogen-in-short-accent: #2563eb;
+    box-sizing: border-box;
+    margin: 0 0 1.75em;
+    padding: 1em 1.25em;
+    border-left: 4px solid var(--aimogen-in-short-accent);
+    border-radius: 8px;
+    background: rgba(37, 99, 235, 0.06);
+    background: color-mix(in srgb, var(--aimogen-in-short-accent) 7%, transparent);
+    font-size: 0.97em;
+    line-height: 1.6;
+}
+.aimogen-in-short--outline {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border: 1px solid color-mix(in srgb, var(--aimogen-in-short-accent) 35%, transparent);
+    background: transparent;
+}
+.aimogen-in-short--minimal {
+    padding: 0.15em 0 0.15em 1em;
+    border-radius: 0;
+    background: transparent;
+}
+.aimogen-in-short .aimogen-in-short__label {
+    margin: 0 0 0.35em;
+    color: var(--aimogen-in-short-accent);
+    font-size: 0.78em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+.aimogen-in-short .aimogen-in-short__body p {
+    margin: 0;
+}
+.aimogen-in-short .aimogen-in-short__body p + p {
+    margin-top: 0.6em;
+}
+.aimogen-in-short .aimogen-in-short__body ul {
+    margin: 0;
+    padding-left: 1.2em;
+}
+.aimogen-in-short .aimogen-in-short__body li {
+    margin: 0.25em 0;
+}
+.aimogen-in-short .aimogen-in-short__body li:first-child {
+    margin-top: 0;
+}

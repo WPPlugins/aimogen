@@ -510,6 +510,9 @@ foreach($language_names as $ln)
 							</div>
 	<input type="number" min="1" step="1" name="max_tokens" id="max_tokens" class="aimogen_gutenberg_input" value="4000" placeholder="Max Tokens">
    <div class="clear"></div>
+<?php if (defined('AIMOGEN_ASSISTANTS_API_RETIRED') && AIMOGEN_ASSISTANTS_API_RETIRED) { ?>
+					<input type="hidden" id="assistant_id_single" name="assistant_id_single" value="">
+<?php } else { ?>
 					<div class="cr-align-left">
 	<div class="tool" data-tip="Select the AI Assistant you wish to use for the content creator."><?php echo esc_html__("Model", 'aimogen');?>:
                               </div>
@@ -540,6 +543,7 @@ else
 }
 ?>
     </select>
+<?php } ?>
                   <div class="clear"></div>
 					<div class="cr-align-left">
 	<div class="tool" data-tip="Select the AI model you wish to use for the content creator."><?php echo esc_html__("Model", 'aimogen');?>:

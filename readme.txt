@@ -3,9 +3,9 @@ Contributors: coderevolution
 Donate link: https://www.patreon.com/coderevolution
 Tags: ai, chatbot, openai, claude, content generator
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.0.9
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,18 +42,32 @@ Generate articles, post titles, excerpts, summaries, and custom content automati
 
 Perfect for bloggers, marketers, and content creators who want to save time.
 
-= AI Writer Inside WordPress =
+= AI Tools Inside the Post Editor =
 
-Write smarter directly inside WordPress.
+An "Aimogen AI Tools" sidebar in the block editor (and a box in the classic editor) helps while you write. Every suggestion is shown first, and nothing changes until you click Apply.
 
-Use AI to:
+- Suggest titles for the post
+- Write the excerpt
+- Write a meta description (saved for your SEO plugin, or printed by Aimogen when you have none)
+- Rewrite the selected text: improve, fix grammar and spelling, shorten, expand, simplify, make it more formal or more casual
+- Translate the selected text into another language
+- Generate a featured image for the post with AI (OpenAI image models, with your OpenAI API key)
 
-- Generate introductions
-- Write conclusions
-- Rewrite paragraphs
-- Improve grammar and readability
-- Suggest SEO-friendly titles
-- Translate content into multiple languages
+= "In Short" Summaries =
+
+Show readers a short AI summary at the top of your posts. Generate it from the post editor, or let Aimogen write it automatically when a post is published and refresh it when the post changes. Choose bullets or a paragraph, the length, the tone and where it appears, or place it anywhere with the [aimogen_in_short] shortcode.
+
+= AI Search Visibility =
+
+Help AI search engines and assistants find and understand your content:
+
+- llms.txt and llms-full.txt files generated from your published content
+- Allow or block AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others) in robots.txt
+- IndexNow: notify Bing, Yandex and other search engines as soon as you publish or update a post
+
+= Works with WordPress AI (WordPress 7.0+) =
+
+Aimogen can connect the AI providers you already set up in Aimogen to the AI features built into WordPress (Settings > Connectors), including providers without an official connector plugin: OpenAI, Anthropic, Google, OpenRouter, Perplexity, Groq, NVIDIA, xAI, Hugging Face and Ollama. It also registers abilities that WordPress AI agents and MCP clients can use to generate text and write post summaries.
 
 = Content Rewriter =
 
@@ -71,6 +85,10 @@ Ideal for:
 Add a modern AI chatbot to your website and allow visitors to interact with your content in real time.
 
 Create custom chatbot personalities and provide instant AI-powered assistance.
+
+= Chat Transcripts =
+
+See what visitors ask your chatbot. Turn on Aimogen > Chat Transcripts to save each question and reply, then browse and search the conversations. Visitor IP addresses are never stored, old transcripts are deleted automatically after the number of days you choose, and the transcripts work with the WordPress personal data export and erase tools.
 
 == AI Content Generation ==
 
@@ -92,12 +110,16 @@ Upgrade to Aimogen Pro to unlock:
 - Automated post generation from RSS feeds
 - Scheduled AI content publishing
 - Bulk content rewriting
-- AI image generation
+- Automatic AI images for generated and edited posts, and more image tools
+- More in-editor AI: write and expand sections, custom actions, inline suggestions
+- Chat analytics: engagement trends, knowledge-base gaps and the sources behind each reply
 - AI-powered comments
 - Custom prompt templates
 - Advanced workflow automation
 - More AI integrations
 - Priority updates and support
+
+Everything you set up in the free version (settings, summaries, transcripts) carries over to Aimogen Pro.
 
 [Check out Aimogen Pro](https://wpbay.com/product/aimogen-pro/)
 
@@ -216,3 +238,18 @@ Updates and fixes for detected issues
 Added support for Anthropic Claude Fable 5.1
 Added support for Google gemini-3.8-flash
 Added support for OpenAI gpt-6-astra
+
+= 1.1.0 =
+Added AI tools in the post editor: title suggestions, excerpt, meta description, rewrite, grammar, shorten, expand, simplify, tone and translate for selected text
+Added a "Generate featured image" button for posts
+Added "In Short" AI summaries for posts, with automatic generation on publish
+Added AI search visibility: llms.txt, llms-full.txt, AI crawler rules in robots.txt and IndexNow
+Added chat transcripts for the AI chatbot
+Added WordPress 7.0 AI integration: Aimogen's providers on the Connectors screen, and abilities for AI agents
+Added support for OpenAI gpt-6.3-astra and updated the model lists
+Removed retired models; settings that used them switch to their replacements automatically
+The default image model is now gpt-image-2.6-sunburst; settings that use gpt-image-2 switch to it automatically when OpenAI retires gpt-image-2 on February 10, 2027
+Fixed AI image generation failing in the free version
+Fixed AI replies losing a leading or trailing letter (C, D, x or the digits 0-2) when quotes were removed
+Fixed errors with models that do not accept a temperature setting, such as gpt-6.1-terra
+Hid the OpenAI Assistants options, since OpenAI retired the Assistants API

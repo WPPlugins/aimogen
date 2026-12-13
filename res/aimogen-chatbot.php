@@ -349,6 +349,11 @@ return;
     } else {
         $assistant_id = '';
     }
+    // The OpenAI Assistants API is retired: ignore a saved assistant so the model settings stay editable.
+    $aimogen_assistants_retired = defined('AIMOGEN_ASSISTANTS_API_RETIRED') && AIMOGEN_ASSISTANTS_API_RETIRED;
+    if ($aimogen_assistants_retired) {
+        $assistant_id = '';
+    }
     if (isset($aimogen_Chatbot_Settings['chatbot_icon'])) {
         $chatbot_icon = $aimogen_Chatbot_Settings['chatbot_icon'];
     } else {
@@ -523,6 +528,9 @@ return;
 <tr><td>
         <h2><?php echo esc_html__("Bot AI Model/Assistant Settings:", 'aimogen');?></h2>
         </td></tr>
+<?php if ($aimogen_assistants_retired) { $assistant_model = ''; ?>
+        <tr style="display:none"><td colspan="2"><input type="hidden" id="assistant_id" name="aimogen_Chatbot_Settings[assistant_id]" value=""></td></tr>
+<?php } else { ?>
         <tr>
     <td>
         <div>
@@ -591,9 +599,10 @@ if ($assistant_id != '')
     }
 }
 ?>
-    </select>  
+    </select>
     </td>
     </tr>
+<?php } ?>
     <tr class="hideAssist">
     <td>
         <div>

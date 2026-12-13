@@ -1760,6 +1760,12 @@ function aimogen_generate_response_api($token, $model, $input, $available_tokens
         'truncation' => 'auto',
         'parallel_tool_calls' => false
     ];
+    if(aimogen_some_params_not_supported($model))
+    {
+        // These models reject sampling parameters with HTTP 400.
+        unset($base_params['temperature']);
+        unset($base_params['top_p']);
+    }
     if($is_astra_model)
     {
         $base_params = aimogen_filter_astra_openai_request_options($base_params);
@@ -3445,7 +3451,7 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
             'presence_penalty' => $presence_penalty,
             'frequency_penalty' => $frequency_penalty
         ];
-        if($model == 'gpt-4o-mini-search-preview' || $model == 'gpt-4o-search-preview')
+        if(aimogen_some_params_not_supported($model))
         {
             unset($base_params['temperature']);
             unset($base_params['top_p']);
@@ -3881,7 +3887,7 @@ function aimogen_generate_text_chat($token, $model, $aicontent, $available_token
             'presence_penalty' => $presence_penalty,
             'frequency_penalty' => $frequency_penalty,
         ];
-        if($model == 'gpt-4o-mini-search-preview' || $model == 'gpt-4o-search-preview')
+        if(aimogen_some_params_not_supported($model))
         {
             unset($base_params['temperature']);
             unset($base_params['top_p']);
@@ -5103,6 +5109,79 @@ function aimogen_generate_text_google_chat($token, $model, $aicontent, $temperat
             if(empty($postData))
             {
                 $error = 'Error: Failed to encode post data: ' . print_r($js_arr, true);
+                return false;
+            }
+            break;
+        // Request bodies match Aimogen Pro: no temperature, topK or topP for Gemini 3.6 Flash and newer.
+        case 'gemini-3.8-flash':
+        case 'gemini-3.7-flash':
+        case 'gemini-3.6-flash':
+        case 'gemini-3.5-flash':
+        case 'gemini-3.5-flash-lite':
+        case 'gemini-3.1-flash-lite':
+        case 'gemini-3-flash-preview':
+            if($stream == false)
+            {
+                $url = "https://generativelanguage.googleapis.com/v1beta/models/" . $model . ":generateContent?key=" . $token;
+            }
+            else
+            {
+                $url = "https://generativelanguage.googleapis.com/v1beta/models/" . $model . ":streamGenerateContent?key=" . $token;
+            }
+            if (!empty($vision_file)) {
+                $base64_vision = aimogen_get_base64_from_url($vision_file);
+                if (!empty($base64_vision)) {
+                    $gemini_contents[0]['parts'][]['inline_data'] = [
+                        'mime_type' => 'image/jpeg',
+                        'data' => $base64_vision
+                    ];
+                }
+            }
+            $generation_config = [
+                "stopSequences" => []
+            ];
+            if(!in_array($model, array('gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash'), true))
+            {
+                $generation_config = [
+                    "temperature" => $temperature,
+                    "topK" => 1,
+                    "topP" => $top_p,
+                    "stopSequences" => []
+                ];
+            }
+            $js_arr = array(
+                "contents" => $gemini_contents,
+                "generationConfig" => $generation_config,
+                "safetySettings" => [
+                    ["category" => "HARM_CATEGORY_HARASSMENT", "threshold" => "BLOCK_MEDIUM_AND_ABOVE"]
+                ],
+                "tools" => $gemini_functions,
+                "tool_config" => [
+                    "function_calling_config" => [
+                        "mode" => "auto"
+                    ]
+                ]
+            );
+            if((int)$max_tokens > 0)
+            {
+                $js_arr['generationConfig']['maxOutputTokens'] = $max_tokens;
+            }
+            if(empty($gemini_functions))
+            {
+                unset($js_arr['tool_config']);
+            }
+            try
+            {
+                $postData = aimogen_safe_json_encode($js_arr);
+            }
+            catch(Exception $e)
+            {
+                $error = 'Error: Exception in the API payload encoding: ' . $e->getMessage();
+                return false;
+            }
+            if(empty($postData))
+            {
+                $error = 'Error: Failed to encode post data: ' . json_encode($js_arr);
                 return false;
             }
             break;
@@ -7510,7 +7589,7 @@ function aimogen_generate_text_xai($token, $model, $aicontent, $temperature, $to
         'presence_penalty' => $presence_penalty,
         'frequency_penalty' => $frequency_penalty,
     ];
-    if($model == 'grok-3-mini' || $model == 'grok-3-fast' || $model == 'grok-3-mini-fast' || $model == 'grok-4-0709' || $model == 'grok-4-fast-non-reasoning' || $model == 'grok-4-fast-reasoning' || $model == 'grok-code-fast-1')
+    if($model == 'grok-3-mini' || $model == 'grok-3-fast' || $model == 'grok-3-mini-fast' || $model == 'grok-4-0709' || $model == 'grok-4-fast-non-reasoning' || $model == 'grok-4-fast-reasoning' || $model == 'grok-code-fast-1' || $model == 'grok-4.20-multi-agent-0309' || $model == 'grok-4.20-0309-non-reasoning' || $model == 'grok-4.20-0309-reasoning' || $model == 'grok-4.3' || $model == 'grok-4.5' || $model == 'grok-4.6' || $model == 'grok-4.7')
     {
         unset($base_params['presence_penalty']);
         unset($base_params['frequency_penalty']);
@@ -7782,7 +7861,7 @@ function aimogen_generate_text_local_claude_completion($token, $model, $aiconten
 {
     if(!aimogen_claude_local_extension_is_claude_model($model))
     {
-        $model = 'claude-sonnet-4-5-20250929';
+        $model = 'claude-sonnet-5-5';
     }
     $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
     $prompt_tokens = count(aimogen_encode($aicontent));
@@ -7968,7 +8047,7 @@ function aimogen_generate_text_local_claude_chat($token, $model, $aicontent, $te
 {
     if(!aimogen_claude_local_extension_is_claude_model($model))
     {
-        $model = 'claude-3-5-sonnet-20240620';
+        $model = 'claude-sonnet-5-5';
     }
     $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
     $prompt_tokens = count(aimogen_encode($aicontent));
@@ -8099,7 +8178,7 @@ function aimogen_generate_text_local_claude_chat($token, $model, $aicontent, $te
     {
         $base_params['stream'] = true;
     }
-    if($model == 'claude-opus-4-1-20250805' || $model == 'claude-sonnet-4-5-20250929' || $model == 'claude-opus-4-5-20251101' || $model == 'claude-opus-4-6' || $model == 'claude-opus-4-7' || $model == 'claude-opus-4-8' || $model == 'claude-opus-5' || $model == 'claude-sonnet-4-6')
+    if($model == 'claude-opus-4-1-20250805' || $model == 'claude-sonnet-4-5-20250929' || $model == 'claude-opus-4-5-20251101' || $model == 'claude-opus-4-6' || $model == 'claude-opus-4-7' || $model == 'claude-opus-4-8' || $model == 'claude-opus-5' || $model == 'claude-sonnet-4-6' || $model == 'claude-sonnet-5' || $model == 'claude-opus-5-5' || $model == 'claude-sonnet-5-5' || $model == 'claude-haiku-5-5' || strpos($model, 'claude-fable-5') === 0 || strpos($model, 'claude-mythos-5') === 0)
     {
         if(isset($base_params['temperature']) && isset($base_params['top_p']))
         {
@@ -8516,7 +8595,7 @@ function aimogen_generate_text_huggingface($token, $model, $aicontent, $zenv, $t
     }
     return $response;
 }
-function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocopy, $retry_count, &$error, $image_model = 'gpt-image-2', $file_name = '')
+function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocopy, $retry_count, &$error, $image_model = 'gpt-image-2.6-sunburst', $file_name = '')
 {
     $token = apply_filters('aimogen_openai_api_key', $token);
     $is_allowed = apply_filters('aimogen_is_ai_image_allowed', true, $prompt);
@@ -8526,10 +8605,12 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
         return false;
     }
     $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
-    $image_model = trim($image_model);
-    if(!in_array($image_model, AIMOGEN_DALLE_IMAGE_MODELS))
+    $image_model = aimogen_free_resolve_retired_model(trim($image_model));
+    // Azure deployments of the older image models follow Microsoft's schedule, so they stay usable there.
+    $azure_legacy_image = aimogen_check_if_azure($aimogen_Main_Settings) && in_array($image_model, array('gpt-image-1', 'gpt-image-1-mini', 'gpt-image-1.5'), true);
+    if(!in_array($image_model, AIMOGEN_DALLE_IMAGE_MODELS) && !$azure_legacy_image)
     {
-        $image_model = 'gpt-image-2';
+        $image_model = 'gpt-image-2.6-sunburst';
     }
     if(empty($file_name))
     {
@@ -8546,11 +8627,11 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
     {
         if($size == '1792x1024')
         {
-            $size == '1536x1024';
+            $size = '1536x1024';
         }
         elseif($size == '1024x1792')
         {
-            $size == '1024x1536';
+            $size = '1024x1536';
         }
     }
     $query = new Aimogen_lite_Query($prompt, 4000, $image_model, $temperature, $stop, $env, $mode, $token, $session, $maxResults, $size, '');
@@ -8632,7 +8713,7 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
             usleep($delay);
         }
     }
-    if($size != '1792x1024' && $size != '1024x1792' && $size != '1024x1024')
+    if($size != '1536x1024' && $size != '1024x1536' && $size != '1024x1024')
     {
         $size = '1024x1024';
     }
@@ -8768,7 +8849,7 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
             $error = 'You need to enter an Azure Endpoint for this to work!';
             return false;
         }
-        if($image_model == 'gpt-image-1' || $image_model == 'gpt-image-1-mini')
+        if($image_model == 'gpt-image-1' || $image_model == 'gpt-image-1-mini' || $image_model == 'gpt-image-1.5' || $image_model == 'gpt-image-2' || $image_model == 'gpt-image-2.5-sunburst' || $image_model == 'gpt-image-2.5-flare' || $image_model == 'gpt-image-2.6-sunburst' || $image_model == 'gpt-image-2.6-flare')
         {
             $localAzureDeployments = array();
             $depl_arr = aimogen_get_deployments($token);
@@ -9069,6 +9150,72 @@ function aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocop
                         else
                         {
                             $error = 'Incorrect response format for Azure gpt-image-1-mini images: ' . json_encode($result);
+                            $error = apply_filters('aimogen_modify_ai_error', $error);
+                            return false;
+                        }
+                    }
+                    else
+                    {
+                        $img = $result->data[0]->b64_json;
+                        apply_filters( 'aimogen_ai_reply', $img, $query );
+                        $upload_dir = wp_upload_dir();
+                        $keyword_class = new Aimogen_lite_keywords();
+                        $filename = $keyword_class->keywords($file_name, 4);
+                        $filename = str_replace(' ', '-', $filename);
+                        if(empty($filename))
+                        {
+                            $seed = wp_rand();
+                            $filename = $seed . '.png';
+                        }
+                        else
+                        {
+                            $filename .= '-' . wp_rand(1,99999) . '.png';
+                        }
+                        if (wp_mkdir_p($upload_dir['path']))
+                        {
+                            $file = $upload_dir['path'] . '/' . $filename;
+                            $ret_path = $upload_dir['url'] . '/' . $filename;
+                        }
+                        else
+                        {
+                            $file = $upload_dir['basedir'] . '/' . $filename;
+                            $ret_path = $upload_dir['baseurl'] . '/' . $filename;
+                        }
+                        $rezi = aimogen_base64_to_jpeg($img, $file, $ret_path);
+                        if($rezi !== false && $rezi !== '')
+                        {
+                            if(isset($aimogen_Main_Settings['copy_locally']) && $aimogen_Main_Settings['copy_locally'] != 'disabled' && $aimogen_Main_Settings['copy_locally'] != 'on')
+                            {
+                                $attached_id = '';
+                                $localpath = aimogen_copy_image_locally($rezi[1], $attached_id, '', false, $file_name);
+                                if($localpath !== false)
+                                {
+                                    $rezi = $localpath;
+                                }
+                            }
+                        }
+                        if(isset($rezi[1]))
+                        {
+                            $return_arr[] = $rezi[1];
+                        }
+                    }
+                }
+                elseif($image_model == 'gpt-image-1.5' || $image_model == 'gpt-image-2' || $image_model == 'gpt-image-2.5-sunburst' || $image_model == 'gpt-image-2.5-flare' || $image_model == 'gpt-image-2.6-sunburst' || $image_model == 'gpt-image-2.6-flare')
+                {
+                    if(!isset($result->created) || !isset($result->data))
+                    {
+                        delete_option('aimogen_deployments_list');
+                        if (isset($aimogen_Main_Settings['max_retry']) && $aimogen_Main_Settings['max_retry'] != '' && is_numeric($aimogen_Main_Settings['max_retry']) && intval($aimogen_Main_Settings['max_retry']) > $retry_count)
+                        {
+                            aimogen_log_to_file('Retrying (' . (intval($retry_count) + 1) . ') API call after incorrect ' . $image_model . ' response: ' . json_encode($result));
+                            sleep(pow(2, $retry_count));
+                            $image_model = apply_filters('aimogen_model_fallback', $image_model, $error, $prompt);
+                            $prompt = apply_filters('aimogen_aicontent_try_fix', $prompt, $error, $image_model);
+                            return aimogen_generate_ai_image($token, $number, $prompt, $size, $env, $nocopy, intval($retry_count) + 1, $error, $image_model, $file_name);
+                        }
+                        else
+                        {
+                            $error = 'Incorrect response format for Azure ' . $image_model . ' images: ' . json_encode($result);
                             $error = apply_filters('aimogen_modify_ai_error', $error);
                             return false;
                         }

@@ -251,6 +251,11 @@ if($max_execution != 0 && $max_execution < 1000)
     } else {
         $edit_assistant_id = '';
     }
+    // The OpenAI Assistants API is retired: ignore a saved assistant so the model settings stay editable.
+    $aimogen_assistants_retired = defined('AIMOGEN_ASSISTANTS_API_RETIRED') && AIMOGEN_ASSISTANTS_API_RETIRED;
+    if ($aimogen_assistants_retired) {
+        $edit_assistant_id = '';
+    }
     if (isset($aimogen_Spinner_Settings['no_content'])) {
         $no_content = $aimogen_Spinner_Settings['no_content'];
     } else {
@@ -586,6 +591,9 @@ elseif($get != 0)
         <tr class="hideMain">
         <td colspan="2">
         <h3><?php echo esc_html__("Advanced Editing Options:", 'aimogen');?></h3></td></tr>
+<?php if ($aimogen_assistants_retired) { ?>
+        <tr style="display:none"><td colspan="2"><input type="hidden" id="edit_assistant_id" name="aimogen_Spinner_Settings[edit_assistant_id]" value=""></td></tr>
+<?php } else { ?>
         <tr class="hideMain">
         <td class="cr_min_width_200">
             <div class="bws_help_box bws_help_box_right dashicons dashicons-editor-help cr_align_middle">
@@ -630,9 +638,10 @@ else
     }
 }
 ?>
-    </select>  
+    </select>
         </td>
         </tr>
+<?php } ?>
         <tr class="hideMain">
             <td class="cr_min_width_200">
                     <div class="bws_help_box bws_help_box_right dashicons dashicons-editor-help cr_align_middle">

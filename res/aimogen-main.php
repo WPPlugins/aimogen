@@ -59,6 +59,7 @@ function aimogen_admin_settings()
                      <span class="aimogen-sidebar-icon">⚙</span>
                      <span class="aimogen-sidebar-label"><?php echo esc_html__("General Settings", 'aimogen');?></span>
                   </a>
+                  <?php if (function_exists('aimogen_lite_render_settings_nav')) { aimogen_lite_render_settings_nav(); } ?>
                </nav>
             </div>
             <div class="aimogen-sidebar-footer">
@@ -777,6 +778,32 @@ foreach (AIMOGEN_AZURE_MODELS as $model) {
            </div>
        </td>
    </tr>
+<?php
+foreach (array('gpt-image-1.5', 'gpt-image-2', 'gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2.6-sunburst', 'gpt-image-2.6-flare') as $azure_image_model) {
+   ?>
+   <tr class="azurehide">
+       <th>
+           <div>
+               <div class="bws_help_box bws_help_box_right dashicons dashicons-editor-help cr_align_middle">
+                   <div class="bws_hidden_help_text cr_min_260px">
+                       <?php
+                       /* translators: %1$s is the model name; %2$s is the link to the Azure Services panel */
+                       echo sprintf( wp_kses( __( "Insert your Azure OpenAI API deployment name for %1\$s model. Create one in the <a href='%2\$s' target='_blank'>Microsoft Azure Services panel</a>.", 'aimogen'), array( 'a' => array( 'href' => array(), 'target' => array() ) ) ), esc_html($azure_image_model), 'https://portal.azure.com/?microsoft_azure_marketplace_ItemHideKey=microsoft_openai_tip#home' );
+                       ?>
+                   </div>
+               </div>
+               <b><?php echo esc_html__("Azure OpenAI Deployment Name For '", 'aimogen') . esc_html($azure_image_model) . "':";?></b>   
+           </div>
+       </th>
+       <td>
+           <div>
+               <input type="text" class="cr_width_full" autocomplete="off" id="azure_model_deployments_<?php echo esc_attr($azure_image_model); ?>" name="aimogen_Main_Settings[azure_model_deployments][<?php echo esc_attr($azure_image_model); ?>]" placeholder="<?php echo esc_html__("Azure deployment name for ", 'aimogen') . esc_html($azure_image_model);?>" value="<?php echo esc_attr( isset($azure_model_deployments[$azure_image_model]) ? $azure_model_deployments[$azure_image_model] : '' );?>">
+           </div>
+       </td>
+   </tr>
+   <?php
+}
+?>
             <tr class="openhide">
                     <th>
                        <div>
@@ -1244,8 +1271,9 @@ else
                         </div>
                      </td>
                   </tr>
-               </table>     
+               </table>
         </div>
+        <?php if (function_exists('aimogen_lite_render_settings_tabs')) { aimogen_lite_render_settings_tabs($aimogen_Main_Settings); } ?>
    <hr/>
    <table><tr class="aimogen-float-option">
       <th class="aimogen-save-section dashboard">
