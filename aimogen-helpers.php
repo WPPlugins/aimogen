@@ -101,7 +101,7 @@ function aimogen_free_retired_model_map()
         'chatgpt-image-latest'                => array('gpt-image-2.6-sunburst', 'openai'),
         'gpt-image-2'                         => array('gpt-image-2.6-sunburst', 'openai', '2027-02-10'),
         // Anthropic
-        'claude-sonnet-4-5-20250929'          => array('claude-sonnet-5-5', ''),
+        'claude-sonnet-4-5-20250929'          => array('claude-sonnet-5-6', ''),
         'claude-opus-4-1-20250805'            => array('claude-opus-4-8', ''),
         'claude-opus-4-20250514'              => array('claude-opus-4-8', ''),
         'claude-sonnet-4-20250514'            => array('claude-sonnet-5-5', ''),
@@ -121,6 +121,10 @@ function aimogen_free_retired_model_map()
         'chat-bison-001'                      => array('gemini-3.8-flash', ''),
         'text-bison-001'                      => array('gemini-3.8-flash', ''),
         'gemini-3.1-flash-lite-preview'       => array('gemini-3.1-flash-lite', ''),
+        // Google image models. Google suggests gemini-nano-banana-3 for Imagen, but it is paid tier only.
+        'imagen-4.0-generate-001'             => array('gemini-nano-banana-2.1', ''),
+        'gemini-3.1-flash-image-preview'      => array('gemini-nano-banana-2.1', ''),
+        'gemini-3-pro-image-preview'          => array('gemini-3-pro-image', ''),
         // Groq
         'llama-3.1-8b-instant'                => array('openai/gpt-oss-20b', ''),
         'llama-3.3-70b-versatile'             => array('openai/gpt-oss-120b', ''),

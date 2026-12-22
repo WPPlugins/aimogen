@@ -4412,6 +4412,12 @@ function aimogen_generate_image_google($prompt, $model = AIMOGEN_GOOGLE_IMAGE_DE
     }
     $prompt = apply_filters('aimogen_modify_ai_image_query', $prompt);
     $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
+    $model = aimogen_free_resolve_retired_model(trim((string) $model));
+    if(!in_array($model, AIMOGEN_GOOGLE_IMAGE_MODELS, true) && preg_match('/^(imagen|gemini)-/', $model))
+    {
+        // Earlier versions also offered Google models that cannot create images.
+        $model = AIMOGEN_GOOGLE_IMAGE_DEFAULT_MODEL;
+    }
     if(in_array($model, AIMOGEN_GOOGLE_IMAGE_MODELS) === false)
     {
         $error = 'This model is not currently supported by Google Images API: ' . $model;
@@ -4513,9 +4519,6 @@ function aimogen_generate_image_google($prompt, $model = AIMOGEN_GOOGLE_IMAGE_DE
         $js_arr = [
             "contents"         => $gemini_contents,
             "generationConfig" => [
-                "temperature"         => $temperature,
-                "topK"                => 1,
-                "stopSequences"       => [],
                 "response_modalities" => ["TEXT", "IMAGE"]
             ],
             "safetySettings" => [
@@ -4609,9 +4612,15 @@ function aimogen_generate_image_google($prompt, $model = AIMOGEN_GOOGLE_IMAGE_DE
         }
 
         $image_data = '';
-        if (isset($decodedResponse['candidates'][0]['content']['parts'][0]['inlineData']['data'])) {
-            $image_data = $decodedResponse['candidates'][0]['content']['parts'][0]['inlineData']['data'];
-        } else {
+        $parts = isset($decodedResponse['candidates'][0]['content']['parts']) ? $decodedResponse['candidates'][0]['content']['parts'] : [];
+        foreach ($parts as $part) {
+            // Text can come before the image, and drafts are marked as thoughts.
+            if (!empty($part['inlineData']['data']) && empty($part['thought'])) {
+                $image_data = $part['inlineData']['data'];
+                break;
+            }
+        }
+        if ($image_data === '') {
             $error = 'No image generated. Response: ' . json_encode($decodedResponse);
             return false;
         }
@@ -4660,108 +4669,9 @@ function aimogen_generate_image_google($prompt, $model = AIMOGEN_GOOGLE_IMAGE_DE
             }
         }
 
-        return $decodedResponse;
+        return $rezi;
     }
-    else
-    {
-        $url = "https://generativelanguage.googleapis.com/v1beta/models/{$model}:predict?key=" . urlencode($token);
-
-        $payload = [
-            "instances"  => [[ "prompt" => $prompt ]],
-            "parameters" => [ "sampleCount" => 1 ]
-        ];
-
-        $args = [
-            'method'    => 'POST',
-            'headers'   => [
-                'Content-Type' => 'application/json'
-            ],
-            'body'      => wp_json_encode($payload),
-            'timeout'   => 300,
-            'sslverify' => false
-        ];
-
-        if (!empty($aimogen_Main_Settings['proxy_url']) &&
-            !in_array($aimogen_Main_Settings['proxy_url'], ['disable','disabled'], true)) {
-
-            $prx = array_map('trim', explode(',', $aimogen_Main_Settings['proxy_url']));
-            $idx = array_rand($prx);
-
-            $args['proxy'] = $prx[$idx];
-
-            if (!empty($aimogen_Main_Settings['proxy_auth'])) {
-                $auth = array_map('trim', explode(',', $aimogen_Main_Settings['proxy_auth']));
-                if (!empty($auth[$idx])) {
-                    $args['headers']['Proxy-Authorization'] =
-                        'Basic ' . base64_encode($auth[$idx]);
-                }
-            }
-        }
-
-        $response = wp_remote_post($url, $args);
-
-        if (is_wp_error($response)) {
-            $error = 'Request error: ' . esc_html($response->get_error_message());
-            return false;
-        }
-
-        $body    = wp_remote_retrieve_body($response);
-        $decoded = json_decode($body, true);
-
-        if (isset($decoded['error'])) {
-            $error = 'Gemini API Error: ' . $decoded['error']['message'];
-            return false;
-        }
-
-        $image_data = isset($decoded['predictions'][0]['bytesBase64Encoded'])
-                        ? $decoded['predictions'][0]['bytesBase64Encoded']
-                        : '';
-
-        apply_filters('aimogen_ai_reply', $image_data, $query);
-
-        if ($returnbase64 === true) {
-            return $image_data;
-        }
-
-        $upload_dir    = wp_upload_dir();
-        $keyword_class = new Aimogen_lite_keywords();
-        $filename      = $keyword_class->keywords($prompt, 4);
-        $filename      = str_replace(' ', '-', $filename);
-
-        if (empty($filename)) {
-            $seed     = wp_rand();
-            $filename = $seed . '.png';
-        } else {
-            $filename .= '-' . wp_rand(1, 99999) . '.png';
-        }
-
-        if (wp_mkdir_p($upload_dir['path'])) {
-            $file     = $upload_dir['path'] . '/' . $filename;
-            $ret_path = $upload_dir['url'] . '/' . $filename;
-        } else {
-            $file     = $upload_dir['basedir'] . '/' . $filename;
-            $ret_path = $upload_dir['baseurl'] . '/' . $filename;
-        }
-
-        $rezi = aimogen_base64_to_jpeg($image_data, $file, $ret_path);
-
-        if ($rezi !== false && $rezi !== '') {
-            if ($nolocal === false &&
-                isset($aimogen_Main_Settings['copy_locally']) &&
-                $aimogen_Main_Settings['copy_locally'] != 'disabled' &&
-                $aimogen_Main_Settings['copy_locally'] != 'on') {
-
-                $attached_id = '';
-                $localpath   = aimogen_copy_image_locally($rezi[1], $attached_id, '', false, $prompt);
-
-                if ($localpath !== false) {
-                    wp_delete_file($rezi[0]);
-                    $rezi = [$localpath[1], $localpath[0]];
-                }
-            }
-        }
-    }
-    return $rezi;
+    return false;
 }
 function aimogen_list_models_google_gemini(&$error = '')
 {
@@ -5109,6 +5019,44 @@ function aimogen_generate_text_google_chat($token, $model, $aicontent, $temperat
             if(empty($postData))
             {
                 $error = 'Error: Failed to encode post data: ' . print_r($js_arr, true);
+                return false;
+            }
+            break;
+        // Gemini 4 and Helium: no sampling settings and no tools (their tool turns must be signed), and
+        // Google caps the output at 32768 tokens when not streaming.
+        case 'gemini-4-carbon':
+        case 'gemini-4-neon':
+        case 'gemini-4-hydrogen':
+        case 'gemini-helium':
+            $url = "https://generativelanguage.googleapis.com/v1beta/models/" . $model . ($stream == false ? ":generateContent?key=" : ":streamGenerateContent?key=") . $token;
+            if (!empty($vision_file) && !empty($gemini_contents)) {
+                $base64_vision = aimogen_get_base64_from_url($vision_file);
+                if (!empty($base64_vision)) {
+                    $gemini_contents[count($gemini_contents) - 1]['parts'][]['inline_data'] = [
+                        'mime_type' => 'image/jpeg',
+                        'data' => $base64_vision
+                    ];
+                }
+            }
+            $output_limit = $stream == false ? 32768 : 65536;
+            $js_arr = array(
+                "contents" => $gemini_contents,
+                "generationConfig" => [
+                    "maxOutputTokens" => (int)$max_tokens > 0 ? min((int)$max_tokens, $output_limit) : $output_limit
+                ]
+            );
+            try
+            {
+                $postData = aimogen_safe_json_encode($js_arr);
+            }
+            catch(Exception $e)
+            {
+                $error = 'Error: Exception in the API payload encoding: ' . $e->getMessage();
+                return false;
+            }
+            if(empty($postData))
+            {
+                $error = 'Error: Failed to encode post data: ' . json_encode($js_arr);
                 return false;
             }
             break;
@@ -6152,7 +6100,11 @@ function aimogen_generate_text_google_chat($token, $model, $aicontent, $temperat
         {
             if(isset($current_data['text']))
             {
-                $response_text = $current_data['text'];
+                // An answer can span several parts, and the last one can be an empty, signed part.
+                if(empty($current_data['thought']))
+                {
+                    $response_text = ($response_text === false ? '' : $response_text) . $current_data['text'];
+                }
             }
             elseif(isset($current_data['functionCall']))
             {
@@ -6216,21 +6168,101 @@ function aimogen_generate_text_google_chat($token, $model, $aicontent, $temperat
     return $decodedResponse;
 }
 
-function aimogen_create_openai_video( $prompt, $model = 'sora-2', $size = '1280x720', $seconds = '4', $env = 'aimogen' ) 
+/*
+ * AI videos run on Google Gemini Omni and xAI Grok Imagine; OpenAI shut down its Videos API (Sora)
+ * on September 24, 2026. The functions keep their old names for code that calls them. Video IDs now
+ * carry their provider: "google:<interaction id>" or "xai:<request id>".
+ */
+
+/** An API key for a video provider: the one matching $key_hash if it is still configured, otherwise any. */
+function aimogen_free_video_token($provider, $key_hash = '')
 {
-    try 
+    $settings = get_option('aimogen_Main_Settings', false);
+    $field = $provider === 'google' ? 'app_id_google' : 'app_id_xai';
+    $keys = isset($settings[$field]) ? preg_split('/\r\n|\r|\n/', trim($settings[$field])) : array();
+    $keys = array_values(array_filter(array_map('trim', $keys)));
+    $token = empty($keys) ? '' : $keys[array_rand($keys)];
+    foreach($keys as $key)
     {
-        if(!in_array($model, AIMOGEN_MODELS_VIDEO))
+        if($key_hash !== '' && hash_equals($key_hash, wp_hash('aimogen_video_key|' . $key)))
+        {
+            $token = $key;
+        }
+    }
+    return trim((string) apply_filters($provider === 'google' ? 'aimogen_google_api_key' : 'aimogen_xai_api_key', $token));
+}
+
+/** Request to a video API. Returns array(code (0 = connection error), body, json, error). */
+function aimogen_free_video_request($method, $url, $headers, $body = null, $timeout = 120)
+{
+    $args = array('method' => $method, 'headers' => $headers, 'timeout' => $timeout);
+    if($body !== null)
+    {
+        $args['headers']['Content-Type'] = 'application/json';
+        $args['body'] = wp_json_encode($body);
+    }
+    add_action('http_api_curl', 'aimogen_add_proxy');
+    $response = wp_remote_request($url, $args);
+    remove_action('http_api_curl', 'aimogen_add_proxy');
+    if(is_wp_error($response))
+    {
+        return array('code' => 0, 'body' => '', 'json' => array(), 'error' => $response->get_error_message());
+    }
+    $code = (int) wp_remote_retrieve_response_code($response);
+    $raw = (string) wp_remote_retrieve_body($response);
+    $json = json_decode($raw, true);
+    $json = is_array($json) ? $json : array();
+    $error = '';
+    if($code < 200 || $code >= 300)
+    {
+        $error = 'HTTP ' . $code;
+        if(isset($json['error']['message']) && is_string($json['error']['message']))
+        {
+            $error = $json['error']['message'];
+        }
+        elseif(isset($json['error']) && is_string($json['error']))
+        {
+            $error = $json['error'];
+        }
+    }
+    return array('code' => $code, 'body' => $raw, 'json' => $json, 'error' => $error);
+}
+
+function aimogen_free_video_set_pending($user_id, $video_id, $add)
+{
+    $pending = get_user_meta($user_id, 'aimogen_pending_videos', true);
+    $pending = array_diff(is_array($pending) ? $pending : array(), array($video_id));
+    if($add)
+    {
+        $pending[] = $video_id;
+    }
+    update_user_meta($user_id, 'aimogen_pending_videos', array_values($pending));
+}
+
+function aimogen_create_openai_video( $prompt, $model = AIMOGEN_DEFAULT_VIDEO_MODEL, $size = '720p|16:9', $seconds = '4', $env = 'aimogen' )
+{
+    try
+    {
+        if(is_string($model) && strpos($model, 'sora-') === 0)
+        {
+            $model = AIMOGEN_DEFAULT_VIDEO_MODEL;
+        }
+        $sora_sizes = array('1280x720' => '720p|16:9', '720x1280' => '720p|9:16', '1792x1024' => '1080p|16:9', '1024x1792' => '1080p|9:16');
+        if(isset($sora_sizes[$size]))
+        {
+            $size = $sora_sizes[$size];
+        }
+        if(!in_array($model, AIMOGEN_MODELS_VIDEO, true))
         {
             throw new Exception('Invalid model specified.');
         }
-        $possible_sizes = AIMOGEN_MODELS_VIDEO_PARAMS[$model]['durations'];
-        if(!in_array($seconds, $possible_sizes))
+        $params = AIMOGEN_MODELS_VIDEO_PARAMS[$model];
+        $seconds = (int) $seconds;
+        if(!in_array($seconds, $params['durations'], true))
         {
             throw new Exception('Invalid duration specified for the selected model.');
         }
-        $resolutions = AIMOGEN_MODELS_VIDEO_PARAMS[$model]['resolutions'];
-        if(!array_key_exists($size, $resolutions))
+        if(!isset($params['resolutions'][$size]))
         {
             throw new Exception('Invalid resolution specified for the selected model.');
         }
@@ -6238,282 +6270,255 @@ function aimogen_create_openai_video( $prompt, $model = 'sora-2', $size = '1280x
         {
             throw new Exception('Environment ID is required.');
         }
-        if(empty($prompt))
+        $prompt = trim((string) $prompt);
+        if($prompt === '')
         {
             throw new Exception('Prompt is required to generate a video.');
         }
-        $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
-        if (!isset($aimogen_Main_Settings['app_id']) || trim($aimogen_Main_Settings['app_id']) == '') {
-            throw new Exception('You need to add an API key in plugin settings for this shortcode to work.');
+        $provider = $params['provider'];
+        $token = aimogen_free_video_token($provider);
+        if($token === '')
+        {
+            throw new Exception('You need to add ' . ($provider === 'google' ? 'a Google Gemini' : 'an xAI') . ' API key in plugin settings to use ' . $params['label'] . '.');
+        }
+        $resolution = $params['resolutions'][$size]['resolution'];
+        $aspect_ratio = $params['resolutions'][$size]['aspect_ratio'];
+        if($provider === 'google')
+        {
+            // A background job: a synchronous call can take minutes and outlast PHP and proxy timeouts.
+            $response = aimogen_free_video_request('POST', 'https://generativelanguage.googleapis.com/v1beta/interactions', array('x-goog-api-key' => $token), array(
+                'model' => $model,
+                'input' => $prompt,
+                'response_format' => array('type' => 'video', 'aspect_ratio' => $aspect_ratio, 'resolution' => $resolution, 'duration' => $seconds . 's'),
+                'background' => true,
+                'store' => true
+            ));
+            $remote_id = isset($response['json']['id']) ? $response['json']['id'] : '';
         }
         else
         {
-            $appids = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id']));
-            $appids = array_filter($appids);
-            if(empty($appids))
-            {
-                throw new Exception('You need to add a valid API key in plugin settings for this shortcode to work.');
-            }
-            $token = $appids[array_rand($appids)];
-            $token = apply_filters('aimogen_openai_api_key', $token);
-            if(empty($token))
-            {
-                throw new Exception('Invalid API key submitted');
-            }
-            if(aimogen_is_aimogen_key($token))
-            {
-                throw new Exception('Currently only OpenAI API is supported for video processing.');
-            }
-        }
-
-        $api_endpoint = aimogen_get_openai_api_base_url();
-        $response = wp_remote_post( $api_endpoint . '/v1/videos', [
-            'headers' => [
-                'Authorization' => 'Bearer ' . $token,
-                'Content-Type'  => 'application/json',
-            ],
-            'body' => wp_json_encode([
+            $response = aimogen_free_video_request('POST', 'https://api.x.ai/v1/videos/generations', array('Authorization' => 'Bearer ' . $token), array(
                 'model' => $model,
                 'prompt' => $prompt,
-                'seconds' => $seconds,
-                'size' => $size
-            ]),
-            'timeout' => 120
-        ]);
-        if ( is_wp_error( $response ) ) {
-            throw new Exception( 'OpenAI: ' . $response->get_error_message() );
+                'duration' => $seconds,
+                'aspect_ratio' => $aspect_ratio,
+                'resolution' => $resolution
+            ));
+            $remote_id = isset($response['json']['request_id']) ? $response['json']['request_id'] : '';
         }
-        $response_body = json_decode( wp_remote_retrieve_body( $response ), true );
-        if ( isset( $response_body['error'] ) ) {
-            throw new Exception( $response_body['error']['message'] ?? 'A generic error occurred' );
-        }
-        if ( isset( $response_body['id'] ) ) {
-            set_transient( 'aimogen_openai_video_' . $response_body['id'], 
-                [
-                    'model' => $model,
-                    'env_id' => $env,
-                    'created_at' => time(),
-                    'prompt' => $prompt,
-                    'size' => $size,
-                    'seconds' => $seconds,
-                    'user_id' => get_current_user_id()
-                ], 
-                DAY_IN_SECONDS 
-            );
-        }
-        else
+        if($response['error'] !== '')
         {
-            throw new Exception( 'Video ID not found in the response.' );
+            throw new Exception(($provider === 'google' ? 'Google: ' : 'xAI: ') . $response['error']);
         }
-        $pending_videos = get_user_meta(get_current_user_id(), 'aimogen_pending_videos', true) ?: [];
-        $pending_videos[] = $response_body['id'];
-        update_user_meta(get_current_user_id(), 'aimogen_pending_videos', array_unique($pending_videos));
-        return  $response_body['id'];
+        if(!is_string($remote_id) || $remote_id === '')
+        {
+            throw new Exception('Video ID not found in the response.');
+        }
+        $video_id = $provider . ':' . $remote_id;
+        set_transient( 'aimogen_ai_video_' . md5($video_id),
+            [
+                'model' => $model,
+                'env_id' => $env,
+                'created_at' => time(),
+                'prompt' => $prompt,
+                'size' => $size,
+                'seconds' => $seconds,
+                'user_id' => get_current_user_id(),
+                'key_hash' => wp_hash('aimogen_video_key|' . $token)
+            ],
+            DAY_IN_SECONDS
+        );
+        aimogen_free_video_set_pending(get_current_user_id(), $video_id, true);
+        return $video_id;
     }
     catch ( Exception $e ) {
         return ['error' => true, 'message' => 'Exception occurred in video creation: ' . $e->getMessage()];
     }
 }
 
-function aimogen_check_openai_video_status( $video_ids) 
+function aimogen_check_openai_video_status( $video_ids)
 {
-    try 
-    {
-        if ( empty( $video_ids ) ) {
-            throw new Exception( 'Empty video ids provided' );
-        }
-        if ( !is_array( $video_ids ) ) {
-            $video_ids = [ $video_ids ];
-        }
-        $aimogen_Main_Settings = get_option('aimogen_Main_Settings', false);
-        if (!isset($aimogen_Main_Settings['app_id']) || trim($aimogen_Main_Settings['app_id']) == '') 
-        {
-            throw new Exception('You need to add an API key in plugin settings for this shortcode to work.');
-        }
-        else
-        {
-            $appids = preg_split('/\r\n|\r|\n/', trim($aimogen_Main_Settings['app_id']));
-            $appids = array_filter($appids);
-            if(empty($appids))
-            {
-                throw new Exception('You need to add a valid API key in plugin settings for this shortcode to work.');
-            }
-            $token = $appids[array_rand($appids)];
-            $token = apply_filters('aimogen_openai_api_key', $token);
-            if(empty($token))
-            {
-                throw new Exception('Invalid API key submitted');
-            }
-            if(aimogen_is_aimogen_key($token))
-            {
-                throw new Exception('Currently only OpenAI API is supported for video processing.');
-            }
-        }
-
-        $videos = [];
-        $api_endpoint = aimogen_get_openai_api_base_url();
-        foreach ( $video_ids as $video_id ) 
-        {
-            $response = wp_remote_get( $api_endpoint . '/v1/videos/' . $video_id, [
-                'headers' => [
-                    'Authorization' => 'Bearer ' . $token
-                ],
-                'timeout' => 120
-            ] );
-            if ( !is_wp_error( $response ) ) 
-            {
-                $body = json_decode( wp_remote_retrieve_body( $response ), true );
-                if ( !isset( $body['error'] ) ) 
-                {
-                    if ( $body['status'] === 'completed' && empty( get_transient( 'aimogen_video_attach_id_' . $video_id ) ) ) 
-                    {
-                        $metadata = get_transient( 'aimogen_openai_video_' . $video_id );
-                        $ai_metadata = [];
-                        if ( $metadata ) {
-                            $ai_metadata = [
-                                'model' => $metadata['model'] ?? null,
-                                'prompt' => $metadata['prompt'] ?? null,
-                                'size' => $metadata['size'] ?? null,
-                                'seconds' => $metadata['seconds'] ?? null,
-                                'env_id' => $metadata['env_id'] ?? null,
-                                'processing_time' => isset( $metadata['created_at'] ) ? ( time() - $metadata['created_at'] ) : null
-                            ];
-                        }
-
-                        $attachment_id = aimogen_download_and_save_video( $video_id, $token, $ai_metadata );
-                        if ( $attachment_id ) {
-                            $body['attachment_id'] = $attachment_id;
-                            $file_path = get_attached_file( $attachment_id );
-                            $upload_dir = wp_upload_dir();
-                            $body['url'] = str_replace( $upload_dir['basedir'], $upload_dir['baseurl'], $file_path );
-                            set_transient( 'aimogen_video_attach_id_' . $video_id, $attachment_id, DAY_IN_SECONDS );
-                            delete_transient( 'aimogen_openai_video_' . $video_id );
-                            $pending_videos = get_user_meta(get_current_user_id(), 'aimogen_pending_videos', true) ?: [];
-                            $pending_videos = array_diff($pending_videos, [$video_id]);
-                            update_user_meta(get_current_user_id(), 'aimogen_pending_videos', $pending_videos);
-                        }
-                    }
-                    else if ( $body['status'] === 'completed' ) 
-                    {
-                        $attachment_id = get_transient( 'aimogen_video_attach_id_' . $video_id );
-                        if ( $attachment_id ) {
-                            $body['attachment_id'] = $attachment_id;
-                            $file_path = get_attached_file( $attachment_id );
-                            $upload_dir = wp_upload_dir();
-                            $body['url'] = str_replace( $upload_dir['basedir'], $upload_dir['baseurl'], $file_path );
-                        }
-                    }
-                    else if ($body['status'] === 'failed') {
-                        $pending_videos = get_user_meta(get_current_user_id(), 'aimogen_pending_videos', true) ?: [];
-                        $pending_videos = array_diff($pending_videos, [$video_id]);
-                        update_user_meta(get_current_user_id(), 'aimogen_pending_videos', $pending_videos);
-                        $pending_videos = get_user_meta(get_current_user_id(), 'aimogen_pending_videos', true) ?: [];
-                        $pending_videos = array_diff($pending_videos, [$video_id]);
-                        update_user_meta(get_current_user_id(), 'aimogen_pending_videos', $pending_videos);
-                    }
-                    $videos[] = $body;
-                }
-                else {
-                    aimogen_log_to_file( 'Video generation failed for AI video ID ' . $video_id . ': ' . json_encode( $body['error'] ) );
-                    $videos[] = [
-                        'id' => $video_id,
-                        'status' => 'failed',
-                        'error' => $body['error']
-                    ];
-                    $pending_videos = get_user_meta(get_current_user_id(), 'aimogen_pending_videos', true) ?: [];
-                    $pending_videos = array_diff($pending_videos, [$video_id]);
-                    update_user_meta(get_current_user_id(), 'aimogen_pending_videos', $pending_videos);
-                }
-            }
-            else {
-                aimogen_log_to_file( 'Failed to check video status for AI video ID ' . $video_id . ': ' . $response->get_error_message() );
-                $videos[] = [
-                    'id' => $video_id,
-                    'status' => 'failed',
-                    'error' => [ 'message' => $response->get_error_message() ]
-                ];
-            }
-        }
-        return $videos;
+    if ( empty( $video_ids ) ) {
+        return ['error' => true, 'message' => 'Empty video ids provided'];
     }
-    catch ( Exception $e ) 
+    $videos = [];
+    foreach ( (array) $video_ids as $video_id )
     {
-        return ['error' => true, 'message' => $e->getMessage()];
+        $video_id = (string) $video_id;
+        $metadata = get_transient( 'aimogen_ai_video_' . md5($video_id) );
+        try
+        {
+            $videos[] = aimogen_free_check_video($video_id, is_array($metadata) ? $metadata : []);
+        }
+        catch ( Exception $e )
+        {
+            aimogen_log_to_file( 'Video generation failed for AI video ID ' . $video_id . ': ' . $e->getMessage() );
+            aimogen_free_video_set_pending(empty($metadata['user_id']) ? get_current_user_id() : $metadata['user_id'], $video_id, false);
+            delete_transient( 'aimogen_ai_video_' . md5($video_id) );
+            $videos[] = [
+                'id' => $video_id,
+                'status' => 'failed',
+                'error' => [ 'message' => $e->getMessage() ]
+            ];
+        }
     }
+    return $videos;
 }
-  
-function aimogen_download_and_save_video( $video_id, $api_key, $ai_metadata = [] ) 
+
+/** Status of one video; saves it when it is finished. Throws an Exception when the video has failed. */
+function aimogen_free_check_video($video_id, $metadata)
 {
-    try 
+    $attach_key = 'aimogen_video_attach_id_' . md5($video_id);
+    $attachment_id = get_transient($attach_key);
+    if(!$attachment_id || !get_post($attachment_id))
     {
-        $api_endpoint = aimogen_get_openai_api_base_url();
-        $response = wp_remote_get( $api_endpoint . '/v1/videos/' . $video_id . '/content', [
-            'headers' => [
-                'Authorization' => 'Bearer ' . $api_key
-            ],
-            'timeout' => 120
-        ] );
-
-        if ( is_wp_error( $response ) ) {
-            return ['error' => true, 'message' => 'Error downloading the AI video: ' . $response->get_error_message()];
+        if(strpos($video_id, ':') === false)
+        {
+            throw new Exception('This video was requested from OpenAI Sora, which OpenAI shut down on September 24, 2026.');
         }
-
-        $video_data = wp_remote_retrieve_body( $response );
-        if ( empty( $video_data ) ) {
-            return ['error' => true, 'message' => 'Empty video in the response'];
+        if(empty($metadata))
+        {
+            throw new Exception('This video request expired before it finished.');
         }
-        $filename = $video_id . '.mp4';
-        $upload_dir = wp_upload_dir();
-        $file_path = $upload_dir['path'] . '/' . $filename;
-
-        global $wp_filesystem;
-        if ( ! is_a( $wp_filesystem, 'WP_Filesystem_Base') ){
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-            $creds = request_filesystem_credentials( site_url() );
-            wp_filesystem($creds);
+        list($provider, $remote_id) = explode(':', $video_id, 2);
+        $token = aimogen_free_video_token($provider, $metadata['key_hash']);
+        if($token === '')
+        {
+            throw new Exception('The API key used for this video is no longer configured.');
         }
-        $wp_filesystem->put_contents( $file_path, $video_data );
-
-        $attachment = [
-            'post_mime_type' => 'video/mp4',
-            'post_title' => $video_id,
-            'post_content' => '',
-            'post_status' => 'inherit',
-            'post_type' => 'aimogen_video',
-            'post_author' => get_current_user_id()
-        ];
-        $attachment_id = wp_insert_post( $attachment );
-        if ( is_wp_error( $attachment_id ) ) {
-            return ['error' => true, 'message' => 'Error creating local AI video: ' . $attachment_id->get_error_message()];
+        $in_progress = ['id' => $video_id, 'status' => 'in_progress'];
+        $headers = $provider === 'google' ? array('x-goog-api-key' => $token) : array('Authorization' => 'Bearer ' . $token);
+        $url = $provider === 'google' ? 'https://generativelanguage.googleapis.com/v1beta/interactions/' : 'https://api.x.ai/v1/videos/';
+        $response = aimogen_free_video_request('GET', $url . rawurlencode($remote_id), $headers);
+        if($response['code'] === 0 || $response['code'] === 429 || $response['code'] >= 500)
+        {
+            return $in_progress; // Connection trouble or a busy API: keep checking.
         }
-        update_attached_file( $attachment_id, $file_path );
-
-        require_once ABSPATH . 'wp-admin/includes/image.php';
-        $attach_data = wp_generate_attachment_metadata( $attachment_id, $file_path );
-        wp_update_attachment_metadata( $attachment_id, $attach_data );
-        if ( !empty( $ai_metadata['model'] ) ) {
-            update_post_meta( $attachment_id, 'ai_video_model', sanitize_text_field( $ai_metadata['model'] ) );
+        if($response['error'] !== '')
+        {
+            throw new Exception($response['error']);
         }
-        if ( !empty( $ai_metadata['processing_time'] ) ) {
-            update_post_meta( $attachment_id, 'ai_video_processing_time', floatval( $ai_metadata['processing_time'] ) );
+        $body = $response['json'];
+        $status = isset($body['status']) ? $body['status'] : '';
+        if(in_array($status, array('failed', 'cancelled', 'incomplete', 'expired'), true))
+        {
+            throw new Exception(isset($body['error']['message']) ? $body['error']['message'] : 'The provider reported the video as ' . $status . '.');
         }
-        if ( !empty( $ai_metadata['seconds'] ) ) {
-            update_post_meta( $attachment_id, 'seconds', floatval( $ai_metadata['seconds'] ) );
+        if($status !== ($provider === 'google' ? 'completed' : 'done'))
+        {
+            return $in_progress;
         }
-        if ( !empty( $ai_metadata['size'] ) ) {
-            update_post_meta( $attachment_id, 'size', sanitize_text_field( $ai_metadata['size'] ) );
+        $video_data = '';
+        $video_url = '';
+        if($provider === 'google')
+        {
+            foreach(isset($body['steps']) && is_array($body['steps']) ? $body['steps'] : array() as $step)
+            {
+                foreach(isset($step['content']) && is_array($step['content']) ? $step['content'] : array() as $part)
+                {
+                    if(isset($part['type']) && $part['type'] === 'video')
+                    {
+                        $video_data = empty($part['data']) ? '' : (string) base64_decode($part['data'], true);
+                        $video_url = empty($part['uri']) ? '' : $part['uri'];
+                        break 2;
+                    }
+                }
+            }
         }
-        if ( !empty( $ai_metadata['prompt'] ) ) {
-            update_post_meta( $attachment_id, 'prompt', sanitize_text_field( $ai_metadata['prompt'] ) );
+        elseif(!isset($body['video']['respect_moderation']) || $body['video']['respect_moderation'] !== false)
+        {
+            $video_url = empty($body['video']['url']) ? '' : $body['video']['url'];
         }
-        if ( !empty( $ai_metadata['env_id'] ) ) {
-            update_post_meta( $attachment_id, 'ai_video_env_id', sanitize_text_field( $ai_metadata['env_id'] ) );
+        if($video_data === '' && $video_url === '')
+        {
+            throw new Exception('The provider returned no video. The prompt may have been blocked.');
         }
-        return $attachment_id;
+        // Several status checks can arrive together: only one of them saves the video.
+        $lock = 'aimogen_video_lock_' . md5($video_id);
+        if(get_transient($lock))
+        {
+            return $in_progress;
+        }
+        set_transient($lock, 1, 5 * MINUTE_IN_SECONDS);
+        if($video_data === '')
+        {
+            // xAI serves the finished video from a temporary URL that needs no API key.
+            $download = aimogen_free_video_request('GET', $video_url, $provider === 'google' ? $headers : array(), null, 300);
+            $video_data = $download['error'] === '' ? $download['body'] : '';
+        }
+        $attachment_id = $video_data === '' ? ['message' => 'Error downloading the AI video.'] : aimogen_save_video_data($video_id, $video_data, $metadata);
+        delete_transient($lock);
+        if(is_array($attachment_id))
+        {
+            throw new Exception($attachment_id['message']);
+        }
+        set_transient($attach_key, $attachment_id, DAY_IN_SECONDS);
+        delete_transient('aimogen_ai_video_' . md5($video_id));
+        aimogen_free_video_set_pending($metadata['user_id'], $video_id, false);
     }
-    catch ( Exception $e ) {
-        return ['error' => true, 'message' => $e->getMessage()];
+    $upload_dir = wp_upload_dir();
+    return [
+        'id' => $video_id,
+        'status' => 'completed',
+        'attachment_id' => $attachment_id,
+        'url' => str_replace( $upload_dir['basedir'], $upload_dir['baseurl'], get_attached_file( $attachment_id ) ),
+        'model' => get_post_meta( $attachment_id, 'ai_video_model', true ),
+        'size' => get_post_meta( $attachment_id, 'size', true ),
+        'seconds' => get_post_meta( $attachment_id, 'seconds', true )
+    ];
+}
+
+/** Save a finished video. Returns the attachment ID, or array('error' => true, 'message' => ...). */
+function aimogen_save_video_data( $video_id, $video_data, $ai_metadata = [] )
+{
+    global $wp_filesystem;
+    if ( ! is_a( $wp_filesystem, 'WP_Filesystem_Base') ){
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+        $creds = request_filesystem_credentials( site_url() );
+        wp_filesystem($creds);
     }
+    $upload_dir = wp_upload_dir();
+    $filename = wp_unique_filename( $upload_dir['path'], sanitize_file_name( str_replace( ':', '-', $video_id ) ) . '.mp4' );
+    $file_path = $upload_dir['path'] . '/' . $filename;
+    if ( !$wp_filesystem->put_contents( $file_path, $video_data ) ) {
+        return ['error' => true, 'message' => 'Could not write the AI video to the uploads folder.'];
+    }
+    $attachment_id = wp_insert_post( [
+        'post_mime_type' => 'video/mp4',
+        'post_title' => $video_id,
+        'post_content' => '',
+        'post_status' => 'inherit',
+        'post_type' => 'aimogen_video',
+        'post_author' => empty( $ai_metadata['user_id'] ) ? get_current_user_id() : $ai_metadata['user_id']
+    ], true );
+    if ( is_wp_error( $attachment_id ) ) {
+        wp_delete_file( $file_path );
+        return ['error' => true, 'message' => 'Error creating local AI video: ' . $attachment_id->get_error_message()];
+    }
+    update_attached_file( $attachment_id, $file_path );
+
+    require_once ABSPATH . 'wp-admin/includes/image.php';
+    require_once ABSPATH . 'wp-admin/includes/media.php';
+    wp_update_attachment_metadata( $attachment_id, wp_generate_attachment_metadata( $attachment_id, $file_path ) );
+    if ( !empty( $ai_metadata['model'] ) ) {
+        update_post_meta( $attachment_id, 'ai_video_model', sanitize_text_field( $ai_metadata['model'] ) );
+    }
+    if ( !empty( $ai_metadata['created_at'] ) ) {
+        update_post_meta( $attachment_id, 'ai_video_processing_time', time() - (int) $ai_metadata['created_at'] );
+    }
+    if ( !empty( $ai_metadata['seconds'] ) ) {
+        update_post_meta( $attachment_id, 'seconds', floatval( $ai_metadata['seconds'] ) );
+    }
+    if ( !empty( $ai_metadata['size'] ) ) {
+        update_post_meta( $attachment_id, 'size', sanitize_text_field( $ai_metadata['size'] ) );
+    }
+    if ( !empty( $ai_metadata['prompt'] ) ) {
+        update_post_meta( $attachment_id, 'prompt', sanitize_text_field( $ai_metadata['prompt'] ) );
+    }
+    if ( !empty( $ai_metadata['env_id'] ) ) {
+        update_post_meta( $attachment_id, 'ai_video_env_id', sanitize_text_field( $ai_metadata['env_id'] ) );
+    }
+    return $attachment_id;
 }
 
 function aimogen_download_video( $video_id, $api_key ) 
@@ -8178,6 +8183,11 @@ function aimogen_generate_text_local_claude_chat($token, $model, $aicontent, $te
     {
         $base_params['stream'] = true;
     }
+    // Claude Opus 4.7 and newer reject temperature and top_p with a 400 error.
+    if(preg_match('/^claude-(opus-4-[78]|(opus|sonnet|haiku|fable|mythos)-5)(-|$)/', $model))
+    {
+        unset($base_params['temperature'], $base_params['top_p']);
+    }
     if($model == 'claude-opus-4-1-20250805' || $model == 'claude-sonnet-4-5-20250929' || $model == 'claude-opus-4-5-20251101' || $model == 'claude-opus-4-6' || $model == 'claude-opus-4-7' || $model == 'claude-opus-4-8' || $model == 'claude-opus-5' || $model == 'claude-sonnet-4-6' || $model == 'claude-sonnet-5' || $model == 'claude-opus-5-5' || $model == 'claude-sonnet-5-5' || $model == 'claude-haiku-5-5' || strpos($model, 'claude-fable-5') === 0 || strpos($model, 'claude-mythos-5') === 0)
     {
         if(isset($base_params['temperature']) && isset($base_params['top_p']))
@@ -8306,12 +8316,24 @@ function aimogen_generate_text_local_claude_chat($token, $model, $aicontent, $te
         } 
         else 
         {
-            if(!isset($decodedResponse['content'][0]['text']))
+            // Models that think before answering return a thinking block ahead of the text blocks.
+            $claude_text = '';
+            if(isset($decodedResponse['content']) && is_array($decodedResponse['content']))
+            {
+                foreach($decodedResponse['content'] as $content_block)
+                {
+                    if(isset($content_block['type']) && $content_block['type'] === 'text' && isset($content_block['text']))
+                    {
+                        $claude_text .= $content_block['text'];
+                    }
+                }
+            }
+            if($claude_text === '')
             {
                 $error = 'Claude Failed to parse chat response!' . json_encode($api_call['body']);
                 return false;
             }
-            return $decodedResponse['content'][0]['text'];
+            return $claude_text;
         }
     }
     $error = 'Claude failure: text cannot be generated';

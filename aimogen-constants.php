@@ -21,56 +21,61 @@ if(!defined('AIMOGEN_DEFAULT_BIG_TIMEOUT') && !defined('AIMOGEN_IS_PRO'))
     define('AIMOGEN_RETRIEVAL_MODELS', array('gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-sol', 'gpt-6-luna', 'gpt-6-astra', 'gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-5.5', 'gpt-5.5-pro', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-4.1', 'gpt-4.1-2025-04-14', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'gpt-4o', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18'));
     define('AIMOGEN_PERPLEXITY_MODELS', array('sonar', 'sonar-pro', 'sonar-reasoning-pro', 'sonar-deep-research'));
     define('AIMOGEN_EDIT_MODELS', array());
-    define('AIMOGEN_DEFAULT_VIDEO_MODEL', 'sora-2');
-    define('AIMOGEN_MODELS_VIDEO', array('sora-2', 'sora-2-pro'));
+    // Video models (see aimogen_create_openai_video). OpenAI shut down Sora on 2026-09-24. Each size key is "resolution|aspect ratio"; prices are USD per second.
+    // Google: gemini-omni-1.2-flash, 3-15 s, 16:9 or 9:16; 1080p and 4k are upscaled. https://ai.google.dev/gemini-api/docs/omni
+    // xAI: grok-imagine-video-1.5 and 1.5-lite, 1-15 s, one price for every resolution. https://docs.grok.com/developers/model-capabilities/video/generation
+    define('AIMOGEN_DEFAULT_VIDEO_MODEL', 'gemini-omni-1.2-flash');
+    define('AIMOGEN_MODELS_VIDEO', array('gemini-omni-1.2-flash', 'grok-imagine-video-1.5', 'grok-imagine-video-1.5-lite'));
     define('AIMOGEN_MODELS_VIDEO_PARAMS', array(
-        'sora-2' => array(
-            'durations' => [ 4, 8, 12 ],
+        'gemini-omni-1.2-flash' => array(
+            'provider' => 'google',
+            'label' => 'Google Gemini Omni 1.2 Flash',
+            'durations' => [ 4, 6, 8, 10, 12, 15 ],
             'unit' => 'second',
             'resolutions' => [
-                '1280x720' =>
-                    [
-                        'name' => '1280x720',
-                        'label' => 'Landscape (1280x720)',
-                        'price' => 0.10
-                    ],
-                '720x1280' =>
-                    [
-                        'name' => '720x1280',
-                        'label' => 'Portrait (720x1280)',
-                        'price' => 0.10
-                    ]
+                '720p|16:9'  => [ 'name' => '720p|16:9',  'label' => 'Landscape 16:9, 720p',  'resolution' => '720p',  'aspect_ratio' => '16:9', 'price' => 0.07 ],
+                '720p|9:16'  => [ 'name' => '720p|9:16',  'label' => 'Portrait 9:16, 720p',   'resolution' => '720p',  'aspect_ratio' => '9:16', 'price' => 0.07 ],
+                '360p|16:9'  => [ 'name' => '360p|16:9',  'label' => 'Landscape 16:9, 360p',  'resolution' => '360p',  'aspect_ratio' => '16:9', 'price' => 0.023 ],
+                '360p|9:16'  => [ 'name' => '360p|9:16',  'label' => 'Portrait 9:16, 360p',   'resolution' => '360p',  'aspect_ratio' => '9:16', 'price' => 0.023 ],
+                '1080p|16:9' => [ 'name' => '1080p|16:9', 'label' => 'Landscape 16:9, 1080p', 'resolution' => '1080p', 'aspect_ratio' => '16:9', 'price' => 0.104 ],
+                '1080p|9:16' => [ 'name' => '1080p|9:16', 'label' => 'Portrait 9:16, 1080p',  'resolution' => '1080p', 'aspect_ratio' => '9:16', 'price' => 0.104 ],
+                '4k|16:9'    => [ 'name' => '4k|16:9',    'label' => 'Landscape 16:9, 4K',    'resolution' => '4k',    'aspect_ratio' => '16:9', 'price' => 0.209 ],
+                '4k|9:16'    => [ 'name' => '4k|9:16',    'label' => 'Portrait 9:16, 4K',     'resolution' => '4k',    'aspect_ratio' => '9:16', 'price' => 0.209 ],
             ]
         ),
-        'sora-2-pro' => array(
-            'durations' => [ 4, 8, 12 ],
+        'grok-imagine-video-1.5' => array(
+            'provider' => 'xai',
+            'label' => 'xAI Grok Imagine Video 1.5',
+            'durations' => [ 4, 6, 8, 10, 12, 15 ],
             'unit' => 'second',
             'resolutions' => [
-                '1280x720' =>
-                    [
-                        'name' => '1280x720',
-                        'label' => 'Landscape (1280x720)',
-                        'price' => 0.30
-                    ],
-                '720x1280' =>
-                    [
-                        'name' => '720x1280',
-                        'label' => 'Portrait (720x1280)',
-                        'price' => 0.30
-                    ],
-                '1792x1024' =>
-                    [
-                        'name' => '1792x1024',
-                        'label' => 'Landscape High Resolution (1792x1024)',
-                        'price' => 0.50
-                    ],
-                '1024x1792' =>
-                    [
-                        'name' => '1024x1792',
-                        'label' => 'Portrait High Resolution (1024x1792)',
-                        'price' => 0.50
-                    ]
-            ],
+                '720p|16:9'  => [ 'name' => '720p|16:9',  'label' => 'Landscape 16:9, 720p',  'resolution' => '720p',  'aspect_ratio' => '16:9', 'price' => 0.08 ],
+                '720p|9:16'  => [ 'name' => '720p|9:16',  'label' => 'Portrait 9:16, 720p',   'resolution' => '720p',  'aspect_ratio' => '9:16', 'price' => 0.08 ],
+                '720p|1:1'   => [ 'name' => '720p|1:1',   'label' => 'Square 1:1, 720p',      'resolution' => '720p',  'aspect_ratio' => '1:1',  'price' => 0.08 ],
+                '480p|16:9'  => [ 'name' => '480p|16:9',  'label' => 'Landscape 16:9, 480p',  'resolution' => '480p',  'aspect_ratio' => '16:9', 'price' => 0.08 ],
+                '480p|9:16'  => [ 'name' => '480p|9:16',  'label' => 'Portrait 9:16, 480p',   'resolution' => '480p',  'aspect_ratio' => '9:16', 'price' => 0.08 ],
+                '480p|1:1'   => [ 'name' => '480p|1:1',   'label' => 'Square 1:1, 480p',      'resolution' => '480p',  'aspect_ratio' => '1:1',  'price' => 0.08 ],
+                '1080p|16:9' => [ 'name' => '1080p|16:9', 'label' => 'Landscape 16:9, 1080p', 'resolution' => '1080p', 'aspect_ratio' => '16:9', 'price' => 0.08 ],
+                '1080p|9:16' => [ 'name' => '1080p|9:16', 'label' => 'Portrait 9:16, 1080p',  'resolution' => '1080p', 'aspect_ratio' => '9:16', 'price' => 0.08 ],
+                '1080p|1:1'  => [ 'name' => '1080p|1:1',  'label' => 'Square 1:1, 1080p',     'resolution' => '1080p', 'aspect_ratio' => '1:1',  'price' => 0.08 ],
+            ]
+        ),
+        'grok-imagine-video-1.5-lite' => array(
+            'provider' => 'xai',
+            'label' => 'xAI Grok Imagine Video 1.5 Lite',
+            'durations' => [ 4, 6, 8, 10, 12, 15 ],
+            'unit' => 'second',
+            'resolutions' => [
+                '720p|16:9'  => [ 'name' => '720p|16:9',  'label' => 'Landscape 16:9, 720p',    'resolution' => '720p',  'aspect_ratio' => '16:9', 'price' => 0.02 ],
+                '720p|9:16'  => [ 'name' => '720p|9:16',  'label' => 'Portrait 9:16, 720p',     'resolution' => '720p',  'aspect_ratio' => '9:16', 'price' => 0.02 ],
+                '720p|1:1'   => [ 'name' => '720p|1:1',   'label' => 'Square 1:1, 720p',        'resolution' => '720p',  'aspect_ratio' => '1:1',  'price' => 0.02 ],
+                '480p|16:9'  => [ 'name' => '480p|16:9',  'label' => 'Landscape 16:9, 480p',    'resolution' => '480p',  'aspect_ratio' => '16:9', 'price' => 0.02 ],
+                '480p|9:16'  => [ 'name' => '480p|9:16',  'label' => 'Portrait 9:16, 480p',     'resolution' => '480p',  'aspect_ratio' => '9:16', 'price' => 0.02 ],
+                '480p|1:1'   => [ 'name' => '480p|1:1',   'label' => 'Square 1:1, 480p',        'resolution' => '480p',  'aspect_ratio' => '1:1',  'price' => 0.02 ],
+                '1080p|16:9' => [ 'name' => '1080p|16:9', 'label' => 'Landscape 16:9, 1080p',   'resolution' => '1080p', 'aspect_ratio' => '16:9', 'price' => 0.02 ],
+                '1080p|9:16' => [ 'name' => '1080p|9:16', 'label' => 'Portrait 9:16, 1080p',    'resolution' => '1080p', 'aspect_ratio' => '9:16', 'price' => 0.02 ],
+                '1080p|1:1'  => [ 'name' => '1080p|1:1',  'label' => 'Square 1:1, 1080p',       'resolution' => '1080p', 'aspect_ratio' => '1:1',  'price' => 0.02 ],
+            ]
         ),
     ));
     define('AIMOGEN_REALTIME_MODELS', array('gpt-realtime', 'gpt-realtime-mini', 'gpt-realtime-1.5', 'gpt-realtime-2', 'gpt-realtime-2.1', 'gpt-realtime-2.1-mini'));
@@ -80,9 +85,21 @@ if(!defined('AIMOGEN_DEFAULT_BIG_TIMEOUT') && !defined('AIMOGEN_IS_PRO'))
     define('AIMOGEN_DEFAULT_MODEL_EMBEDDING', 'text-embedding-3-small');
     define('AIMOGEN_EMBEDDINGS_MODELS', array('text-embedding-3-small', 'text-embedding-3-large', 'text-embedding-ada-002'));
     define('AIMOGEN_DALLE_IMAGE_MODELS', array('gpt-image-2', 'gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2.6-sunburst', 'gpt-image-2.6-flare'));
-    define('AIMOGEN_GOOGLE_IMAGE_MODELS', array('imagen-4.0-generate-001', 'gemini-3.1-flash-image-preview', 'gemini-3-pro-image-preview', 'gemini-3-pro-preview', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-pro'));
-    define('AIMOGEN_GOOGLE_IMAGE_DEFAULT_MODEL', 'imagen-4.0-generate-001');
+    // gemini-nano-banana-3 is paid tier only, so the default stays on gemini-nano-banana-2.1.
+    // gemini-3.1-flash-image is deprecated by Google (no shutdown date yet), so it is listed last.
+    define('AIMOGEN_GOOGLE_IMAGE_MODELS', array('gemini-nano-banana-3', 'gemini-nano-banana-2.1', 'gemini-3.1-flash-lite-image', 'gemini-3-pro-image', 'gemini-2.5-flash-image', 'gemini-3.1-flash-image'));
+    define('AIMOGEN_GOOGLE_IMAGE_DEFAULT_MODEL', 'gemini-nano-banana-2.1');
     define('AIMOGEN_NVIDIA_MODELS', array(
+        'nvidia/nemotron-3.5-super-vl-120b-a12b',
+        'nvidia/nemotron-3.5-lightning-30b-a3b',
+        'nvidia/nemotron-3.5-bolt-e4b',
+        'moonshotai/kimi-k3.1-pro',
+        'minimaxai/minimax-m3.1-flash',
+        'stepfun-ai/step-5-preview',
+        'thinkingmachines/inkling-2-small',
+        'thinkingmachines/inkling-2-mini',
+        'z-ai/glm-5.3-flash',
+        'qwen/qwen4-35b-a3b',
         'nvidia/nemotron-3-ultra-550b-a55b',
         'stepfun-ai/step-3.7-flash',
         'moonshotai/kimi-k2.6',
@@ -121,13 +138,13 @@ if(!defined('AIMOGEN_DEFAULT_BIG_TIMEOUT') && !defined('AIMOGEN_IS_PRO'))
     define('AIMOGEN_GROQ_MODELS', array('openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'openai/gpt-oss-safeguard-20b', 'qwen/qwen3.8-27b', 'meta-models/muse-spark-open', 'minimaxai/minimax-m2.7'));
     define('AIMOGEN_VISION_GROQ_MODELS', array());
     define('AIMOGEN_AZURE_MODELS', array('gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-sol', 'gpt-6-luna', 'gpt-6-astra', 'gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-5.5', 'gpt-5.5-pro', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5', 'gpt-5-2025-08-07', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'gpt-5-mini', 'gpt-5-mini-2025-08-07', 'gpt-5-nano', 'gpt-5-nano-2025-08-07', 'gpt-4o', 'gpt-4o-2024-05-13', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-4.1-nano-2025-04-14', 'gpt-4.1-nano', 'gpt-4.1-2025-04-14', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'text-embedding-3-large', 'text-embedding-3-small', 'text-embedding-ada-002'));
-    define('AIMOGEN_CLAUDE_MODELS', array('claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-sonnet-5', 'claude-opus-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-haiku-4-5-20251001', 'claude-fable-5', 'claude-fable-5-1', 'claude-fable-5-2', 'claude-mythos-5', 'claude-mythos-5-1', 'claude-mythos-5-2'));
-    define('AIMOGEN_CLAUDE_CHAT', array('claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-sonnet-5', 'claude-opus-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-haiku-4-5-20251001', 'claude-fable-5', 'claude-fable-5-1', 'claude-fable-5-2', 'claude-mythos-5', 'claude-mythos-5-1', 'claude-mythos-5-2'));
-    define('AIMOGEN_CLAUDE_MODELS_200K', array('claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-sonnet-5', 'claude-opus-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-haiku-4-5-20251001', 'claude-fable-5', 'claude-fable-5-1', 'claude-fable-5-2', 'claude-mythos-5', 'claude-mythos-5-1', 'claude-mythos-5-2'));
-    define('AIMOGEN_VISION_CLAUDE_MODELS', array('claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-sonnet-5', 'claude-opus-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-haiku-4-5-20251001', 'claude-fable-5', 'claude-fable-5-1', 'claude-fable-5-2', 'claude-mythos-5', 'claude-mythos-5-1', 'claude-mythos-5-2'));
-    define('AIMOGEN_GOOGLE_MODELS', array('gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'));
-    define('AIMOGEN_GOOGLE_VISION_MODELS', array('gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'));
-    define('AIMOGEN_GOOGLE_STREAMING_MODELS', array('gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'));
+    define('AIMOGEN_CLAUDE_MODELS', array('claude-sonnet-5-6', 'claude-opus-5-6', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-sonnet-5', 'claude-opus-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-haiku-4-5-20251001', 'claude-fable-5', 'claude-fable-5-1', 'claude-fable-5-2', 'claude-mythos-5', 'claude-mythos-5-1', 'claude-mythos-5-2'));
+    define('AIMOGEN_CLAUDE_CHAT', array('claude-sonnet-5-6', 'claude-opus-5-6', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-sonnet-5', 'claude-opus-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-haiku-4-5-20251001', 'claude-fable-5', 'claude-fable-5-1', 'claude-fable-5-2', 'claude-mythos-5', 'claude-mythos-5-1', 'claude-mythos-5-2'));
+    define('AIMOGEN_CLAUDE_MODELS_200K', array('claude-sonnet-5-6', 'claude-opus-5-6', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-sonnet-5', 'claude-opus-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-haiku-4-5-20251001', 'claude-fable-5', 'claude-fable-5-1', 'claude-fable-5-2', 'claude-mythos-5', 'claude-mythos-5-1', 'claude-mythos-5-2'));
+    define('AIMOGEN_VISION_CLAUDE_MODELS', array('claude-sonnet-5-6', 'claude-opus-5-6', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-sonnet-5', 'claude-opus-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-opus-4-5-20251101', 'claude-haiku-4-5-20251001', 'claude-fable-5', 'claude-fable-5-1', 'claude-fable-5-2', 'claude-mythos-5', 'claude-mythos-5-1', 'claude-mythos-5-2'));
+    define('AIMOGEN_GOOGLE_MODELS', array('gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-helium', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'));
+    define('AIMOGEN_GOOGLE_VISION_MODELS', array('gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-helium', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'));
+    define('AIMOGEN_GOOGLE_STREAMING_MODELS', array('gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-helium', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'));
     define('AIMOGEN_STABLE_NEW_MODELS', array('stable-diffusion-ultra', 'stable-diffusion-core', 'stable-diffusion-3-0-large', 'stable-diffusion-3-0-turbo', 'stable-diffusion-3-0-medium', 'sd3.5-large', 'sd3.5-large-turbo', 'sd3.5-medium'));
     define('AIMOGEN_IDEOGRAM_MODELS', array('V_3', 'V_2_TURBO', 'V_2', 'V_1_TURBO', 'V_1'));
     define('AIMOGEN_STABLE_DEFAULT_MODE', 'sd3.5-large-turbo');
@@ -138,7 +155,7 @@ if(!defined('AIMOGEN_DEFAULT_BIG_TIMEOUT') && !defined('AIMOGEN_IS_PRO'))
     define('AIMOGEN_BATCH_MODELS_NO_EMBEDDING', array('gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.2-sol'));
     define('AIMOGEN_FUNCTION_CALLING_MODELS', array('gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-sol', 'gpt-6-luna', 'gpt-6-astra', 'gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-5.5', 'gpt-5.5-pro', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.4-pro', 'gpt-5.3-codex', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-4.1', 'gpt-4.1-2025-04-14', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'gpt-4o', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18'));
     define('AIMOGEN_XAI_FUNCTION_CALLING_MODELS', array('grok-4.7', 'grok-4.6', 'grok-4.5', 'grok-4.3', 'grok-4.20-multi-agent-0309', 'grok-4.20-0309-non-reasoning', 'grok-4.20-0309-reasoning'));
-    define('AIMOGEN_GOOGLE_CHAT_MODELS', array('gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'));
+    define('AIMOGEN_GOOGLE_CHAT_MODELS', array('gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-helium', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'));
     define('AIMOGEN_GOOGLE_FUNCTION_CALLING_MODELS', array('gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'));
     define('AIMOGEN_GROQ_FUNCTION_CALLING_MODELS', array('openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'openai/gpt-oss-safeguard-20b', 'qwen/qwen3.8-27b', 'meta-models/muse-spark-open', 'minimaxai/minimax-m2.7'));
     define('AIMOGEN_OLLAMA_FUNCTION_CALLING_MODELS', array('deepseek-r1', 'llama3.3', 'phi4', 'llama3.2', 'llama3.1', 'qwen2.5', 'nemotron-mini', 'mistral-small', 'mistral-nemo', 'mistral', 'mixtral', 'command-r', 'command-r-plus', 'qwen2', 'qwen2.5-coder', 'mistral-large', 'gdisney/mistral-large-uncensored', 'hermes3', 'llama3-groq-tool-use', 'crown/artificium', 'firefunction-v2', 'rolandroland/llama3.1-uncensored', 'mannix/llama3.1-8b-abliterated', 'ajindal/llama3.1-storm', 'mannix/llama3.1-8b-lexi', 'wangshenzhi/llama3.1_8b_chinese_chat', 'incept5/llama3.1-claude', 'sam4096/qwen2tools', 'Yarflam/pouet', 'finalend/hermes-3-llama-3.1', 'ALIENTELLIGENCE/nextjs14', 'allenporter/xlam', 'wangshenzhi/llama3.1_70b_chinese_chat', 'MFDoom/deepseek-coder-v2-tool-calling', 'steamdj/llama3.1-cpu-only', 'gdisney/mistral-nemo-uncensored', 'yantien/llama3.1-uncensored', 'hhao/qwen2.5-coder-tools', 'HammerAI/hermes-3-llama-3.1', 'crown/darkidol', 'finalend/llama-3.1-storm', 'mannix/llama3.1-storm', 'ALIENTELLIGENCE/whiterabbitv2', 'benedict/linkbricks-llama3.1-korean', 'leeplenty/lumimaid-v0.2', 'HammerAI/mistral-nemo-uncensored', 

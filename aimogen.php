@@ -3,7 +3,7 @@
 Plugin Name: Aimogen - AI Content Writer, Editor, Chat and Automation
 Description: Free plugin for AI content creation, content editing, chatbots and many more extra features powered by OpenAI, Perplexity AI, Groq, NVIDIA and other AI providers
 Author: CodeRevolution
-Version: 1.1.0
+Version: 1.1.1
 Author URI: https://wpbay.com/store/coderevolution/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ defined('ABSPATH') or die();
 
 if(!defined('AIMOGEN_LITE_MAJOR_VERSION'))
 {
-    define('AIMOGEN_LITE_MAJOR_VERSION', '1.1.0');
+    define('AIMOGEN_LITE_MAJOR_VERSION', '1.1.1');
 }
 
 add_filter( 'aimogen-is-installed', '__return_true' );
@@ -482,6 +482,9 @@ function aimogen_get_max_tokens($model)
         'claude-fable-5-2' => 120000, //120000,
         'claude-mythos-5-1' => 120000, //120000,
         'claude-mythos-5-2' => 120000, //120000,
+        // Thinking is always on for the 5.6 models and counts as output, so 4000 could leave no room for the answer.
+        'claude-opus-5-6' => 16000, //128000,
+        'claude-sonnet-5-6' => 16000, //128000,
         'claude-opus-5-5' => 4000, //4096,
         'claude-sonnet-5-5' => 4000, //4096,
         'claude-haiku-5-5' => 4000, //4096,
@@ -500,6 +503,10 @@ function aimogen_get_max_tokens($model)
         'claude-sonnet-4-5-20250929' => 8000, //8192,
         //google api limits https://cloud.google.com/vertex-ai/docs/generative-ai/learn/models#foundation_models
         'gemini-2.0-flash-exp' => 8000, //8191,
+        'gemini-4-carbon' => 65000, //65536 streaming; direct non-streaming REST is capped at 32768.
+        'gemini-4-neon' => 65000, //65536 streaming; direct non-streaming REST is capped at 32768.
+        'gemini-4-hydrogen' => 65000, //65536 streaming; direct non-streaming REST is capped at 32768.
+        'gemini-helium' => 65000, //65536 streaming; direct non-streaming REST is capped at 32768.
         'gemini-3.8-flash' => 65000, //65536,
         'gemini-3.7-flash' => 65000, //65536,
         'gemini-3.6-flash' => 65000, //65536,
@@ -627,6 +634,8 @@ function aimogen_get_max_input_tokens($model)
         'claude-fable-5-2' => 999000, //1000000,
         'claude-mythos-5-1' => 999000, //1000000,
         'claude-mythos-5-2' => 999000, //1000000,
+        'claude-opus-5-6' => 199800, //1000000,
+        'claude-sonnet-5-6' => 199800, //1000000,
         'claude-opus-5-5' => 199800, //200000,
         'claude-sonnet-5-5' => 199800, //200000,
         'claude-haiku-5-5' => 199800, //200000,
@@ -645,6 +654,10 @@ function aimogen_get_max_input_tokens($model)
         'claude-sonnet-4-5-20250929' => 199800, //200000,
         //google api limits https://cloud.google.com/vertex-ai/docs/generative-ai/learn/models#foundation_models
         'gemini-2.0-flash-exp' => 999000, //1000000,
+        'gemini-4-carbon' => 983040, //1048576 shared context, reserving 65536 for thinking/output.
+        'gemini-4-neon' => 983040, //1048576 shared context, reserving 65536 for thinking/output.
+        'gemini-4-hydrogen' => 983040, //1048576 shared context, reserving 65536 for thinking/output.
+        'gemini-helium' => 983040, //1048576 shared context, reserving 65536 for thinking/output.
         'gemini-3.8-flash' => 999000, //1048576,
         'gemini-3.7-flash' => 999000, //1048576,
         'gemini-3.6-flash' => 999000, //1048576,

@@ -166,7 +166,7 @@ final class Aimogen_Lite_WPAI_Providers
 
     public static function is_unsupported_model_id($model_id)
     {
-        return (bool) preg_match('/(embed|whisper|transcribe|moderation|guard|rerank|^tts-|-tts$|-tts-|audio|realtime|sora|veo-|imagine-video|babbage|davinci|-instruct|aqa)/i', $model_id);
+        return (bool) preg_match('/(embed|whisper|transcribe|moderation|guard|rerank|^tts-|-tts$|-tts-|audio|realtime|sora|veo-|omni-[0-9.]+-flash|imagine-video|babbage|davinci|-instruct|aqa)/i', $model_id);
     }
 
     /** Newer Claude models reject temperature and top_p with HTTP 400, even at default values. */
@@ -176,8 +176,8 @@ final class Aimogen_Lite_WPAI_Providers
             $model_id = substr($model_id, strrpos($model_id, '/') + 1);
         }
         $prefixes = (array) apply_filters('aimogen_lite_wpai_no_sampling_model_prefixes', array(
-            'claude-opus-4-6', 'claude-opus-4-7', 'claude-opus-4-8', 'claude-opus-5', 'claude-opus-5-5',
-            'claude-sonnet-5', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-sonnet-4-6',
+            'claude-opus-4-6', 'claude-opus-4-7', 'claude-opus-4-8', 'claude-opus-5', 'claude-opus-5-5', 'claude-opus-5-6',
+            'claude-sonnet-5', 'claude-sonnet-5-5', 'claude-sonnet-5-6', 'claude-haiku-5-5', 'claude-sonnet-4-6',
             'claude-fable-5', 'claude-fable-5-1', 'claude-fable-5-2', 'claude-mythos-5', 'claude-mythos-5-1', 'claude-mythos-5-2',
         ), $model_id);
         foreach ($prefixes as $prefix) {

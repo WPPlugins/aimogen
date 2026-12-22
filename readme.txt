@@ -3,9 +3,9 @@ Contributors: coderevolution
 Donate link: https://www.patreon.com/coderevolution
 Tags: ai, chatbot, openai, claude, content generator
 Requires at least: 5.0
-Tested up to: 7.2
+Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -247,6 +247,8 @@ Added AI search visibility: llms.txt, llms-full.txt, AI crawler rules in robots.
 Added chat transcripts for the AI chatbot
 Added WordPress 7.0 AI integration: Aimogen's providers on the Connectors screen, and abilities for AI agents
 Added support for OpenAI gpt-6.3-astra and updated the model lists
+Added support for Claude Opus 5.6 and Sonnet 5.6, Gemini 4 Carbon, Neon and Hydrogen, Gemini Helium and new NVIDIA models
+Replaced Google Imagen 4 with Gemini Nano Banana image models, and OpenAI Sora with Google Gemini Omni and xAI Grok Imagine video models, since Imagen 4 and Sora were shut down
 Removed retired models; settings that used them switch to their replacements automatically
 The default image model is now gpt-image-2.6-sunburst; settings that use gpt-image-2 switch to it automatically when OpenAI retires gpt-image-2 on February 10, 2027
 Fixed AI image generation failing in the free version

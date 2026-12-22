@@ -6188,21 +6188,22 @@ function aimogen_editor() {
 	wp_send_json_success( array( 'content' => $new_post_content ) );
     die();
 }
-add_action('wp_ajax_nopriv_aimogen_shortcode_replacer', 'aimogen_shortcode_replacer');
+// Used only by the post editor toolbar: logged-in users only (no nopriv registration).
 add_action('wp_ajax_aimogen_shortcode_replacer', 'aimogen_shortcode_replacer');
-function aimogen_shortcode_replacer() 
+function aimogen_shortcode_replacer()
 {
 	check_ajax_referer('wp_rest', 'nonce');
     if(!isset($_POST['postId']) || !isset($_POST['send_prompt']))
 	{
 		wp_send_json_error( array( 'message' => 'Incorrect query sent (postId or send_prompt)' ) );
 	}
-	$postId = sanitize_text_field( wp_unslash($_POST['postId'] ));
+	$postId = absint( wp_unslash( $_POST['postId'] ) );
 	$send_prompt = sanitize_text_field( wp_unslash( $_POST['send_prompt'] ));
-    $post = get_post($postId);
-    if($post === null)
+    $post = $postId > 0 ? get_post($postId) : null;
+    // Same response for missing and not-allowed posts, so post IDs cannot be probed.
+    if($post === null || !current_user_can('edit_post', $post->ID))
     {
-        wp_send_json_error( array( 'message' => 'Incorrect postId sent' ) );
+        wp_send_json_error( array( 'message' => 'Incorrect postId sent' ), 403 );
         exit;
     }
     $blog_title = html_entity_decode(get_bloginfo('title'));
